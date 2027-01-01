@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "io.github.BrianLiWei/us-healthcare-npi-leads",
+  "version": "1.0.0",
+  "title": "US Healthcare NPI Registry Leads",
+  "description": "Search 8M+ CMS NPPES v2.1 clinics and clinicians with officials, phones, and state licenses.",
+  "websiteUrl": "https://apify.com/open-registry-labs/us-healthcare-npi-leads",
+  "repository": {
+    "url": "https://github.com/BrianLiWei/open-registry-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=open-registry-labs/us-healthcare-npi-leads"
+    }
+  ],
+  "_meta": {
+    "com.pulsemcp/remotes": [
+      {
+        "url": "https://mcp.apify.com/?tools=open-registry-labs/us-healthcare-npi-leads",
+        "authentication": "api_key",
+        "cost": "free_tier"
+      }
+    ]
+  }
+}

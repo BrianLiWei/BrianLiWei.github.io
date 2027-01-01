@@ -23,6 +23,7 @@
       "name": "us-building-solar-permits",
       "title": "US Building & Solar Permits Leads",
       "price": "free",
+      "marketplace_url": "https://www.agensi.io/skills/us-building-solar-permits-leads",
       "download_url": "https://raw.githubusercontent.com/BrianLiWei/open-registry-mcp/main/agensi-skills/dist/us-building-solar-permits.zip",
       "mcp_url": "https://mcp.apify.com/?tools=open-registry-labs/us-building-solar-permits"
     },
@@ -30,6 +31,7 @@
       "name": "us-healthcare-npi-leads",
       "title": "US Healthcare NPI Registry Leads",
       "price": "free",
+      "marketplace_url": "https://www.agensi.io/skills/us-healthcare-npi-registry-leads",
       "download_url": "https://raw.githubusercontent.com/BrianLiWei/open-registry-mcp/main/agensi-skills/dist/us-healthcare-npi-leads.zip",
       "mcp_url": "https://mcp.apify.com/?tools=open-registry-labs/us-healthcare-npi-leads"
     },
@@ -37,6 +39,7 @@
       "name": "uk-visa-sponsor-leads",
       "title": "UK Visa Sponsor Register Leads",
       "price": "free",
+      "marketplace_url": "https://www.agensi.io/skills/uk-visa-sponsor-register-leads",
       "download_url": "https://raw.githubusercontent.com/BrianLiWei/open-registry-mcp/main/agensi-skills/dist/uk-visa-sponsor-leads.zip",
       "mcp_url": "https://mcp.apify.com/?tools=open-registry-labs/uk-visa-sponsor-leads"
     }

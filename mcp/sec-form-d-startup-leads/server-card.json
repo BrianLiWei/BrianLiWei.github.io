@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "io.github.BrianLiWei/sec-form-d-startup-leads",
+  "version": "1.0.0",
+  "title": "SEC Form D Startup Funding Leads",
+  "description": "Daily SEC EDGAR Form D operating startups excluding hedge funds and SPVs, with CEO contacts.",
+  "websiteUrl": "https://apify.com/open-registry-labs/sec-form-d-startup-leads",
+  "repository": {
+    "url": "https://github.com/BrianLiWei/open-registry-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=open-registry-labs/sec-form-d-startup-leads"
+    }
+  ],
+  "_meta": {
+    "com.pulsemcp/remotes": [
+      {
+        "url": "https://mcp.apify.com/?tools=open-registry-labs/sec-form-d-startup-leads",
+        "authentication": "api_key",
+        "cost": "free_tier"
+      }
+    ]
+  }
+}

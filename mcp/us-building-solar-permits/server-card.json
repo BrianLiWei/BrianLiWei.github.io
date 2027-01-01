@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "io.github.BrianLiWei/us-building-solar-permits",
+  "version": "1.0.0",
+  "title": "US Building, Solar & Construction Permits",
+  "description": "Normalized building, solar, roofing, and commercial permits across 6 major US metros.",
+  "websiteUrl": "https://apify.com/open-registry-labs/us-building-solar-permits",
+  "repository": {
+    "url": "https://github.com/BrianLiWei/open-registry-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=open-registry-labs/us-building-solar-permits"
+    }
+  ],
+  "_meta": {
+    "com.pulsemcp/remotes": [
+      {
+        "url": "https://mcp.apify.com/?tools=open-registry-labs/us-building-solar-permits",
+        "authentication": "api_key",
+        "cost": "free_tier"
+      }
+    ]
+  }
+}

@@ -1,102 +1,69 @@
 {
-  "catalog_version": "1.0",
-  "provider": {
-    "name": "Open Registry Labs",
-    "url": "https://brianliwei.github.io/",
-    "github": "https://github.com/BrianLiWei/open-registry-mcp",
-    "apify_profile": "https://apify.com/open-registry-labs",
-    "contact": "wei.brian.li@gmail.com"
+  "specVersion": "0.9",
+  "host": {
+    "displayName": "Open Registry Labs",
+    "identifier": "did:web:brianliwei.github.io"
   },
-  "servers": [
+  "entries": [
     {
-      "id": "io.github.BrianLiWei/us-sam-gov-contracts",
-      "name": "SAM.gov Federal Contracts & RFP Leads",
+      "identifier": "urn:air:brianliwei.github.io:us-sam-gov-contracts:mcp",
+      "displayName": "SAM.gov Federal Contracts & RFP Leads",
+      "type": "application/mcp-server-card+json",
+      "url": "https://brianliwei.github.io/mcp/us-sam-gov-contracts/server-card.json",
       "description": "Search 40,000+ active US federal RFPs, solicitations, and sources sought with Contracting Officer emails, phones, NAICS, PSC, and SBA set-asides — no SAM.gov login or 10-req/day API key required.",
-      "url": "https://mcp.apify.com/?tools=open-registry-labs/us-sam-gov-contracts",
-      "transport": "streamable-http",
-      "authentication": {
-        "type": "bearer",
-        "header": "Authorization",
-        "token_source": "https://console.apify.com/settings/integrations?createApiToken=true&for=MCP",
-        "free_tier": "$5/month free Apify credits (~2,000 opportunities/month)"
-      },
-      "homepage": "https://apify.com/open-registry-labs/us-sam-gov-contracts",
-      "glama": "https://glama.ai/mcp/connectors/io.github.BrianLiWei/us-sam-gov-contracts",
-      "registry_id": "io.github.BrianLiWei/us-sam-gov-contracts",
-      "pricing": "Pay-Per-Event: $2.50/1k Free, $1.75/1k Gold+",
-      "categories": ["government", "procurement", "lead-generation", "b2b"]
+      "representativeQueries": [
+        "find active SAM.gov cybersecurity RFPs with contracting officer email",
+        "search US federal small business set-aside contracts by NAICS code",
+        "track SAM.gov sources sought and presolicitation notices"
+      ]
     },
     {
-      "id": "io.github.BrianLiWei/sec-form-d-startup-leads",
-      "name": "SEC Form D Startup Funding Leads",
+      "identifier": "urn:air:brianliwei.github.io:sec-form-d-startup-leads:mcp",
+      "displayName": "SEC Form D Startup Funding Leads",
+      "type": "application/mcp-server-card+json",
+      "url": "https://brianliwei.github.io/mcp/sec-form-d-startup-leads/server-card.json",
       "description": "Daily newly funded US operating startups from SEC EDGAR Form D XML filings (auto-excludes hedge funds, VC funds, and SPVs labeled Pooled Investment Fund) with raised amounts, CEOs, and phones.",
-      "url": "https://mcp.apify.com/?tools=open-registry-labs/sec-form-d-startup-leads",
-      "transport": "streamable-http",
-      "authentication": {
-        "type": "bearer",
-        "header": "Authorization",
-        "token_source": "https://console.apify.com/settings/integrations?createApiToken=true&for=MCP",
-        "free_tier": "$5/month free Apify credits (~1,666 startup leads/month)"
-      },
-      "homepage": "https://apify.com/open-registry-labs/sec-form-d-startup-leads",
-      "glama": "https://glama.ai/mcp/connectors/io.github.BrianLiWei/sec-form-d-startup-leads",
-      "registry_id": "io.github.BrianLiWei/sec-form-d-startup-leads",
-      "pricing": "Pay-Per-Event: $3.00/1k Free, $2.10/1k Gold+",
-      "categories": ["finance", "startups", "lead-generation", "b2b"]
+      "representativeQueries": [
+        "find newly funded US startups from SEC Form D filings",
+        "list recent California tech or biotech Form D equity raises excluding hedge funds",
+        "get CEO names and phone numbers for startups that filed Form D this week"
+      ]
     },
     {
-      "id": "io.github.BrianLiWei/us-building-solar-permits",
-      "name": "US Building, Solar & Construction Permits",
+      "identifier": "urn:air:brianliwei.github.io:us-building-solar-permits:mcp",
+      "displayName": "US Building, Solar & Construction Permits",
+      "type": "application/mcp-server-card+json",
+      "url": "https://brianliwei.github.io/mcp/us-building-solar-permits/server-card.json",
       "description": "Normalized residential and commercial building, solar, roofing, HVAC, and construction permits across Austin, NYC, Chicago, Seattle, San Francisco, and Los Angeles Socrata SODA APIs.",
-      "url": "https://mcp.apify.com/?tools=open-registry-labs/us-building-solar-permits",
-      "transport": "streamable-http",
-      "authentication": {
-        "type": "bearer",
-        "header": "Authorization",
-        "token_source": "https://console.apify.com/settings/integrations?createApiToken=true&for=MCP",
-        "free_tier": "$5/month free Apify credits (~2,500 permits/month)"
-      },
-      "homepage": "https://apify.com/open-registry-labs/us-building-solar-permits",
-      "glama": "https://glama.ai/mcp/connectors/io.github.BrianLiWei/us-building-solar-permits",
-      "registry_id": "io.github.BrianLiWei/us-building-solar-permits",
-      "pricing": "Pay-Per-Event: $2.00/1k Free, $1.40/1k Gold+",
-      "categories": ["construction", "real-estate", "solar", "lead-generation"]
+      "representativeQueries": [
+        "find recent solar and roofing permits across Austin, NYC, Chicago, Seattle, SF, and LA",
+        "search commercial construction permits over $100,000 with contractor details",
+        "pull newly issued US municipal building permits via API"
+      ]
     },
     {
-      "id": "io.github.BrianLiWei/us-healthcare-npi-leads",
-      "name": "US Healthcare NPI Registry Leads",
+      "identifier": "urn:air:brianliwei.github.io:us-healthcare-npi-leads:mcp",
+      "displayName": "US Healthcare NPI Registry Leads",
+      "type": "application/mcp-server-card+json",
+      "url": "https://brianliwei.github.io/mcp/us-healthcare-npi-leads/server-card.json",
       "description": "Search 8M+ active US healthcare clinics, practices, pharmacies, and clinicians from the official CMS NPPES v2.1 API with authorized official names, direct phones, fax, specialties, and state licenses.",
-      "url": "https://mcp.apify.com/?tools=open-registry-labs/us-healthcare-npi-leads",
-      "transport": "streamable-http",
-      "authentication": {
-        "type": "bearer",
-        "header": "Authorization",
-        "token_source": "https://console.apify.com/settings/integrations?createApiToken=true&for=MCP",
-        "free_tier": "$5/month free Apify credits (~2,500 providers/month)"
-      },
-      "homepage": "https://apify.com/open-registry-labs/us-healthcare-npi-leads",
-      "glama": "https://glama.ai/mcp/connectors/io.github.BrianLiWei/us-healthcare-npi-leads",
-      "registry_id": "io.github.BrianLiWei/us-healthcare-npi-leads",
-      "pricing": "Pay-Per-Event: $2.00/1k Free, $1.40/1k Gold+",
-      "categories": ["healthcare", "lead-generation", "b2b"]
+      "representativeQueries": [
+        "find active dental or physical therapy clinics in California with authorized official phone",
+        "search the CMS NPPES NPI registry by state, specialty, and entity type",
+        "export US independent pharmacy NPI directory leads"
+      ]
     },
     {
-      "id": "io.github.BrianLiWei/uk-visa-sponsor-leads",
-      "name": "UK Visa Sponsor Register Leads",
+      "identifier": "urn:air:brianliwei.github.io:uk-visa-sponsor-leads:mcp",
+      "displayName": "UK Visa Sponsor Register Leads",
+      "type": "application/mcp-server-card+json",
+      "url": "https://brianliwei.github.io/mcp/uk-visa-sponsor-leads/server-card.json",
       "description": "Query 140,000+ UK Home Office licensed visa sponsors from the dynamically discovered daily GOV.UK CSV register, deduplicated by company with A-rating and Skilled Worker route filters.",
-      "url": "https://mcp.apify.com/?tools=open-registry-labs/uk-visa-sponsor-leads",
-      "transport": "streamable-http",
-      "authentication": {
-        "type": "bearer",
-        "header": "Authorization",
-        "token_source": "https://console.apify.com/settings/integrations?createApiToken=true&for=MCP",
-        "free_tier": "$5/month free Apify credits (~5,000 sponsors/month)"
-      },
-      "homepage": "https://apify.com/open-registry-labs/uk-visa-sponsor-leads",
-      "glama": "https://glama.ai/mcp/connectors/io.github.BrianLiWei/uk-visa-sponsor-leads",
-      "registry_id": "io.github.BrianLiWei/uk-visa-sponsor-leads",
-      "pricing": "Pay-Per-Event: $1.00/1k Free, $0.70/1k Gold+",
-      "categories": ["recruiting", "uk-visas", "jobs", "lead-generation"]
+      "representativeQueries": [
+        "find A-rated UK Skilled Worker visa sponsor companies in London",
+        "check which UK software employers sponsor visas from the daily register",
+        "filter UK Home Office licensed sponsors by Scale-up or Global Business Mobility route"
+      ]
     }
   ]
 }
