@@ -1,5 +1,5 @@
 const ANALYTICS_CONFIG = {
-  goatcounterCode: '',       // e.g. 'openregistrylabs' (activates https://openregistrylabs.goatcounter.com)
+  goatcounterCode: 'openregistrylabs', // activates https://openregistrylabs.goatcounter.com
   cloudflareBeaconToken: '', // optional alternative: Cloudflare Web Analytics site token
   apifyAffiliateCode: '',    // auto-appends ?fpr=<code> to all outbound Apify links once approved
 };
@@ -116,7 +116,7 @@ function tagOutboundApifyLinks(attr) {
 }
 
 function initAnalytics() {
-  if (ANALYTICS_CONFIG.goatcounterCode) {
+  if (ANALYTICS_CONFIG.goatcounterCode && !document.querySelector('script[data-goatcounter]')) {
     const gc = document.createElement('script');
     gc.async = true;
     gc.src = 'https://gc.zgo.at/count.js';
