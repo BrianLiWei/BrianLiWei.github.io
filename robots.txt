@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Allow: /.well-known/
+
+Sitemap: https://brianliwei.github.io/sitemap.xml
+# LLM index: https://brianliwei.github.io/llms.txt

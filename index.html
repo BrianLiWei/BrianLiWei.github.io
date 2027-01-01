@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Open Registry Labs — Pure-HTTP Public Registry APIs &amp; MCP Servers</title>
+  <meta name="description" content="Five verified, zero-browser, Pay-Per-Event APIs &amp; hosted Streamable HTTP MCP servers for SAM.gov RFPs, SEC Form D startup funding, 6-city US building/solar permits, CMS NPI healthcare leads, and UK visa sponsors." />
+  <link rel="canonical" href="https://brianliwei.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Open Registry Labs — Public Registry APIs &amp; MCP Servers" />
+  <meta property="og:description" content="Structured SAM.gov, SEC Form D, US Permits, Healthcare NPI, and UK Visa Sponsor data via Apify Pay-Per-Event &amp; MCP. Start free with $5/mo Apify credits." />
+  <meta property="og:url" content="https://brianliwei.github.io/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@BLi_SH" />
+  <link rel="alternate" type="application/json" href="/.well-known/ai-catalog.json" title="AI Catalog (MCP Endpoints)" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "Open Registry Labs",
+        "url": "https://brianliwei.github.io/",
+        "sameAs": [
+          "https://apify.com/open-registry-labs",
+          "https://github.com/BrianLiWei/open-registry-mcp",
+          "https://x.com/BLi_SH",
+          "https://www.youtube.com/@openregistrylabs"
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "name": "Open Registry Labs Public Data APIs & MCP Servers",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "SAM.gov Federal Contracts & RFP Leads", "url": "https://apify.com/open-registry-labs/us-sam-gov-contracts" },
+          { "@type": "ListItem", "position": 2, "name": "SEC Form D Startup Funding Leads", "url": "https://apify.com/open-registry-labs/sec-form-d-startup-leads" },
+          { "@type": "ListItem", "position": 3, "name": "US Building, Solar & Construction Permits", "url": "https://apify.com/open-registry-labs/us-building-solar-permits" },
+          { "@type": "ListItem", "position": 4, "name": "US Healthcare NPI Registry Leads", "url": "https://apify.com/open-registry-labs/us-healthcare-npi-leads" },
+          { "@type": "ListItem", "position": 5, "name": "UK Visa Sponsor Register Leads", "url": "https://apify.com/open-registry-labs/uk-visa-sponsor-leads" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need a SAM.gov account or API key to pull federal contracts?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Open Registry Labs queries public SAM.gov search and detail endpoints directly with Contracting Officer emails and phones — no Login.gov account or 10-req/day API key needed." }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does it cost to test Open Registry Labs MCP servers?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Every Apify account includes $5/month in free credits with no credit card required — roughly 1,666 SEC Form D startup leads, 2,000 SAM.gov contracts, 2,500 permits/NPI records, or 5,000 UK visa sponsors every month." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top"><span class="brand-dot"></span> Open Registry Labs</a>
+      <nav class="nav-links">
+        <a href="#catalog">APIs &amp; MCPs</a>
+        <a href="#setup">Setup &amp; Cost</a>
+        <a href="#compare">Compare</a>
+        <a href="#examples">Examples</a>
+        <a href="#custom-feeds">Custom Feeds</a>
+        <a href="/llms.txt">llms.txt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Official MCP Registry · Glama TDQS Grade A · Pure HTTP</span>
+        <h1>Structured public registries, <span>built for AI agents</span> &amp; revenue teams.</h1>
+        <p class="hero-sub">
+          Skip brittle headless browsers, residential proxies, and $500/mo legacy portals. Pull live federal RFPs,
+          newly funded operating startups, municipal permits, healthcare clinics, and UK visa sponsors via
+          Pay-Per-Event APIs and hosted Streamable HTTP MCP servers.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://apify.com/open-registry-labs" target="_blank" rel="noopener">Browse Apify Store</a>
+          <a class="btn" href="#setup">Generate MCP Config</a>
+          <a class="btn btn-gold" href="#custom-feeds">Request Custom Feed</a>
+        </div>
+        <div class="stats-strip">
+          <div class="stat-card">
+            <div class="stat-val">5 Live APIs</div>
+            <div class="stat-lbl">Official MCP Registry (<code>io.github.BrianLiWei/*</code>)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">TDQS Grade A</div>
+            <div class="stat-lbl">5/5 Glama Healthy &amp; verified connectors</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">$5 / mo Free</div>
+            <div class="stat-lbl">No card required via Apify free tier</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">0 Browsers</div>
+            <div class="stat-lbl">Pure HTTP / XML / CSV · Zod-validated billing</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Live API &amp; MCP Portfolio</h2>
+            <p>Every endpoint uses strict schema validation before billing, respects caller spend caps, and supports Claude Desktop, Cursor, VS Code, n8n, Python, and cURL.</p>
+          </div>
+          <a href="/.well-known/ai-catalog.json"><code>/.well-known/ai-catalog.json</code></a>
+        </div>
+
+        <div class="grid-cards">
+          <article class="card">
+            <div class="card-top">
+              <h3>SAM.gov Federal Contracts &amp; RFP Leads</h3>
+              <span class="pill">Healthy</span>
+            </div>
+            <p>40,000+ active US federal RFPs, solicitations, sources sought, and awards with Contracting Officer emails, phones, NAICS, PSC, and SBA set-asides. <strong>No SAM.gov login or 10-req/day API key required.</strong></p>
+            <div class="badge-row">
+              <a href="https://glama.ai/mcp/connectors/io.github.BrianLiWei/us-sam-gov-contracts" target="_blank" rel="noopener">
+                <img src="https://glama.ai/mcp/connectors/io.github.BrianLiWei/us-sam-gov-contracts/badges/score.svg" alt="Glama score badge for SAM.gov MCP" />
+              </a>
+            </div>
+            <div class="price-line">$2.50 / 1k Free · $1.75 / 1k Gold+ (~2,000 free/mo)</div>
+            <div class="card-links">
+              <a href="https://apify.com/open-registry-labs/us-sam-gov-contracts" target="_blank" rel="noopener">Apify Store</a>
+              <a href="https://github.com/BrianLiWei/sam-gov-rfp-monitor" target="_blank" rel="noopener">GitHub CLI/n8n</a>
+              <a href="https://www.agensi.io/skills/sam-gov-federal-contracts-rfp-monitor" target="_blank" rel="noopener">Free Skill</a>
+              <a href="https://dev.to/brianliwei/how-to-pull-live-samgov-federal-rfps-contracting-officer-emails-without-an-api-key-python-n8n-4eah" target="_blank" rel="noopener">Tutorial</a>
+              <a href="https://youtube.com/shorts/Un3fNAGkOHA" target="_blank" rel="noopener">Demo</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>SEC Form D Startup Funding Leads</h3>
+              <span class="pill">Healthy</span>
+            </div>
+            <p>Daily newly funded US operating startups from SEC EDGAR <code>primary_doc.xml</code> — <strong>auto-excludes hedge funds, VC funds, and SPVs</strong> (<code>Pooled Investment Fund</code>). Returns CEOs, phones, amounts raised &amp; Lead Score.</p>
+            <div class="badge-row">
+              <a href="https://glama.ai/mcp/connectors/io.github.BrianLiWei/sec-form-d-startup-leads" target="_blank" rel="noopener">
+                <img src="https://glama.ai/mcp/connectors/io.github.BrianLiWei/sec-form-d-startup-leads/badges/score.svg" alt="Glama score badge for SEC Form D MCP" />
+              </a>
+            </div>
+            <div class="price-line">$3.00 / 1k Free · $2.10 / 1k Gold+ (~1,666 free/mo)</div>
+            <div class="card-links">
+              <a href="https://apify.com/open-registry-labs/sec-form-d-startup-leads" target="_blank" rel="noopener">Apify Store</a>
+              <a href="https://github.com/BrianLiWei/sec-form-d-funding-tracker" target="_blank" rel="noopener">GitHub CLI/n8n</a>
+              <a href="https://www.agensi.io/skills/sec-form-d-startup-funding-leads" target="_blank" rel="noopener">Free Skill</a>
+              <a href="https://dev.to/brianliwei/how-to-track-newly-funded-us-startups-daily-from-sec-form-d-filings-before-crunchbase-2a3p" target="_blank" rel="noopener">Tutorial</a>
+              <a href="https://youtube.com/shorts/yy1k1GTmJ2A" target="_blank" rel="noopener">Demo</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>US Building, Solar &amp; Construction Permits</h3>
+              <span class="pill">Healthy</span>
+            </div>
+            <p>One unified schema across Austin, NYC, Chicago, Seattle, San Francisco, and Los Angeles Socrata SODA APIs. Balanced round-robin sampling with trade tags (<code>solar</code>, <code>roofing</code>, <code>hvac</code>, <code>commercial</code>) &amp; valuations.</p>
+            <div class="badge-row">
+              <a href="https://glama.ai/mcp/connectors/io.github.BrianLiWei/us-building-solar-permits" target="_blank" rel="noopener">
+                <img src="https://glama.ai/mcp/connectors/io.github.BrianLiWei/us-building-solar-permits/badges/score.svg" alt="Glama score badge for Building Permits MCP" />
+              </a>
+            </div>
+            <div class="price-line">$2.00 / 1k Free · $1.40 / 1k Gold+ (~2,500 free/mo)</div>
+            <div class="card-links">
+              <a href="https://apify.com/open-registry-labs/us-building-solar-permits" target="_blank" rel="noopener">Apify Store</a>
+              <a href="https://glama.ai/mcp/connectors/io.github.BrianLiWei/us-building-solar-permits" target="_blank" rel="noopener">Glama Inspector</a>
+              <a href="https://raw.githubusercontent.com/BrianLiWei/open-registry-mcp/main/agensi-skills/dist/us-building-solar-permits.zip">Free Skill ZIP</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>US Healthcare NPI Registry Leads</h3>
+              <span class="pill">Healthy</span>
+            </div>
+            <p>Search 8M+ active clinics, dentists, pharmacies, and clinicians from the official CMS NPPES v2.1 API with authorized official names, phone/fax numbers, specialties, and state licenses. Zero Error 07 crashes.</p>
+            <div class="badge-row">
+              <a href="https://glama.ai/mcp/connectors/io.github.BrianLiWei/us-healthcare-npi-leads" target="_blank" rel="noopener">
+                <img src="https://glama.ai/mcp/connectors/io.github.BrianLiWei/us-healthcare-npi-leads/badges/score.svg" alt="Glama score badge for Healthcare NPI MCP" />
+              </a>
+            </div>
+            <div class="price-line">$2.00 / 1k Free · $1.40 / 1k Gold+ (~2,500 free/mo)</div>
+            <div class="card-links">
+              <a href="https://apify.com/open-registry-labs/us-healthcare-npi-leads" target="_blank" rel="noopener">Apify Store</a>
+              <a href="https://glama.ai/mcp/connectors/io.github.BrianLiWei/us-healthcare-npi-leads" target="_blank" rel="noopener">Glama Inspector</a>
+              <a href="https://raw.githubusercontent.com/BrianLiWei/open-registry-mcp/main/agensi-skills/dist/us-healthcare-npi-leads.zip">Free Skill ZIP</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>UK Visa Sponsor Register Leads</h3>
+              <span class="pill">Healthy</span>
+            </div>
+            <p>Dynamically discovers the daily UK Home Office GOV.UK CSV (140,000+ licensed sponsors). Deduplicated by company with A-rating and <code>Skilled Worker</code> / <code>Scale-up</code> route filters for HR &amp; recruiting teams.</p>
+            <div class="badge-row">
+              <a href="https://glama.ai/mcp/connectors/io.github.BrianLiWei/uk-visa-sponsor-leads" target="_blank" rel="noopener">
+                <img src="https://glama.ai/mcp/connectors/io.github.BrianLiWei/uk-visa-sponsor-leads/badges/score.svg" alt="Glama score badge for UK Visa Sponsors MCP" />
+              </a>
+            </div>
+            <div class="price-line">$1.00 / 1k Free · $0.70 / 1k Gold+ (~5,000 free/mo)</div>
+            <div class="card-links">
+              <a href="https://apify.com/open-registry-labs/uk-visa-sponsor-leads" target="_blank" rel="noopener">Apify Store</a>
+              <a href="https://glama.ai/mcp/connectors/io.github.BrianLiWei/uk-visa-sponsor-leads" target="_blank" rel="noopener">Glama Inspector</a>
+              <a href="https://raw.githubusercontent.com/BrianLiWei/open-registry-mcp/main/agensi-skills/dist/uk-visa-sponsor-leads.zip">Free Skill ZIP</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="setup">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Interactive Cost Estimator &amp; MCP Config Generator</h2>
+            <p>Estimate Pay-Per-Event spend (no hidden compute surcharges) and copy a ready-to-paste config for your AI client or workflow tool.</p>
+          </div>
+        </div>
+        <div class="split-panel">
+          <div class="panel">
+            <h3>PPE Cost Estimator</h3>
+            <p class="muted">Select an Actor, plan tier, and monthly volume.</p>
+            <div class="field-row">
+              <div>
+                <label for="est-actor">Actor</label>
+                <select id="est-actor">
+                  <option value="us-sam-gov-contracts">SAM.gov Federal Contracts</option>
+                  <option value="sec-form-d-startup-leads">SEC Form D Startup Leads</option>
+                  <option value="us-building-solar-permits">US Building &amp; Solar Permits</option>
+                  <option value="us-healthcare-npi-leads">US Healthcare NPI Leads</option>
+                  <option value="uk-visa-sponsor-leads">UK Visa Sponsor Register</option>
+                </select>
+              </div>
+              <div>
+                <label for="est-tier">Apify Plan Tier</label>
+                <select id="est-tier">
+                  <option value="free">Free / Starter</option>
+                  <option value="gold">Gold / Platinum / Diamond (-30%)</option>
+                </select>
+              </div>
+            </div>
+            <label for="est-rows">Records per month</label>
+            <div class="field-row" style="align-items:center;">
+              <input id="est-rows" type="range" min="100" max="50000" step="100" value="2000" />
+              <input id="est-rows-num" type="number" min="100" max="100000" step="100" value="2000" />
+            </div>
+            <div class="estimate-box">
+              <div>
+                <div class="est-price" id="est-price">$5.00</div>
+                <div class="est-meta" id="est-meta">$2.50 / 1,000 rows · $5 free Apify credit covers ~2,000 rows/mo</div>
+              </div>
+              <a class="btn btn-primary" href="https://console.apify.com/settings/integrations?createApiToken=true&for=MCP" target="_blank" rel="noopener">Get Free Token</a>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>1-Click Client Config</h3>
+            <p class="muted">Zero hardcoded keys — replace <code>YOUR_APIFY_TOKEN</code> with your scoped MCP token.</p>
+            <div style="margin-bottom:12px;">
+              <label for="cfg-actor">Select MCP Server</label>
+              <select id="cfg-actor">
+                <option value="us-sam-gov-contracts">SAM.gov Federal Contracts</option>
+                <option value="sec-form-d-startup-leads">SEC Form D Startup Leads</option>
+                <option value="us-building-solar-permits">US Building &amp; Solar Permits</option>
+                <option value="us-healthcare-npi-leads">US Healthcare NPI Leads</option>
+                <option value="uk-visa-sponsor-leads">UK Visa Sponsor Register</option>
+              </select>
+            </div>
+            <div class="tabs">
+              <button class="tab active" data-tab="claude">Claude Desktop</button>
+              <button class="tab" data-tab="cursor">Cursor</button>
+              <button class="tab" data-tab="vscode">VS Code</button>
+              <button class="tab" data-tab="n8n">n8n</button>
+              <button class="tab" data-tab="curl">cURL</button>
+              <button class="tab" data-tab="python">Python</button>
+            </div>
+            <div class="code-wrap">
+              <button class="copy-btn" id="copy-cfg">Copy</button>
+              <pre class="code" id="cfg-code"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Honest Cost &amp; Feature Comparison</h2>
+            <p>Verified public pricing snapshots vs. competing Apify Actors and traditional SaaS portals (checked Dec 2026).</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Vertical</th>
+                <th>Open Registry Labs</th>
+                <th>Typical Alternative</th>
+                <th>Key Engineering Difference</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>SAM.gov RFPs &amp; CO Emails</strong></td>
+                <td class="yes">$2.50/1k Free · $1.75/1k Gold+</td>
+                <td><code>fortuitous_pirate/sam-gov-scraper</code> ($4.00/1k + $0.005 start); legacy GovCon SaaS ($300–$1,000/mo)</td>
+                <td>37.5% lower list price, no Login.gov key or 10 req/day ceiling, enriches CO emails &amp; phones cleanly</td>
+              </tr>
+              <tr>
+                <td><strong>SEC Form D Startup Leads</strong></td>
+                <td class="yes">$3.00/1k Free · $2.10/1k Gold+</td>
+                <td>Crunchbase / PitchBook ($500–$2,000+/mo); raw EDGAR XML feeds</td>
+                <td>Auto-strips hedge funds/VC/SPVs (<code>Pooled Investment Fund</code>), parses executive names &amp; phones + Lead Score</td>
+              </tr>
+              <tr>
+                <td><strong>US Building &amp; Solar Permits</strong></td>
+                <td class="yes">$2.00/1k Free · $1.40/1k Gold+</td>
+                <td>6 separate city SODA portals or $250+/mo construction lead tools</td>
+                <td>One normalized schema across Austin, NYC, Chicago, Seattle, SF &amp; LA with balanced round-robin sampling</td>
+              </tr>
+              <tr>
+                <td><strong>US Healthcare NPI Leads</strong></td>
+                <td class="yes">$2.00/1k Free · $1.40/1k Gold+</td>
+                <td><code>sourabhbgp/npi-registry-scraper</code> ($2.00/1k, no Glama TDQS-A connector)</td>
+                <td>Prevents CMS Error 07 crashes, includes Authorized Officials, state licenses &amp; Official MCP Registry ID</td>
+              </tr>
+              <tr>
+                <td><strong>UK Visa Sponsor Register</strong></td>
+                <td class="yes">$1.00/1k Free · $0.70/1k Gold+</td>
+                <td>Raw multi-row daily GOV.UK CSV (manual URL updates)</td>
+                <td>Auto-discovers daily GOV.UK CSV URL and deduplicates multi-route employers to save per-row fees</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="examples">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>15 One-Click Pre-Configured Examples</h2>
+            <p>Open any vertical preset directly in Apify Console — inputs prefilled and ready to export CSV/JSON.</p>
+          </div>
+        </div>
+        <div class="task-grid">
+          <a class="task-chip" href="https://apify.com/open-registry-labs/sam-gov-cybersecurity-it-rfps" target="_blank" rel="noopener">Active SAM.gov Cybersecurity &amp; IT RFPs<span>us-sam-gov-contracts</span></a>
+          <a class="task-chip" href="https://apify.com/open-registry-labs/sam-gov-small-business-set-aside-contracts" target="_blank" rel="noopener">SAM.gov Small Business Set-Aside Contracts<span>us-sam-gov-contracts</span></a>
+          <a class="task-chip" href="https://apify.com/open-registry-labs/sam-gov-sources-sought-early-leads" target="_blank" rel="noopener">SAM.gov Sources Sought &amp; Presolicitations<span>us-sam-gov-contracts</span></a>
+          <a class="task-chip" href="https://apify.com/open-registry-labs/california-tech-startup-funding-leads" target="_blank" rel="noopener">California Tech Startups (Form D)<span>sec-form-d-startup-leads</span></a>
+          <a class="task-chip" href="https://apify.com/open-registry-labs/us-biotech-healthcare-form-d-filings" target="_blank" rel="noopener">US Biotech &amp; Healthcare Form D Raises<span>sec-form-d-startup-leads</span></a>
+          <a class="task-chip" href="https://apify.com/open-registry-labs/weekly-us-seed-series-a-startup-leads" target="_blank" rel="noopener">Weekly US Seed &amp; Series A Leads ($1M+)<span>sec-form-d-startup-leads</span></a>
+          <a class="task-chip" href="https://apify.com/open-registry-labs/us-solar-roofing-permit-leads" target="_blank" rel="noopener">Solar &amp; Roofing Permits (6 US Metros)<span>us-building-solar-permits</span></a>
+          <a class="task-chip" href="https://apify.com/open-registry-labs/austin-chicago-contractor-phone-permits" target="_blank" rel="noopener">Contractor-Contact Permits (Austin &amp; Chicago)<span>us-building-solar-permits</span></a>
+          <a class="task-chip" href="https://apify.com/open-registry-labs/high-value-commercial-construction-permits" target="_blank" rel="noopener">$100k+ Commercial Construction Permits<span>us-building-solar-permits</span></a>
+          <a class="task-chip" href="https://apify.com/open-registry-labs/us-dental-clinic-npi-leads" target="_blank" rel="noopener">Dental Clinic NPI Leads (CA/TX/FL)<span>us-healthcare-npi-leads</span></a>
+          <a class="task-chip" href="https://apify.com/open-registry-labs/physical-therapy-chiropractic-clinic-leads" target="_blank" rel="noopener">Physical Therapy &amp; Chiropractic Clinics<span>us-healthcare-npi-leads</span></a>
+          <a class="task-chip" href="https://apify.com/open-registry-labs/us-independent-pharmacy-npi-directory" target="_blank" rel="noopener">Active US Pharmacy NPI Directory<span>us-healthcare-npi-leads</span></a>
+          <a class="task-chip" href="https://apify.com/open-registry-labs/london-skilled-worker-visa-sponsors" target="_blank" rel="noopener">A-Rated London Skilled Worker Sponsors<span>uk-visa-sponsor-leads</span></a>
+          <a class="task-chip" href="https://apify.com/open-registry-labs/uk-tech-software-visa-sponsor-employers" target="_blank" rel="noopener">UK Software &amp; Tech Visa Sponsors<span>uk-visa-sponsor-leads</span></a>
+          <a class="task-chip" href="https://apify.com/open-registry-labs/uk-scaleup-global-mobility-sponsors" target="_blank" rel="noopener">UK Scale-up &amp; Global Mobility Sponsors<span>uk-visa-sponsor-leads</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="custom-feeds">
+      <div class="container">
+        <div class="banner-cta">
+          <div>
+            <h2>Need Custom Automated Feeds or Webhooks?</h2>
+            <p>We build scheduled daily CSV/JSON pipelines directly into Slack, HubSpot, Salesforce, Airtable, or BigQuery — plus custom B2B registry Actors and MCP connectors with SLA monitoring.</p>
+          </div>
+          <div class="cta-row" style="margin:0;">
+            <a class="btn btn-primary" href="https://github.com/BrianLiWei/open-registry-mcp/issues/new?title=Custom%20Feed%20%2F%20Registry%20Request" target="_blank" rel="noopener">Open Request on GitHub</a>
+            <a class="btn btn-gold" href="mailto:wei.brian.li@gmail.com?subject=Open%20Registry%20Labs%20Custom%20Feed%20Inquiry">Email Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head"><div><h2>FAQ</h2></div></div>
+        <details>
+          <summary>Are these official government APIs?</summary>
+          <p>No. Open Registry Labs builds independent software indexing publicly available government registries (SAM.gov, SEC EDGAR, CMS NPPES, US municipal Socrata open data, and UK Home Office GOV.UK CSV). Not affiliated with, endorsed by, or sponsored by any government agency.</p>
+        </details>
+        <details>
+          <summary>How does Pay-Per-Event billing protect my budget?</summary>
+          <p>Every Actor runs strict Zod schema validation before firing <code>Actor.charge()</code>, never charges for malformed/empty results, and stops cleanly when your <code>maxTotalChargeUsd</code> limit is reached. Apify's Free plan gives $5/month in credits with no credit card required.</p>
+        </details>
+        <details>
+          <summary>Do you offer open-source workflows and AI agent skills?</summary>
+          <p>Yes — MIT-licensed Python/Node CLIs, GitHub Actions, and n8n JSON templates live in <a href="https://github.com/BrianLiWei/sam-gov-rfp-monitor" target="_blank" rel="noopener">sam-gov-rfp-monitor</a> and <a href="https://github.com/BrianLiWei/sec-form-d-funding-tracker" target="_blank" rel="noopener">sec-form-d-funding-tracker</a>, and all 5 free <code>SKILL.md</code> bundles are indexed at <a href="/.well-known/agent-skills/index.json">/.well-known/agent-skills/index.json</a>.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>© 2026–2027 Open Registry Labs · Hosted on GitHub Pages</div>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;">
+        <a href="https://apify.com/open-registry-labs" target="_blank" rel="noopener">Apify</a>
+        <a href="https://github.com/BrianLiWei/open-registry-mcp" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.BrianLiWei" target="_blank" rel="noopener">MCP Registry</a>
+        <a href="https://x.com/BLi_SH" target="_blank" rel="noopener">X (@BLi_SH)</a>
+        <a href="https://www.youtube.com/@openregistrylabs" target="_blank" rel="noopener">YouTube</a>
+        <a href="/.well-known/ai-catalog.json">ai-catalog.json</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
