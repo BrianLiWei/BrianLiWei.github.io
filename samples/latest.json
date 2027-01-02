@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T02:50:28.287Z",
+  "updatedAt": "2027-01-02T18:54:22.001Z",
   "updatedDate": "2027-01-02",
   "totalDatasets": 5,
   "totalPreviewRows": 245,
@@ -42,6 +42,15 @@
         }
       ],
       "rows": [
+        {
+          "solicitationNumber": "0bb2572d80804282afd7106f2886cef7",
+          "title": "6530--Cart and Utensil Washer",
+          "noticeType": "Special Notice",
+          "agency": "VETERANS AFFAIRS, DEPARTMENT OF",
+          "responseDeadline": "2027-01-06",
+          "modifiedDate": "2027-01-02",
+          "samUrl": "https://sam.gov/opp/0bb2572d80804282afd7106f2886cef7/view"
+        },
         {
           "solicitationNumber": "KUNSF27Q0003",
           "title": "KUNS Wolfpack Cafe Renovation (NAF)",
@@ -482,15 +491,6 @@
           "responseDeadline": "2027-01-08",
           "modifiedDate": "2026-12-31",
           "samUrl": "https://sam.gov/opp/75f0d2f0ce2248e0aa657d3bf5e0e19f/view"
-        },
-        {
-          "solicitationNumber": "SPE4A627T428K",
-          "title": "61--CABLE ASSEMBLY,SPECIAL",
-          "noticeType": "Combined Synopsis/Solicitation",
-          "agency": "DEPT OF DEFENSE",
-          "responseDeadline": "2027-01-06",
-          "modifiedDate": "2026-12-31",
-          "samUrl": "https://sam.gov/opp/a90ee4522f98406da1c8c6662b85f857/view"
         }
       ],
       "rowCount": 50,
@@ -983,21 +983,21 @@
       "rows": [
         {
           "city": "Seattle, WA",
-          "permitNumber": "7097113-CN",
-          "issueDate": "2026-12-30",
+          "permitNumber": "6967077-CN",
+          "issueDate": "2026-12-31",
           "permitType": "New",
-          "estimatedCostUsd": 600040,
-          "address": "850 NW 100TH ST",
-          "description": "Establish use as housing for one detached dwelling unit  per land use code. Existing detached dwelli"
+          "estimatedCostUsd": 11069385,
+          "address": "4215 S TRENTON ST",
+          "description": "Construct new 2 story Community Center commercial building  (mechanical included)  occupy per plan."
         },
         {
           "city": "Chicago, IL",
-          "permitNumber": "101092218",
-          "issueDate": "2026-12-31",
-          "permitType": "PERMIT - REINSTATE REVOKED PMT",
-          "estimatedCostUsd": 1,
-          "address": "4919 W SCHUBERT AVE",
-          "description": "REINSTATEMENT OF PERMIT#101075147, MUST REQUEST INSPECTIONS NO LATER THAN ***JUNE 2027***"
+          "permitNumber": "B200520841",
+          "issueDate": "2027-01-01",
+          "permitType": "PERMIT – EXPRESS PERMIT PROGRAM",
+          "estimatedCostUsd": 100000,
+          "address": "2103 N HOYNE AVE",
+          "description": "SCOPE: ROOF REPLACEMENT. AREA: 1077 SQ. FT. ROOF COVERING: OTHER. LOCATION: ON THE ROOF ONLY.. IL RO"
         },
         {
           "city": "Austin, TX",
@@ -1010,21 +1010,21 @@
         },
         {
           "city": "Seattle, WA",
-          "permitNumber": "7146956-CN",
-          "issueDate": "2026-12-30",
-          "permitType": "New",
-          "estimatedCostUsd": 353192,
-          "address": "10008 13TH AVE NW",
-          "description": "Construct north one-family dwelling (Unit A)  per plan. (Establish use as housing for two detached d"
+          "permitNumber": "7177739-CN",
+          "issueDate": "2026-12-31",
+          "permitType": "Addition/Alteration",
+          "estimatedCostUsd": 150000,
+          "address": "517 11TH AVE E",
+          "description": "Changing cabinetry  repairing poorly done framing  new flooring  new electrical"
         },
         {
           "city": "Chicago, IL",
-          "permitNumber": "101088658",
-          "issueDate": "2026-12-31",
-          "permitType": "PERMIT - RENOVATION/ALTERATION",
-          "estimatedCostUsd": 10,
-          "address": "5653 S PRAIRIE AVE",
-          "description": "AMENDING PERMIT 101075462 - REMOVING (1) BATHROOM PER UNIT FROM SCOPE OF WORK.  TOTAL OF (3) BATHROO"
+          "permitNumber": "B200520695",
+          "issueDate": "2027-01-01",
+          "permitType": "PERMIT – EXPRESS PERMIT PROGRAM",
+          "estimatedCostUsd": 500,
+          "address": "200 N LAFLIN ST",
+          "description": "LINE VOLTAGE ELECTRICAL WORK. ADD 1 CIRCUITS TO EXISTING 2000 AMP SERVICE DISCONNECTING MEANS. RECEP"
         },
         {
           "city": "Austin, TX",
@@ -1037,21 +1037,21 @@
         },
         {
           "city": "Seattle, WA",
-          "permitNumber": "7159366-DM",
-          "issueDate": "2026-12-30",
-          "permitType": "Demolition",
-          "estimatedCostUsd": 835000,
-          "address": "6026 B 43RD AVE NE",
-          "description": "Demolish existing one family dwelling  per plan."
+          "permitNumber": "7178016-CN",
+          "issueDate": "2026-12-31",
+          "permitType": "Addition/Alteration",
+          "estimatedCostUsd": 4500,
+          "address": "426 30TH AVE S",
+          "description": "Construct engineered voluntary seismic retrofit for one family dwelling  subject to field inspection"
         },
         {
           "city": "Chicago, IL",
-          "permitNumber": "101092224",
-          "issueDate": "2026-12-31",
-          "permitType": "PERMIT - REINSTATE REVOKED PMT",
-          "estimatedCostUsd": 1,
-          "address": "7749 S YATES BLVD",
-          "description": "REINSTATEMENT OF PERMIT#101066435, MUST REQUEST INSPECTIONS NO LATER THAN ***JUNE 2027***"
+          "permitNumber": "B200512509",
+          "issueDate": "2027-01-01",
+          "permitType": "PERMIT – EXPRESS PERMIT PROGRAM",
+          "estimatedCostUsd": 56797,
+          "address": "3913 N WHIPPLE ST",
+          "description": "INSTALL SOLAR PANELS ON ROOF OF ACCESSORY BUILDING. ROOF TYPE: SLOPED (2:12 TO 5:12). INVERTER OUTPU"
         },
         {
           "city": "Austin, TX",
@@ -1064,21 +1064,21 @@
         },
         {
           "city": "Seattle, WA",
-          "permitNumber": "7109057-CN",
-          "issueDate": "2026-12-30",
-          "permitType": "Addition/Alteration",
-          "estimatedCostUsd": 491095,
-          "address": "8048 WALLINGFORD AVE N",
-          "description": "Allow housing for one new attached dwelling unit within an existing structure  per land use code. Co"
+          "permitNumber": "7122008-CN",
+          "issueDate": "2026-12-31",
+          "permitType": "New",
+          "estimatedCostUsd": 365096,
+          "address": "1522 M L KING JR WAY",
+          "description": "Construct new west one family dwelling  per plan. (Establish use as single family residences  one wi"
         },
         {
           "city": "Chicago, IL",
-          "permitNumber": "B200524962",
-          "issueDate": "2026-12-31",
+          "permitNumber": "B200525688",
+          "issueDate": "2027-01-01",
           "permitType": "PERMIT – EXPRESS PERMIT PROGRAM",
-          "estimatedCostUsd": 500,
-          "address": "4929 W ERIE ST",
-          "description": "REPAIR OR IN-KIND REPLACEMENT OF 5 PLUMBING FIXTURES AS DESCRIBED IN PERMIT APPLICATION.  INCLUDES R"
+          "estimatedCostUsd": "",
+          "address": "8410 W BRYN MAWR AVE",
+          "description": "ELECTRICAL MAINTENANCE PERMIT. OCCUPANCY: BUSINESS. START DATE: 1/1/2027. END DATE: 1/1/2028. ALL WO"
         },
         {
           "city": "Austin, TX",
@@ -1091,21 +1091,21 @@
         },
         {
           "city": "Seattle, WA",
-          "permitNumber": "7153635-CN",
-          "issueDate": "2026-12-30",
+          "permitNumber": "7172866-CN",
+          "issueDate": "2026-12-31",
           "permitType": "Addition/Alteration",
-          "estimatedCostUsd": 116359,
-          "address": "9008 WALLINGFORD AVE N",
-          "description": "Construct new one-family dwelling (East)  per plan. (Allow housing for one new attached dwelling uni"
+          "estimatedCostUsd": 19842,
+          "address": "2421 E LOUISA ST",
+          "description": "Construct alterations for one family dwelling  per plan"
         },
         {
           "city": "Chicago, IL",
-          "permitNumber": "B200525593",
-          "issueDate": "2026-12-31",
+          "permitNumber": "B200511285",
+          "issueDate": "2027-01-01",
           "permitType": "PERMIT – EXPRESS PERMIT PROGRAM",
-          "estimatedCostUsd": 1500,
-          "address": "1704 N NEWCASTLE AVE",
-          "description": "LINE VOLTAGE ELECTRICAL WORK. NEW PERMANENT 100 AMP SERVICE DISCONNECTING MEANS WITH 1 CIRCUITS. REC"
+          "estimatedCostUsd": 2625,
+          "address": "3913 N WHIPPLE ST",
+          "description": "LINE VOLTAGE ELECTRICAL WORK. ADD 2 CIRCUITS TO EXISTING 200 AMP SERVICE DISCONNECTING MEANS. RECEPT"
         },
         {
           "city": "Austin, TX",
@@ -1118,21 +1118,21 @@
         },
         {
           "city": "Seattle, WA",
-          "permitNumber": "7166841-CN",
-          "issueDate": "2026-12-30",
+          "permitNumber": "7170394-CN",
+          "issueDate": "2026-12-31",
           "permitType": "Addition/Alteration",
-          "estimatedCostUsd": 2887,
-          "address": "5202 41ST AVE SW",
-          "description": "Construct alterations to existing one family dwelling  per plan.  (Allow housing for one new detache"
+          "estimatedCostUsd": 5301295,
+          "address": "809 OLIVE WAY",
+          "description": "Construct alterations to existing mixed used building at decks  per plan."
         },
         {
           "city": "Chicago, IL",
-          "permitNumber": "101091021",
-          "issueDate": "2026-12-31",
-          "permitType": "PERMIT - SIGNS",
-          "estimatedCostUsd": 7000,
-          "address": "4508 N MILWAUKEE AVE",
-          "description": "WEISSBLUTH PEDIACTRICS: INTERNALLY ILLUMINATED FACE-LIT WALL SIGN (N MILWAUKEE AVE ELEVATION) - 3'-8"
+          "permitNumber": "B200523011",
+          "issueDate": "2027-01-01",
+          "permitType": "PERMIT – EXPRESS PERMIT PROGRAM",
+          "estimatedCostUsd": 9500,
+          "address": "4627 S LANGLEY AVE",
+          "description": "FULL REBUILD (SAME AS EXISTING) FOR STEEL PORCH (OPEN) (QUANTITY: 1, LOCATION: FRONT OF BUILDING).  "
         },
         {
           "city": "Austin, TX",
@@ -1145,21 +1145,21 @@
         },
         {
           "city": "Seattle, WA",
-          "permitNumber": "7175358-CN",
-          "issueDate": "2026-12-30",
+          "permitNumber": "7168981-CN",
+          "issueDate": "2026-12-31",
           "permitType": "Addition/Alteration",
-          "estimatedCostUsd": 13626,
-          "address": "1246 NE 100TH ST",
-          "description": "Complete and final for 6568266-CN"
+          "estimatedCostUsd": 31791,
+          "address": "3430 EAST MARGINAL WAY S",
+          "description": "Construct tenant improvements to existing warehouse to install storage racks  per plan."
         },
         {
           "city": "Chicago, IL",
-          "permitNumber": "B200473806",
-          "issueDate": "2026-12-31",
+          "permitNumber": "B200511262",
+          "issueDate": "2027-01-01",
           "permitType": "PERMIT – EXPRESS PERMIT PROGRAM",
-          "estimatedCostUsd": "",
-          "address": "3751 N BROADWAY",
-          "description": "FIRE ALARM: MODIFICATION OF EXISTING SYSTEM. ASSOCIATED BUILDING PERMIT:101080519. AFFECTS: 0 DWELLI"
+          "estimatedCostUsd": 56797,
+          "address": "3913 N WHIPPLE ST",
+          "description": "INSTALL SOLAR PANELS ON ROOF OF PRINCIPAL BUILDING. ROOF TYPE: SLOPED (2:12 TO 5:12). INVERTER OUTPU"
         },
         {
           "city": "Austin, TX",
@@ -1172,21 +1172,21 @@
         },
         {
           "city": "Seattle, WA",
-          "permitNumber": "7175815-CN",
+          "permitNumber": "7097113-CN",
           "issueDate": "2026-12-30",
-          "permitType": "Addition/Alteration",
-          "estimatedCostUsd": 50000,
-          "address": "3051 NE 97TH ST",
-          "description": "Construct alterations to one-family dwelling  per plant  STFI."
+          "permitType": "New",
+          "estimatedCostUsd": 600040,
+          "address": "850 NW 100TH ST",
+          "description": "Establish use as housing for one detached dwelling unit  per land use code. Existing detached dwelli"
         },
         {
           "city": "Chicago, IL",
-          "permitNumber": "B200517640",
+          "permitNumber": "101090302",
           "issueDate": "2026-12-31",
-          "permitType": "PERMIT – EXPRESS PERMIT PROGRAM",
-          "estimatedCostUsd": 300,
-          "address": "1714 N WHIPPLE ST",
-          "description": "TUCKPOINTING AND UNIT MASONRY REPAIR / REPLACEMENT: 10 SQ. FT., LINTEL QTY. 0, MAX. LENGTH 0. LOCATI"
+          "permitType": "PERMIT - RENOVATION/ALTERATION",
+          "estimatedCostUsd": 5000,
+          "address": "808 S MORGAN ST",
+          "description": "SELF-CERT 2019 CBRC: REVISION TO PERMIT #101083642 TO BUILD 2-HOUR RATED DEMISING WALL AT SECOND FLO"
         },
         {
           "city": "Austin, TX",
@@ -1199,21 +1199,21 @@
         },
         {
           "city": "Seattle, WA",
-          "permitNumber": "7122285-CN",
+          "permitNumber": "7146956-CN",
           "issueDate": "2026-12-30",
-          "permitType": "Addition/Alteration",
-          "estimatedCostUsd": 85831,
-          "address": "9010 WALLINGFORD AVE N",
-          "description": "Construct alterations and additions for a two-family dwelling  per plan. ( Allow housing for one new"
+          "permitType": "New",
+          "estimatedCostUsd": 353192,
+          "address": "10008 13TH AVE NW",
+          "description": "Construct north one-family dwelling (Unit A)  per plan. (Establish use as housing for two detached d"
         },
         {
           "city": "Chicago, IL",
-          "permitNumber": "101091887",
+          "permitNumber": "B200525593",
           "issueDate": "2026-12-31",
-          "permitType": "PERMIT - REINSTATE REVOKED PMT",
-          "estimatedCostUsd": 1,
-          "address": "8145 S EUCLID AVE",
-          "description": "REINSTATE PERMIT#100754288,MUST REQUEST INSPECTIONS NO LATER THAN ***JUNE 2027***"
+          "permitType": "PERMIT – EXPRESS PERMIT PROGRAM",
+          "estimatedCostUsd": 1500,
+          "address": "1704 N NEWCASTLE AVE",
+          "description": "LINE VOLTAGE ELECTRICAL WORK. NEW PERMANENT 100 AMP SERVICE DISCONNECTING MEANS WITH 1 CIRCUITS. REC"
         },
         {
           "city": "Austin, TX",
@@ -1226,21 +1226,21 @@
         },
         {
           "city": "Seattle, WA",
-          "permitNumber": "7158465-CN",
+          "permitNumber": "7159366-DM",
           "issueDate": "2026-12-30",
-          "permitType": "Addition/Alteration",
-          "estimatedCostUsd": 181130,
-          "address": "4013 SW DAWSON ST",
-          "description": "Convert additions and alterations to convert single family residence to duplex  existing accessory s"
+          "permitType": "Demolition",
+          "estimatedCostUsd": 835000,
+          "address": "6026 B 43RD AVE NE",
+          "description": "Demolish existing one family dwelling  per plan."
         },
         {
           "city": "Chicago, IL",
-          "permitNumber": "B200525046",
+          "permitNumber": "101091021",
           "issueDate": "2026-12-31",
-          "permitType": "PERMIT – EXPRESS PERMIT PROGRAM",
-          "estimatedCostUsd": 2100,
-          "address": "5009 N MERRIMAC AVE",
-          "description": "LINE VOLTAGE ELECTRICAL WORK. NEW PERMANENT 100 AMP SERVICE DISCONNECTING MEANS WITH 4 CIRCUITS. REC"
+          "permitType": "PERMIT - SIGNS",
+          "estimatedCostUsd": 7000,
+          "address": "4508 N MILWAUKEE AVE",
+          "description": "WEISSBLUTH PEDIACTRICS: INTERNALLY ILLUMINATED FACE-LIT WALL SIGN (N MILWAUKEE AVE ELEVATION) - 3'-8"
         },
         {
           "city": "Austin, TX",
@@ -1253,21 +1253,21 @@
         },
         {
           "city": "Seattle, WA",
-          "permitNumber": "7143450-CN",
+          "permitNumber": "7109057-CN",
           "issueDate": "2026-12-30",
-          "permitType": "New",
-          "estimatedCostUsd": 221556,
-          "address": "8050 WALLINGFORD AVE N",
-          "description": "Allow housing for one new detached dwelling unit  per land use code. Construct one-family dwelling  "
+          "permitType": "Addition/Alteration",
+          "estimatedCostUsd": 491095,
+          "address": "8048 WALLINGFORD AVE N",
+          "description": "Allow housing for one new attached dwelling unit within an existing structure  per land use code. Co"
         },
         {
           "city": "Chicago, IL",
-          "permitNumber": "101092220",
+          "permitNumber": "B200473806",
           "issueDate": "2026-12-31",
-          "permitType": "PERMIT - REINSTATE REVOKED PMT",
-          "estimatedCostUsd": 1,
-          "address": "1929 W MELROSE ST",
-          "description": "REINSTATEMENT OF PERMIT NO 101042303, MUST REQUEST INSPECTIONS NO LATER THAN ***JUNE 2027***"
+          "permitType": "PERMIT – EXPRESS PERMIT PROGRAM",
+          "estimatedCostUsd": "",
+          "address": "3751 N BROADWAY",
+          "description": "FIRE ALARM: MODIFICATION OF EXISTING SYSTEM. ASSOCIATED BUILDING PERMIT:101080519. AFFECTS: 0 DWELLI"
         },
         {
           "city": "Austin, TX",
@@ -1280,21 +1280,21 @@
         },
         {
           "city": "Seattle, WA",
-          "permitNumber": "7154994-BK",
+          "permitNumber": "7153635-CN",
           "issueDate": "2026-12-30",
-          "permitType": "Tenant Improvment",
-          "estimatedCostUsd": 2000000,
-          "address": "1601 2ND AVE",
-          "description": "Construct blanket permit tenant improvements to future tenant on the sixth floor of existing commerc"
+          "permitType": "Addition/Alteration",
+          "estimatedCostUsd": 116359,
+          "address": "9008 WALLINGFORD AVE N",
+          "description": "Construct new one-family dwelling (East)  per plan. (Allow housing for one new attached dwelling uni"
         },
         {
           "city": "Chicago, IL",
-          "permitNumber": "101092222",
+          "permitNumber": "B200517640",
           "issueDate": "2026-12-31",
-          "permitType": "PERMIT - REINSTATE REVOKED PMT",
-          "estimatedCostUsd": 1,
-          "address": "4132 N LAWNDALE AVE",
-          "description": "FINAL REINSTATEMENT OF PERMIT NO #100960112 MUST FINALIZE INSPECTIONS NO LATER THAN ***JUNE 2027*** "
+          "permitType": "PERMIT – EXPRESS PERMIT PROGRAM",
+          "estimatedCostUsd": 300,
+          "address": "1714 N WHIPPLE ST",
+          "description": "TUCKPOINTING AND UNIT MASONRY REPAIR / REPLACEMENT: 10 SQ. FT., LINTEL QTY. 0, MAX. LENGTH 0. LOCATI"
         },
         {
           "city": "Austin, TX",
@@ -1307,21 +1307,21 @@
         },
         {
           "city": "Seattle, WA",
-          "permitNumber": "7177703-CN",
+          "permitNumber": "7166841-CN",
           "issueDate": "2026-12-30",
           "permitType": "Addition/Alteration",
-          "estimatedCostUsd": 10000,
-          "address": "743 N 35TH ST",
-          "description": "Minor interior alterations to existing bakery.  per STFI"
+          "estimatedCostUsd": 2887,
+          "address": "5202 41ST AVE SW",
+          "description": "Construct alterations to existing one family dwelling  per plan.  (Allow housing for one new detache"
         },
         {
           "city": "Chicago, IL",
-          "permitNumber": "B200525478",
+          "permitNumber": "101091887",
           "issueDate": "2026-12-31",
-          "permitType": "PERMIT – EXPRESS PERMIT PROGRAM",
-          "estimatedCostUsd": 2000,
-          "address": "8004 S EVANS AVE",
-          "description": "SCOPE: ROOF REPAIR. AREA: 60 SQ. FT. ROOF COVERING: BUILT-UP ROOF. LOCATION: GARAGE ROOF. IL ROOFING"
+          "permitType": "PERMIT - REINSTATE REVOKED PMT",
+          "estimatedCostUsd": 1,
+          "address": "8145 S EUCLID AVE",
+          "description": "REINSTATE PERMIT#100754288,MUST REQUEST INSPECTIONS NO LATER THAN ***JUNE 2027***"
         },
         {
           "city": "Austin, TX",
@@ -1343,12 +1343,12 @@
         },
         {
           "city": "Chicago, IL",
-          "permitNumber": "101086646",
+          "permitNumber": "B200525046",
           "issueDate": "2026-12-31",
-          "permitType": "PERMIT - RENOVATION/ALTERATION",
-          "estimatedCostUsd": 2500000,
-          "address": "550 W RANDOLPH ST",
-          "description": "SPR 2019 CBRC 7006 SQUARE FOOT 7TH STORY VERTICAL ADDITION AND 422 SQ FT ELEVATOR EQUIPMENT PENTHOUS"
+          "permitType": "PERMIT – EXPRESS PERMIT PROGRAM",
+          "estimatedCostUsd": 2100,
+          "address": "5009 N MERRIMAC AVE",
+          "description": "LINE VOLTAGE ELECTRICAL WORK. NEW PERMANENT 100 AMP SERVICE DISCONNECTING MEANS WITH 4 CIRCUITS. REC"
         },
         {
           "city": "Austin, TX",
@@ -1361,21 +1361,21 @@
         },
         {
           "city": "Seattle, WA",
-          "permitNumber": "7177471-CN",
+          "permitNumber": "7177703-CN",
           "issueDate": "2026-12-30",
           "permitType": "Addition/Alteration",
-          "estimatedCostUsd": 49765,
-          "address": "221 20TH AVE E",
-          "description": "Construct interior alterations to existing one-family dwelling at kitchen  dining  bathrooms and flo"
+          "estimatedCostUsd": 10000,
+          "address": "743 N 35TH ST",
+          "description": "Minor interior alterations to existing bakery.  per STFI"
         },
         {
           "city": "Chicago, IL",
-          "permitNumber": "B200525655",
+          "permitNumber": "101092220",
           "issueDate": "2026-12-31",
-          "permitType": "PERMIT – EXPRESS PERMIT PROGRAM",
-          "estimatedCostUsd": 5000,
-          "address": "3327 S LITUANICA AVE",
-          "description": "LINE VOLTAGE ELECTRICAL WORK. NEW PERMANENT 200 AMP SERVICE DISCONNECTING MEANS WITH 4 CIRCUITS. REC"
+          "permitType": "PERMIT - REINSTATE REVOKED PMT",
+          "estimatedCostUsd": 1,
+          "address": "1929 W MELROSE ST",
+          "description": "REINSTATEMENT OF PERMIT NO 101042303, MUST REQUEST INSPECTIONS NO LATER THAN ***JUNE 2027***"
         },
         {
           "city": "Austin, TX",
@@ -1388,21 +1388,21 @@
         },
         {
           "city": "Seattle, WA",
-          "permitNumber": "7177852-CN",
+          "permitNumber": "7177471-CN",
           "issueDate": "2026-12-30",
           "permitType": "Addition/Alteration",
-          "estimatedCostUsd": 55000,
-          "address": "8432 31ST AVE SW",
-          "description": "Construct addition and alterations to existing one family dwelling  Subject To Field Inspection. (ST"
+          "estimatedCostUsd": 49765,
+          "address": "221 20TH AVE E",
+          "description": "Construct interior alterations to existing one-family dwelling at kitchen  dining  bathrooms and flo"
         },
         {
           "city": "Chicago, IL",
-          "permitNumber": "101091020",
+          "permitNumber": "101092222",
           "issueDate": "2026-12-31",
-          "permitType": "PERMIT - SIGNS",
-          "estimatedCostUsd": 9000,
-          "address": "4508 N MILWAUKEE AVE",
-          "description": "WEISSBLUTH PEDIACTRICS: INTERNALLY ILLUMINATED FACE-LIT / HALO LIT WALL SIGN (W SUNNYSIDE AVE ELEVAT"
+          "permitType": "PERMIT - REINSTATE REVOKED PMT",
+          "estimatedCostUsd": 1,
+          "address": "4132 N LAWNDALE AVE",
+          "description": "FINAL REINSTATEMENT OF PERMIT NO #100960112 MUST FINALIZE INSPECTIONS NO LATER THAN ***JUNE 2027*** "
         },
         {
           "city": "Austin, TX",
@@ -1415,21 +1415,21 @@
         },
         {
           "city": "Seattle, WA",
-          "permitNumber": "7178018-CN",
+          "permitNumber": "7177852-CN",
           "issueDate": "2026-12-30",
           "permitType": "Addition/Alteration",
-          "estimatedCostUsd": 25460,
-          "address": "4005 SW DONOVAN ST",
-          "description": "Replace 9 windows like for like of one family dwelling  subject to field inspection  STFI."
+          "estimatedCostUsd": 55000,
+          "address": "8432 31ST AVE SW",
+          "description": "Construct addition and alterations to existing one family dwelling  Subject To Field Inspection. (ST"
         },
         {
           "city": "Chicago, IL",
-          "permitNumber": "101092212",
+          "permitNumber": "B200525478",
           "issueDate": "2026-12-31",
-          "permitType": "PERMIT - REINSTATE REVOKED PMT",
-          "estimatedCostUsd": 1,
-          "address": "7641 S ST LAWRENCE AVE",
-          "description": "REINSTATEMENT OF PERMIT#101047715, MUST REQUEST INSPECTIONS NO LATER THAN ***AUGUST 2027***"
+          "permitType": "PERMIT – EXPRESS PERMIT PROGRAM",
+          "estimatedCostUsd": 2000,
+          "address": "8004 S EVANS AVE",
+          "description": "SCOPE: ROOF REPAIR. AREA: 60 SQ. FT. ROOF COVERING: BUILT-UP ROOF. LOCATION: GARAGE ROOF. IL ROOFING"
         }
       ],
       "rowCount": 50,
