@@ -20,7 +20,7 @@
       <nav class="nav-links">
         <a href="../#catalog">APIs &amp; MCPs</a>
         <a href="../#samples">Live Samples</a>
-        <a href="../#guides">Guides</a>
+        <a href="./">All 66 Guides</a>
         <a href="../#custom-feeds">Custom Feeds</a>
       </nav>
     </div>
@@ -34,7 +34,7 @@
         <p class="hero-sub">More than half of raw SEC Form D filings are hedge funds, LPs, and SPVs. Our pure-HTTP EDGAR XML parser strips Pooled Investment Funds automatically so you only see real operating startups raising capital.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://apify.com/open-registry-labs/sec-form-d-startup-leads" target="_blank" rel="noopener" data-track-section="guide_cta" data-track-target="sec-form-d-startup-funding-list">sec-form-d-startup-leads ($3.00/1k Free · ~1,666/mo free)</a>
-          <a class="btn" href="../#samples" data-track-section="guide_nav" data-track-target="download_csv">Download Free Sample CSV</a>
+          <a class="btn" href="../#samples" data-track-section="guide_nav" data-track-target="download_csv">Filter Live Sample &amp; CSV</a>
           <a class="btn btn-gold" href="../#custom-feeds" data-track-section="guide_cta" data-track-target="custom_feed">Request Custom Feed</a>
         </div>
       </div>
@@ -53,10 +53,10 @@
 
         <div class="section-head">
           <div>
-            <h2>Live Sample Preview (Auto-Refreshed)</h2>
+            <h2>Live Sample Preview (Auto-Refreshed Daily)</h2>
             <p id="guide-sample-meta">Loading fresh sample rows from official public endpoints…</p>
           </div>
-          <a id="guide-csv-btn" class="btn" href="../samples/sec-form-d-sample.csv" download data-track-section="guide_sample" data-track-target="sec-form-d_csv">Download CSV</a>
+          <a id="guide-csv-btn" class="btn" href="../samples/sec-form-d-sample.csv" download data-track-section="guide_sample" data-track-target="sec-form-d_csv">Download 10-Row CSV</a>
         </div>
         <div class="table-wrap" style="margin-bottom:32px;">
           <table id="guide-sample-table">
@@ -67,7 +67,7 @@
 
         <div class="grid-2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-bottom:32px;">
           <div class="card">
-            <h3 style="margin-top:0;">cURL Quick Start</h3>
+            <h3 style="margin-top:0;">cURL / Clay HTTP Quick Start</h3>
             <pre style="overflow-x:auto;padding:14px;border-radius:10px;background:rgba(15,23,42,.85);font-size:13px;"><code>curl -sS -X POST \
   "https://api.apify.com/v2/acts/open-registry-labs~sec-form-d-startup-leads/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
@@ -91,7 +91,7 @@
         <details open><summary>Why filter out Pooled Investment Funds?</summary><p>VC funds, hedge funds, and SPVs dominate raw Form D volume; excluding them saves budget and keeps outbound CRMs focused on operating startups.</p></details>
         <details open><summary>Are official SEC source URLs included?</summary><p>Yes. Every record links to both the filing index page and raw primary_doc.xml.</p></details>
 
-        <p style="margin-top:32px;opacity:.85;"><a href="../">← Back to Open Registry Labs Hub</a></p>
+        <p style="margin-top:32px;opacity:.85;"><a href="./">← All 66 Guides</a> · <a href="../">Open Registry Labs Hub</a></p>
       </div>
     </section>
   </main>
@@ -114,12 +114,18 @@
         const payload = await res.json();
         const ds = (payload.datasets || []).find((d) => d.key === 'sec-form-d');
         if (!ds) return;
+        const kw = ''.toLowerCase();
+        const matched = kw ? ds.rows.filter((r) => JSON.stringify(r).toLowerCase().includes(kw)) : [];
+        const previewRows = (matched.length >= 2 ? matched : ds.rows).slice(0, 8);
         const meta = document.getElementById('guide-sample-meta');
-        if (meta) meta.textContent = ds.sourceLabel + ' · Updated ' + payload.updatedDate + ' (' + ds.rowCount + ' preview rows)';
+        if (meta) {
+          meta.textContent = ds.sourceLabel + ' · Updated ' + payload.updatedDate +
+            (matched.length >= 2 ? ' (' + matched.length + ' matching rows in today’s sample)' : ' (' + ds.rowCount + ' live rows available)');
+        }
         const tbl = document.getElementById('guide-sample-table');
         const cols = ds.columns.slice(0, 6);
         tbl.querySelector('thead').innerHTML = '<tr>' + cols.map((c) => '<th>' + c.label + '</th>').join('') + '</tr>';
-        tbl.querySelector('tbody').innerHTML = ds.rows.slice(0, 8).map((r) =>
+        tbl.querySelector('tbody').innerHTML = previewRows.map((r) =>
           '<tr>' + cols.map((c) => {
             const v = r[c.key] ?? '';
             const txt = String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');

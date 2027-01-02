@@ -273,6 +273,9 @@ function buildSnippet(tab, actorKey) {
   if (tab === 'python') {
     return `import os\nfrom apify_client import ApifyClient\n\nclient = ApifyClient(os.environ["APIFY_TOKEN"])\nrun = client.actor("open-registry-labs/${actorKey}").call(\n    run_input=${JSON.stringify(a.sampleInput, null, 4)}\n)\nitems = list(client.dataset(run["defaultDatasetId"]).iterate_items())\nprint(f"Fetched {len(items)} verified rows")`;
   }
+  if (tab === 'clay') {
+    return `// Clay HTTP API Enrichment Column (vs 3–5 Clay credits):\n// Method: POST\n// Endpoint: https://api.apify.com/v2/acts/open-registry-labs~${actorKey}/run-sync-get-dataset-items\n// Headers:\n//   Authorization: Bearer {{Apify_Token}}\n//   Content-Type: application/json\n// Body (JSON):\n${JSON.stringify(a.sampleInput, null, 2)}\n// Tip: Use onlyNewSinceLastRun / excludeIds on scheduled tables!`;
+  }
   return `// n8n HTTP Request node:\n// Method: POST\n// URL: https://api.apify.com/v2/acts/open-registry-labs~${actorKey}/run-sync-get-dataset-items\n// Header: Authorization = Bearer {{ $env.APIFY_TOKEN }}\n// Body (JSON):\n${JSON.stringify(a.sampleInput, null, 2)}`;
 }
 
@@ -345,9 +348,16 @@ function escapeHtml(val) {
     .replace(/"/g, '&quot;');
 }
 
+function csvCell(val) {
+  const s = val === null || val === undefined ? '' : String(val);
+  return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
 async function initLiveSamples(inboundAttr) {
   const tabsEl = document.getElementById('sample-tabs');
   const metaEl = document.getElementById('sample-meta');
+  const searchEl = document.getElementById('sample-search');
+  const countEl = document.getElementById('sample-count');
   const headEl = document.getElementById('sample-thead');
   const bodyEl = document.getElementById('sample-tbody');
   const csvBtn = document.getElementById('sample-csv-btn');
@@ -361,29 +371,58 @@ async function initLiveSamples(inboundAttr) {
     const datasets = Array.isArray(payload.datasets) ? payload.datasets : [];
     if (!datasets.length) throw new Error('No sample datasets found');
 
+    let currentDs = datasets[0];
+    let lastFiltered = currentDs.rows;
+
+    const renderRows = () => {
+      const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+      const filtered = q
+        ? currentDs.rows.filter((row) =>
+            currentDs.columns.some((c) => String(row[c.key] ?? '').toLowerCase().includes(q)),
+          )
+        : currentDs.rows;
+      lastFiltered = filtered;
+      const shown = filtered.slice(0, 15);
+      if (countEl) {
+        countEl.textContent = q
+          ? `${filtered.length} / ${currentDs.rows.length} matched (showing ${shown.length})`
+          : `${currentDs.rows.length} live rows (showing ${shown.length})`;
+      }
+      headEl.innerHTML = `<tr>${currentDs.columns.map((c) => `<th>${escapeHtml(c.label)}</th>`).join('')}</tr>`;
+      bodyEl.innerHTML = shown.length
+        ? shown
+            .map(
+              (row) =>
+                `<tr>${currentDs.columns
+                  .map((c) => {
+                    const raw = row[c.key];
+                    const str = raw === null || raw === undefined ? '' : String(raw);
+                    if (str.startsWith('https://')) {
+                      return `<td><a href="${escapeHtml(str)}" target="_blank" rel="noopener">View ↗</a></td>`;
+                    }
+                    return `<td>${escapeHtml(str)}</td>`;
+                  })
+                  .join('')}</tr>`,
+            )
+            .join('')
+        : `<tr><td colspan="${currentDs.columns.length}" style="text-align:center;color:var(--muted);padding:20px;">No rows match "${escapeHtml(q)}" in today’s preview — run the full dataset free on Apify to filter all live records.</td></tr>`;
+
+      if (csvBtn) {
+        csvBtn.textContent = q && filtered.length > 0
+          ? `Download Filtered CSV (Top ${Math.min(10, filtered.length)})`
+          : 'Download 10-Row CSV';
+      }
+    };
+
     const renderDataset = (ds) => {
+      currentDs = ds;
       metaEl.textContent = `${ds.sourceLabel} · Updated ${payload.updatedDate || 'today'} · ${ds.freeAllowance}`;
-      headEl.innerHTML = `<tr>${ds.columns.map((c) => `<th>${escapeHtml(c.label)}</th>`).join('')}</tr>`;
-      bodyEl.innerHTML = ds.rows
-        .map(
-          (row) =>
-            `<tr>${ds.columns
-              .map((c) => {
-                const raw = row[c.key];
-                const str = raw === null || raw === undefined ? '' : String(raw);
-                if (str.startsWith('https://')) {
-                  return `<td><a href="${escapeHtml(str)}" target="_blank" rel="noopener">View ↗</a></td>`;
-                }
-                return `<td>${escapeHtml(str)}</td>`;
-              })
-              .join('')}</tr>`,
-        )
-        .join('');
       csvBtn.href = `./${ds.csvFile}`;
       csvBtn.setAttribute('download', ds.csvFile.split('/').pop());
       csvBtn.dataset.trackTarget = `csv_${ds.key}`;
       runBtn.href = ds.actorUrl;
       runBtn.dataset.trackTarget = `sample_run_${ds.key}`;
+      renderRows();
       tagOutboundApifyLinks(inboundAttr);
     };
 
@@ -400,14 +439,42 @@ async function initLiveSamples(inboundAttr) {
         btn.classList.add('active');
         const picked = datasets.find((d) => d.key === btn.dataset.sampleKey);
         if (picked) {
+          if (searchEl) searchEl.value = '';
           trackEvent(`click/sample-tab/${picked.key}`, `Sample Tab: ${picked.key}`);
           renderDataset(picked);
         }
       });
     });
 
-    csvBtn.addEventListener('click', () => {
+    if (searchEl) {
+      let filterTracked = false;
+      searchEl.addEventListener('input', () => {
+        renderRows();
+        if (!filterTracked && searchEl.value.trim().length >= 2) {
+          filterTracked = true;
+          trackEvent(`click/sample-filter/${currentDs.key}`, `Sample Filter: ${currentDs.key}`);
+        }
+      });
+    }
+
+    csvBtn.addEventListener('click', (ev) => {
+      const q = (searchEl ? searchEl.value : '').trim();
       trackEvent(`click/sample-download/${csvBtn.dataset.trackTarget}`, `Download CSV: ${csvBtn.dataset.trackTarget}`);
+      if (q && lastFiltered.length > 0) {
+        ev.preventDefault();
+        const top10 = lastFiltered.slice(0, 10);
+        const header = currentDs.columns.map((c) => csvCell(c.key)).join(',');
+        const lines = top10.map((r) => currentDs.columns.map((c) => csvCell(r[c.key])).join(','));
+        const blob = new Blob([[header, ...lines].join('\n') + '\n'], { type: 'text/csv;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${currentDs.key}-filtered-top10.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
     });
     runBtn.addEventListener('click', () => {
       trackEvent(`click/sample-cta/${runBtn.dataset.trackTarget}`, `Sample CTA: ${runBtn.dataset.trackTarget}`);

@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
  * Daily zero-cost free sample refresher for https://brianliwei.github.io/
- * Pulls 10 fresh real rows directly from each of the 5 official public government APIs
- * (zero API keys, zero Apify credits), writes samples/latest.json + 5 downloadable CSVs.
+ * Pulls up to 50 fresh real rows per dataset directly from the 5 official public government APIs
+ * (zero API keys, zero Apify credits) into samples/latest.json for instant live filtering,
+ * while keeping static downloadable teaser CSVs capped at 10 rows to drive Apify conversion.
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -14,6 +15,8 @@ mkdirSync(SAMPLES_DIR, { recursive: true });
 
 const UA = 'OpenRegistryLabs/1.0 (wei.brian.li@gmail.com)';
 const SEC_UA = 'SECFormDStartupLeads/1.0 (support@secformdleads.dev)';
+const MAX_JSON_ROWS = 50;
+const MAX_CSV_ROWS = 10;
 
 function csvEscape(val) {
   const s = val === null || val === undefined ? '' : String(val);
@@ -29,7 +32,7 @@ function toCsv(columns, rows) {
 
 async function fetchJson(url, opts = {}) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), opts.timeoutMs ?? 15000);
+  const timer = setTimeout(() => controller.abort(), opts.timeoutMs ?? 18000);
   try {
     const res = await fetch(url, {
       signal: controller.signal,
@@ -49,10 +52,10 @@ async function fetchJson(url, opts = {}) {
 }
 
 async function fetchSamGov() {
-  const url = 'https://sam.gov/api/prod/sgs/v1/search/?random=1&index=opp&page=0&sort=-modifiedDate&size=10&mode=search&responseType=json&is_active=true';
+  const url = 'https://sam.gov/api/prod/sgs/v1/search/?random=1&index=opp&page=0&sort=-modifiedDate&size=50&mode=search&responseType=json&is_active=true';
   const data = await fetchJson(url, { headers: { Accept: 'application/hal+json, application/json' } });
   const list = data?._embedded?.results ?? [];
-  const rows = list.slice(0, 10).map((r) => {
+  const rows = list.slice(0, MAX_JSON_ROWS).map((r) => {
     const hier = Array.isArray(r.organizationHierarchy) ? r.organizationHierarchy : [];
     return {
       solicitationNumber: r.solicitationNumber ?? r._id ?? '',
@@ -67,7 +70,7 @@ async function fetchSamGov() {
   return {
     key: 'sam-gov',
     title: 'SAM.gov Federal Contracts & RFPs',
-    sourceLabel: 'Official SAM.gov Active Opportunities',
+    sourceLabel: 'Official SAM.gov Active Opportunities (Top 50 Live)',
     actorUrl: 'https://apify.com/open-registry-labs/us-sam-gov-contracts',
     freeAllowance: '~2,000 enriched RFPs/mo free',
     csvFile: 'samples/sam-gov-sample.csv',
@@ -88,7 +91,7 @@ async function fetchSecFormD() {
   const end = new Date();
   const start = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000);
   const fmt = (d) => d.toISOString().slice(0, 10);
-  const url = `https://efts.sec.gov/LATEST/search-index?forms=D&dateRange=custom&startdt=${fmt(start)}&enddt=${fmt(end)}&from=0&size=25`;
+  const url = `https://efts.sec.gov/LATEST/search-index?forms=D&dateRange=custom&startdt=${fmt(start)}&enddt=${fmt(end)}&from=0&size=100`;
   const data = await fetchJson(url, { headers: { 'User-Agent': SEC_UA } });
   const hits = data?.hits?.hits ?? [];
   const rows = [];
@@ -96,7 +99,7 @@ async function fetchSecFormD() {
   for (const h of hits) {
     const src = h._source ?? {};
     const name = Array.isArray(src.display_names) ? String(src.display_names[0] ?? '').replace(/\s*\(CIK.*\)$/i, '').trim() : '';
-    if (!name || /fund|partners|lp\b|spv\b|capital/i.test(name)) continue;
+    if (!name || /\b(fund|funds|partners|lp|llp|spv|capital|ventures|holdings|trust|series)\b/i.test(name)) continue;
     const key = name.toLowerCase();
     if (seen.has(key)) continue;
     seen.add(key);
@@ -113,7 +116,7 @@ async function fetchSecFormD() {
       cik,
       edgarUrl: cik && adsh ? `https://www.sec.gov/Archives/edgar/data/${Number(cik)}/${adsh.replace(/-/g, '')}/${adsh}-index.htm` : '',
     });
-    if (rows.length >= 10) break;
+    if (rows.length >= MAX_JSON_ROWS) break;
   }
   return {
     key: 'sec-form-d',
@@ -137,54 +140,56 @@ async function fetchSecFormD() {
 
 async function fetchUsPermits() {
   const [seattle, chicago, austin] = await Promise.allSettled([
-    fetchJson('https://data.seattle.gov/resource/76t5-zqzr.json?$order=issueddate%20DESC&$where=issueddate%20IS%20NOT%20NULL&$limit=4'),
-    fetchJson('https://data.cityofchicago.org/resource/ydr8-5enu.json?$order=issue_date%20DESC&$where=issue_date%20IS%20NOT%20NULL&$limit=4'),
-    fetchJson('https://data.austintexas.gov/resource/3syk-w9eu.json?$order=issue_date%20DESC&$where=issue_date%20IS%20NOT%20NULL&$limit=4', { timeoutMs: 9000 }),
+    fetchJson('https://data.seattle.gov/resource/76t5-zqzr.json?$order=issueddate%20DESC&$where=issueddate%20IS%20NOT%20NULL&$limit=18'),
+    fetchJson('https://data.cityofchicago.org/resource/ydr8-5enu.json?$order=issue_date%20DESC&$where=issue_date%20IS%20NOT%20NULL&$limit=18'),
+    fetchJson('https://data.austintexas.gov/resource/3syk-w9eu.json?$order=issue_date%20DESC&$where=issue_date%20IS%20NOT%20NULL&$limit=18', { timeoutMs: 12000 }),
   ]);
-  const rows = [];
+  const buckets = [];
   if (seattle.status === 'fulfilled' && Array.isArray(seattle.value)) {
-    for (const r of seattle.value) {
-      rows.push({
-        city: 'Seattle, WA',
-        permitNumber: r.permitnum ?? '',
-        issueDate: String(r.issueddate ?? '').slice(0, 10),
-        permitType: r.permittypedesc ?? r.permitclass ?? '',
-        estimatedCostUsd: r.estprojectcost ? Number(r.estprojectcost) : '',
-        address: r.originaladdress1 ?? '',
-        description: String(r.description ?? '').slice(0, 100),
-      });
-    }
+    buckets.push(seattle.value.map((r) => ({
+      city: 'Seattle, WA',
+      permitNumber: r.permitnum ?? '',
+      issueDate: String(r.issueddate ?? '').slice(0, 10),
+      permitType: r.permittypedesc ?? r.permitclass ?? '',
+      estimatedCostUsd: r.estprojectcost ? Number(r.estprojectcost) : '',
+      address: r.originaladdress1 ?? '',
+      description: String(r.description ?? '').slice(0, 100),
+    })));
   }
   if (chicago.status === 'fulfilled' && Array.isArray(chicago.value)) {
-    for (const r of chicago.value) {
-      rows.push({
-        city: 'Chicago, IL',
-        permitNumber: r.permit_ ?? '',
-        issueDate: String(r.issue_date ?? '').slice(0, 10),
-        permitType: r.permit_type ?? '',
-        estimatedCostUsd: r.reported_cost ? Number(r.reported_cost) : '',
-        address: [r.street_number, r.street_direction, r.street_name].filter(Boolean).join(' '),
-        description: String(r.work_description ?? '').slice(0, 100),
-      });
-    }
+    buckets.push(chicago.value.map((r) => ({
+      city: 'Chicago, IL',
+      permitNumber: r.permit_ ?? '',
+      issueDate: String(r.issue_date ?? '').slice(0, 10),
+      permitType: r.permit_type ?? '',
+      estimatedCostUsd: r.reported_cost ? Number(r.reported_cost) : '',
+      address: [r.street_number, r.street_direction, r.street_name].filter(Boolean).join(' '),
+      description: String(r.work_description ?? '').slice(0, 100),
+    })));
   }
   if (austin.status === 'fulfilled' && Array.isArray(austin.value)) {
-    for (const r of austin.value) {
-      rows.push({
-        city: 'Austin, TX',
-        permitNumber: r.permit_number ?? '',
-        issueDate: String(r.issue_date ?? '').slice(0, 10),
-        permitType: r.permit_type_desc ?? r.work_class ?? '',
-        estimatedCostUsd: r.total_job_valuation ? Number(r.total_job_valuation) : '',
-        address: r.original_address1 ?? '',
-        description: String(r.description ?? '').slice(0, 100),
-      });
+    buckets.push(austin.value.map((r) => ({
+      city: 'Austin, TX',
+      permitNumber: r.permit_number ?? '',
+      issueDate: String(r.issue_date ?? '').slice(0, 10),
+      permitType: r.permit_type_desc ?? r.work_class ?? '',
+      estimatedCostUsd: r.total_job_valuation ? Number(r.total_job_valuation) : '',
+      address: r.original_address1 ?? '',
+      description: String(r.description ?? '').slice(0, 100),
+    })));
+  }
+  // Round-robin interleave so every city appears evenly in top 10 CSV & 50 JSON
+  const rows = [];
+  const maxLen = Math.max(0, ...buckets.map((b) => b.length));
+  for (let i = 0; i < maxLen && rows.length < MAX_JSON_ROWS; i++) {
+    for (const b of buckets) {
+      if (i < b.length && rows.length < MAX_JSON_ROWS) rows.push(b[i]);
     }
   }
   return {
     key: 'us-permits',
     title: 'US Building, Solar & Construction Permits',
-    sourceLabel: 'Official Municipal Socrata SODA Feeds (6 US Metros)',
+    sourceLabel: 'Official Municipal Socrata SODA Feeds (Seattle · Chicago · Austin)',
     actorUrl: 'https://apify.com/open-registry-labs/us-building-solar-permits',
     freeAllowance: '~2,500 normalized permits/mo free',
     csvFile: 'samples/us-permits-sample.csv',
@@ -197,15 +202,15 @@ async function fetchUsPermits() {
       { key: 'address', label: 'Address' },
       { key: 'description', label: 'Scope' },
     ],
-    rows: rows.slice(0, 10),
+    rows,
   };
 }
 
 async function fetchUsNpi() {
-  const url = 'https://npiregistry.cms.hhs.gov/api/?version=2.1&state=CA&taxonomy_description=Dentist&enumeration_type=NPI-2&limit=10';
+  const url = 'https://npiregistry.cms.hhs.gov/api/?version=2.1&state=CA&taxonomy_description=Dentist&enumeration_type=NPI-2&limit=50';
   const data = await fetchJson(url);
   const list = data?.results ?? [];
-  const rows = list.slice(0, 10).map((r) => {
+  const rows = list.slice(0, MAX_JSON_ROWS).map((r) => {
     const loc = (r.addresses ?? []).find((a) => a.address_purpose === 'LOCATION') ?? r.addresses?.[0] ?? {};
     const tax = (r.taxonomies ?? []).find((t) => t.primary) ?? r.taxonomies?.[0] ?? {};
     const auth = [r.basic?.authorized_official_first_name, r.basic?.authorized_official_last_name].filter(Boolean).join(' ');
@@ -287,7 +292,7 @@ async function fetchUkVisa() {
   const seen = new Set();
   let headerSkipped = false;
 
-  while (rows.length < 10) {
+  while (rows.length < MAX_JSON_ROWS) {
     const { done, value } = await reader.read();
     if (done) break;
     buf += dec.decode(value, { stream: true });
@@ -301,7 +306,8 @@ async function fetchUkVisa() {
       }
       const cols = parseCsvLine(line);
       const [org, city, county, rating, route] = cols;
-      if (!org || !city || !city.toLowerCase().includes('london')) continue;
+      if (!org || !city) continue;
+      if (!rating || !rating.toLowerCase().includes('a rating')) continue;
       if (!route || !route.toLowerCase().includes('skilled worker')) continue;
       const key = `${org.toLowerCase()}|${city.toLowerCase()}`;
       if (seen.has(key)) continue;
@@ -314,14 +320,14 @@ async function fetchUkVisa() {
         route: route || '',
         registerDate,
       });
-      if (rows.length >= 10) break;
+      if (rows.length >= MAX_JSON_ROWS) break;
     }
   }
   try { await reader.cancel(); } catch { /* ignore */ }
 
   return {
     key: 'uk-visa',
-    title: 'UK Visa Sponsor Register (London Skilled Worker)',
+    title: 'UK Visa Sponsor Register (All UK A-Rated Skilled Worker)',
     sourceLabel: `Official UK Home Office Daily CSV (${registerDate})`,
     actorUrl: 'https://apify.com/open-registry-labs/uk-visa-sponsor-leads',
     freeAllowance: '~5,000 deduplicated sponsors/mo free',
@@ -346,23 +352,26 @@ async function main() {
     if (!ds.rows || ds.rows.length === 0) {
       throw new Error(`Zero sample rows returned for ${ds.key}`);
     }
-    const csvContent = toCsv(ds.columns, ds.rows);
+    // Keep static downloadable teaser CSV capped at 10 rows to drive Apify conversion
+    const csvContent = toCsv(ds.columns, ds.rows.slice(0, MAX_CSV_ROWS));
     writeFileSync(join(ROOT, ds.csvFile), csvContent, 'utf8');
     datasets.push({
       ...ds,
       rowCount: ds.rows.length,
+      csvTeaserCount: Math.min(MAX_CSV_ROWS, ds.rows.length),
     });
-    console.log(`[ok] ${ds.key}: ${ds.rows.length} rows -> ${ds.csvFile}`);
+    console.log(`[ok] ${ds.key}: ${ds.rows.length} json rows (${Math.min(MAX_CSV_ROWS, ds.rows.length)} csv teaser) -> ${ds.csvFile}`);
   }
 
   const payload = {
     updatedAt: new Date().toISOString(),
     updatedDate: new Date().toISOString().slice(0, 10),
     totalDatasets: datasets.length,
+    totalPreviewRows: datasets.reduce((s, d) => s + d.rowCount, 0),
     datasets,
   };
   writeFileSync(join(SAMPLES_DIR, 'latest.json'), JSON.stringify(payload, null, 2) + '\n', 'utf8');
-  console.log(`[done] wrote samples/latest.json (${datasets.length} datasets)`);
+  console.log(`[done] wrote samples/latest.json (${datasets.length} datasets, ${payload.totalPreviewRows} total live rows)`);
 }
 
 main().catch((err) => {

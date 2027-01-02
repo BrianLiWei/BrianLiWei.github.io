@@ -239,6 +239,10 @@
             <div class="tabs" id="sample-tabs" style="margin-bottom:0;"></div>
             <div class="sample-meta" id="sample-meta">Loading latest verified sample rows…</div>
           </div>
+          <div class="sample-filter-row">
+            <input id="sample-search" type="search" placeholder="Filter rows by city, state, agency, or keyword…" aria-label="Filter live sample rows" />
+            <span class="sample-count" id="sample-count">Loading…</span>
+          </div>
           <div class="table-wrap sample-table-wrap">
             <table>
               <thead id="sample-thead"></thead>
@@ -316,6 +320,7 @@
               <button class="tab" data-tab="cursor">Cursor</button>
               <button class="tab" data-tab="vscode">VS Code</button>
               <button class="tab" data-tab="n8n">n8n</button>
+              <button class="tab" data-tab="clay">Clay HTTP</button>
               <button class="tab" data-tab="curl">cURL</button>
               <button class="tab" data-tab="python">Python</button>
             </div>
@@ -387,10 +392,13 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>10 Engineering &amp; Registry Data Guides</h2>
-            <p>Technical walkthroughs, API comparisons, and MCP setup recipes — indexed for humans and AI search engines.</p>
+            <h2>66 Engineering &amp; Vertical Data Guides</h2>
+            <p>Live-data walkthroughs, state/city feeds, API comparisons, and Clay HTTP recipes — refreshed daily and indexed for Google, Bing &amp; AI search.</p>
           </div>
-          <a href="./sitemap.xml" target="_blank" rel="noopener"><code>/sitemap.xml</code></a>
+          <div style="display:flex;gap:14px;align-items:center;">
+            <a class="btn" href="./guides/">Browse all 66 guides →</a>
+            <a href="./sitemap.xml" target="_blank" rel="noopener"><code>/sitemap.xml</code></a>
+          </div>
         </div>
         <div class="guide-grid">
           <a class="guide-card" href="./guides/sam-gov-api-without-api-key.html"><span class="guide-tag">SAM.gov</span><h3>How to Pull Live SAM.gov RFPs Without an API Key</h3><p>Bypass Login.gov &amp; 10 req/day limits with CO emails &amp; phones.</p></a>

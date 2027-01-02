@@ -486,6 +486,38 @@ footer {
   gap: 10px;
   margin-top: 14px;
 }
+.sample-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.sample-filter-row input[type="search"] {
+  flex: 1;
+  min-width: 240px;
+  background: var(--bg-elev);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 9px 13px;
+  font-size: 0.88rem;
+  font-family: var(--sans);
+}
+.sample-filter-row input[type="search"]:focus {
+  outline: none;
+  border-color: var(--cyan);
+}
+.sample-count {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--cyan);
+  background: var(--cyan-soft);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 4px 11px;
+  white-space: nowrap;
+}
 
 /* Programmatic Guides */
 .guide-grid {

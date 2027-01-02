@@ -21,17 +21,20 @@
 
 Pass an Apify API token as `Authorization: Bearer <APIFY_TOKEN>` on Streamable HTTP MCP calls or REST API calls (`https://api.apify.com/v2/acts/open-registry-labs~<actor-name>/run-sync-get-dataset-items`).
 
-## Daily Free Sample CSVs & JSON (Zero Signup)
+## Daily Free Sample Data (245 Live Rows, Zero Signup)
 
-- Combined JSON feed (10 live rows per Actor, refreshed daily): https://brianliwei.github.io/samples/latest.json
-- SAM.gov RFPs CSV: https://brianliwei.github.io/samples/sam-gov-sample.csv
-- SEC Form D Startup Leads CSV: https://brianliwei.github.io/samples/sec-form-d-sample.csv
-- US Building & Solar Permits CSV: https://brianliwei.github.io/samples/us-permits-sample.csv
-- US Healthcare NPI Clinics CSV: https://brianliwei.github.io/samples/us-npi-sample.csv
-- UK Visa Sponsors CSV: https://brianliwei.github.io/samples/uk-visa-sample.csv
+- Combined JSON feed (~50 live rows per Actor, refreshed daily): https://brianliwei.github.io/samples/latest.json
+- SAM.gov RFPs CSV (10-row teaser): https://brianliwei.github.io/samples/sam-gov-sample.csv
+- SEC Form D Startup Leads CSV (10-row teaser): https://brianliwei.github.io/samples/sec-form-d-sample.csv
+- US Building & Solar Permits CSV (10-row teaser): https://brianliwei.github.io/samples/us-permits-sample.csv
+- US Healthcare NPI Clinics CSV (10-row teaser): https://brianliwei.github.io/samples/us-npi-sample.csv
+- UK Visa Sponsors CSV (10-row teaser): https://brianliwei.github.io/samples/uk-visa-sample.csv
 
-## Engineering & Data Guides (10 Pages)
+## Engineering & Vertical Data Guides (66 Pages + Hub)
 
+- Browse all 66 live-data guides: https://brianliwei.github.io/guides/
+- Sitemap (71 URLs): https://brianliwei.github.io/sitemap.xml
+- [Clay HTTP API Enrichment: SEC Form D & SAM.gov at $0.002/Row](https://brianliwei.github.io/guides/clay-http-api-enrichment-sec-sam-gov.html)
 - [How to Pull Live SAM.gov RFPs Without an API Key](https://brianliwei.github.io/guides/sam-gov-api-without-api-key.html)
 - [Active Federal Cybersecurity & IT RFPs Feed](https://brianliwei.github.io/guides/sam-gov-cybersecurity-it-rfps.html)
 - [Daily Newly Funded US Startups (SEC Form D)](https://brianliwei.github.io/guides/sec-form-d-startup-funding-list.html)

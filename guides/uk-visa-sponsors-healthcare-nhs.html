@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Healthcare, Care &amp; NHS UK Visa Sponsor Employers (Daily CSV API) | Open Registry Labs</title>
+  <meta name="description" content="Filter 140,000+ licensed UK visa sponsor employers for Healthcare, Care &amp; NHS from the auto-discovered daily Home Office GOV.UK register, deduplicated." />
+  <link rel="canonical" href="https://brianliwei.github.io/guides/uk-visa-sponsors-healthcare-nhs.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Healthcare, Care &amp; NHS UK Visa Sponsor Employers (Daily CSV API)" />
+  <meta property="og:description" content="Filter 140,000+ licensed UK visa sponsor employers for Healthcare, Care &amp; NHS from the auto-discovered daily Home Office GOV.UK register, deduplicated." />
+  <meta property="og:url" content="https://brianliwei.github.io/guides/uk-visa-sponsors-healthcare-nhs.html" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Healthcare, Care & NHS UK Visa Sponsor Employers List","description":"Filter 140,000+ licensed UK visa sponsor employers for Healthcare, Care & NHS from the auto-discovered daily Home Office GOV.UK register, deduplicated.","dateModified":"2027-01-02","author":{"@type":"Organization","name":"Open Registry Labs","url":"https://brianliwei.github.io/"},"mainEntityOfPage":"https://brianliwei.github.io/guides/uk-visa-sponsors-healthcare-nhs.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this include Skilled Worker and Scale-up routes?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pass any official Home Office route in the routes array."}},{"@type":"Question","name":"Can I cross-check directors for UK sponsors?","acceptedAnswer":{"@type":"Answer","text":"Yes. Chain organisation names into our UK Companies House API for active director profiles."}}]}]}</script>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../"><span class="brand-dot"></span> Open Registry Labs</a>
+      <nav class="nav-links">
+        <a href="../#catalog">APIs &amp; MCPs</a>
+        <a href="../#samples">Live Samples</a>
+        <a href="./">All 66 Guides</a>
+        <a href="../#custom-feeds">Custom Feeds</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding-bottom:36px;">
+      <div class="container">
+        <span class="eyebrow">UK Home Office · Healthcare, Care &amp; NHS</span>
+        <h1 style="font-size:clamp(2rem,4vw,3rem);">Healthcare, Care &amp; NHS UK Visa Sponsor Employers List</h1>
+        <p class="hero-sub">Automatically discovers today’s rotating GOV.UK Register of Licensed Sponsors CSV, deduplicates multi-route employers, and filters A-rated Healthcare, Care &amp; NHS sponsors in under 2 seconds.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://apify.com/open-registry-labs/uk-visa-sponsor-leads/examples/uk-healthcare-nhs-visa-sponsors" target="_blank" rel="noopener" data-track-section="guide_cta" data-track-target="uk-visa-sponsors-healthcare-nhs">Open Healthcare, Care &amp; NHS Preset (~5,000/mo free)</a>
+          <a class="btn" href="../#samples" data-track-section="guide_nav" data-track-target="download_csv">Filter Live Sample &amp; CSV</a>
+          <a class="btn btn-gold" href="../#custom-feeds" data-track-section="guide_cta" data-track-target="custom_feed">Request Custom Feed</a>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:24px;">
+      <div class="container">
+        <div class="card" style="margin-bottom:28px;">
+          <h2 style="margin-top:0;">Key Capabilities</h2>
+          <ul style="margin:12px 0 0;padding-left:20px;line-height:1.8;">
+            <li>Dynamically resolves the daily assets.publishing.service.gov.uk CSV URL.</li>
+            <li>Deduplicates company + city combinations so you never pay twice for multi-route licences.</li>
+            <li>Lowest cost in our suite: $1.00/1k Free ($0.70/1k Gold+, ~5,000/mo free).</li>
+          </ul>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <h2>Live Sample Preview (Auto-Refreshed Daily)</h2>
+            <p id="guide-sample-meta">Loading fresh sample rows from official public endpoints…</p>
+          </div>
+          <a id="guide-csv-btn" class="btn" href="../samples/uk-visa-sample.csv" download data-track-section="guide_sample" data-track-target="uk-visa_csv">Download 10-Row CSV</a>
+        </div>
+        <div class="table-wrap" style="margin-bottom:32px;">
+          <table id="guide-sample-table">
+            <thead><tr><th>Loading…</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="grid-2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-bottom:32px;">
+          <div class="card">
+            <h3 style="margin-top:0;">cURL / Clay HTTP Quick Start</h3>
+            <pre style="overflow-x:auto;padding:14px;border-radius:10px;background:rgba(15,23,42,.85);font-size:13px;"><code>curl -sS -X POST \
+  "https://api.apify.com/v2/acts/open-registry-labs~uk-visa-sponsor-leads/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"routes":["Skilled Worker"],"ratings":["A rating"],"deduplicateByCompany":true,"maxResults":100}'</code></pre>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0;">MCP Server Config (Claude / Cursor)</h3>
+            <pre style="overflow-x:auto;padding:14px;border-radius:10px;background:rgba(15,23,42,.85);font-size:13px;"><code>{
+  "mcpServers": {
+    "uk-visa-sponsor-leads": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=open-registry-labs/uk-visa-sponsor-leads"
+    }
+  }
+}</code></pre>
+          </div>
+        </div>
+
+        <h2>Frequently Asked Questions</h2>
+        <details open><summary>Does this include Skilled Worker and Scale-up routes?</summary><p>Yes. Pass any official Home Office route in the routes array.</p></details>
+        <details open><summary>Can I cross-check directors for UK sponsors?</summary><p>Yes. Chain organisation names into our UK Companies House API for active director profiles.</p></details>
+
+        <p style="margin-top:32px;opacity:.85;"><a href="./">← All 66 Guides</a> · <a href="../">Open Registry Labs Hub</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>© 2026–2027 Open Registry Labs · Independent tool indexing public registries · Not affiliated with any government agency</div>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;">
+        <a href="https://apify.com/open-registry-labs" target="_blank" rel="noopener">Apify</a>
+        <a href="https://github.com/BrianLiWei/open-registry-mcp" target="_blank" rel="noopener">GitHub</a>
+        <a href="../llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (async () => {
+      try {
+        const res = await fetch('../samples/latest.json');
+        const payload = await res.json();
+        const ds = (payload.datasets || []).find((d) => d.key === 'uk-visa');
+        if (!ds) return;
+        const kw = 'Care'.toLowerCase();
+        const matched = kw ? ds.rows.filter((r) => JSON.stringify(r).toLowerCase().includes(kw)) : [];
+        const previewRows = (matched.length >= 2 ? matched : ds.rows).slice(0, 8);
+        const meta = document.getElementById('guide-sample-meta');
+        if (meta) {
+          meta.textContent = ds.sourceLabel + ' · Updated ' + payload.updatedDate +
+            (matched.length >= 2 ? ' (' + matched.length + ' matching rows in today’s sample)' : ' (' + ds.rowCount + ' live rows available)');
+        }
+        const tbl = document.getElementById('guide-sample-table');
+        const cols = ds.columns.slice(0, 6);
+        tbl.querySelector('thead').innerHTML = '<tr>' + cols.map((c) => '<th>' + c.label + '</th>').join('') + '</tr>';
+        tbl.querySelector('tbody').innerHTML = previewRows.map((r) =>
+          '<tr>' + cols.map((c) => {
+            const v = r[c.key] ?? '';
+            const txt = String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+            return '<td>' + (String(v).startsWith('https://') ? '<a href="' + txt + '" target="_blank" rel="noopener">Link ↗</a>' : txt) + '</td>';
+          }).join('') + '</tr>'
+        ).join('');
+      } catch (e) {
+        const meta = document.getElementById('guide-sample-meta');
+        if (meta) meta.textContent = 'Live preview temporarily unavailable — use the CSV link above.';
+      }
+    })();
+  </script>
+  <script data-goatcounter="https://openregistrylabs.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <script src="../app.js"></script>
+</body>
+</html>

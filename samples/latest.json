@@ -1,12 +1,13 @@
 {
-  "updatedAt": "2027-01-02T01:41:47.162Z",
+  "updatedAt": "2027-01-02T02:50:28.287Z",
   "updatedDate": "2027-01-02",
   "totalDatasets": 5,
+  "totalPreviewRows": 245,
   "datasets": [
     {
       "key": "sam-gov",
       "title": "SAM.gov Federal Contracts & RFPs",
-      "sourceLabel": "Official SAM.gov Active Opportunities",
+      "sourceLabel": "Official SAM.gov Active Opportunities (Top 50 Live)",
       "actorUrl": "https://apify.com/open-registry-labs/us-sam-gov-contracts",
       "freeAllowance": "~2,000 enriched RFPs/mo free",
       "csvFile": "samples/sam-gov-sample.csv",
@@ -41,6 +42,15 @@
         }
       ],
       "rows": [
+        {
+          "solicitationNumber": "KUNSF27Q0003",
+          "title": "KUNS Wolfpack Cafe Renovation (NAF)",
+          "noticeType": "Solicitation",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "2027-01-14",
+          "modifiedDate": "2027-01-02",
+          "samUrl": "https://sam.gov/opp/56227596131b4f46b6218c6977a53847/view"
+        },
         {
           "solicitationNumber": "2031JW26Q00116",
           "title": "Customer Assistance Unit (CAU) Call Center Facility and Support Services",
@@ -130,9 +140,361 @@
           "responseDeadline": "2027-01-07",
           "modifiedDate": "2027-01-01",
           "samUrl": "https://sam.gov/opp/78396513de1f43ce8d593e76ee9ed19f/view"
+        },
+        {
+          "solicitationNumber": "86615527R00001",
+          "title": "Master Subservicer Support Services",
+          "noticeType": "Combined Synopsis/Solicitation",
+          "agency": "HOUSING AND URBAN DEVELOPMENT, DEPARTMENT OF",
+          "responseDeadline": "2027-02-24",
+          "modifiedDate": "2027-01-01",
+          "samUrl": "https://sam.gov/opp/3b46b2bc81c54090b9fed9f1ece4bba6/view"
+        },
+        {
+          "solicitationNumber": "36C26126Q1279",
+          "title": "Z2DA--Install and Upgrade 2nd Floor Duct Work   Project 612A4-18-202  VA Medical Center Mather, CA",
+          "noticeType": "Solicitation",
+          "agency": "VETERANS AFFAIRS, DEPARTMENT OF",
+          "responseDeadline": "2027-01-15",
+          "modifiedDate": "2027-01-01",
+          "samUrl": "https://sam.gov/opp/33af15ee8d834566b8e7f65b86571ad0/view"
+        },
+        {
+          "solicitationNumber": "N0010427QFB14",
+          "title": "SPACER,RING",
+          "noticeType": "Solicitation",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "2027-02-01",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/41c333bde8514965a4ce9cb1ff3693cc/view"
+        },
+        {
+          "solicitationNumber": "N0010427QZA33",
+          "title": "NUT,SELF-LOCKING,HE",
+          "noticeType": "Solicitation",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "2027-02-01",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/3fb674682f2a45e0ad864dcfca9fb2ea/view"
+        },
+        {
+          "solicitationNumber": "RFISS-27-190",
+          "title": "IT Hardware/Infrastructure - Refresh for Pearl Harbor",
+          "noticeType": "Sources Sought",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "2027-01-14",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/af3c617fa94d4eba8487350b53d99f91/view"
+        },
+        {
+          "solicitationNumber": "N0010426QND45",
+          "title": "POPPET,GAGE CONNECT",
+          "noticeType": "Solicitation",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "2027-02-03",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/d5b8376985014ceb832d9ed32c2061fb/view"
+        },
+        {
+          "solicitationNumber": "SPRMM127QKB80",
+          "title": "COVER,END,LOWER",
+          "noticeType": "Solicitation",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "2027-02-01",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/0d499377d77d4eacb0ce08e6463f3f8b/view"
+        },
+        {
+          "solicitationNumber": "N0010427QBF49",
+          "title": "ADAPTER,STRAIGHT,PI",
+          "noticeType": "Solicitation",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "2027-02-01",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/cc767be2bbca41e6996a88457e56cc58/view"
+        },
+        {
+          "solicitationNumber": "N0010427QFB15",
+          "title": "VALVE,BALL",
+          "noticeType": "Solicitation",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "2027-02-01",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/220b417caae14946abd0aa6252b4984b/view"
+        },
+        {
+          "solicitationNumber": "N0010427QFB18",
+          "title": "VALVE,BALL",
+          "noticeType": "Solicitation",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "2027-02-01",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/d43918bcbb2e4d15a422dc7be34b2f18/view"
+        },
+        {
+          "solicitationNumber": "N0010427QAB10",
+          "title": "TONER WASTE BOTTLE",
+          "noticeType": "Solicitation",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "2027-02-01",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/df6a164bdaf346f0b90494ddfe7fee6e/view"
+        },
+        {
+          "solicitationNumber": "N0010427QFB08",
+          "title": "CONNECTOR,FLEXIBLE",
+          "noticeType": "Solicitation",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "2027-01-11",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/070787ba002342c4ad3efab4742b8f74/view"
+        },
+        {
+          "solicitationNumber": "N0010427QFB10",
+          "title": "FLANGE,COUPLING",
+          "noticeType": "Solicitation",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "2027-01-12",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/54a54b443e2b41699234bdc3a146d805/view"
+        },
+        {
+          "solicitationNumber": "36C26227Q0146",
+          "title": "J041--KITCHEN HOOD PMIR  - Base +4 ($0.00) [605] | POP: 02/01/2027 - 01/31/2032",
+          "noticeType": "Combined Synopsis/Solicitation",
+          "agency": "VETERANS AFFAIRS, DEPARTMENT OF",
+          "responseDeadline": "2027-01-15",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/f8f463f3d259465e9f7e699d7fbec0ce/view"
+        },
+        {
+          "solicitationNumber": "SPRMM126QGF04",
+          "title": "CIRCUIT CARD ASSEMB",
+          "noticeType": "Solicitation",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "2027-02-01",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/676bfb01ab994ecd9428644a95ef1b36/view"
+        },
+        {
+          "solicitationNumber": "SPRMM126QMA89",
+          "title": "VALVE,DIAPHRAGM CON",
+          "noticeType": "Solicitation",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "2027-01-13",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/c01d919562b044439ee273ff28c929d7/view"
+        },
+        {
+          "solicitationNumber": "N0010427QBF46",
+          "title": "PARTS KIT,SEAL REPL",
+          "noticeType": "Solicitation",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "2027-02-01",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/f58cef05ad884a74b1c6a36f2d865f4a/view"
+        },
+        {
+          "solicitationNumber": "SPRMM127QGB04",
+          "title": "ANTENNA",
+          "noticeType": "Solicitation",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "2027-01-04",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/fd06ddc2fdaa469aa487e60340c87497/view"
+        },
+        {
+          "solicitationNumber": "SPRMM127QHA63",
+          "title": "CIRCUIT CARD ASSEMB",
+          "noticeType": "Solicitation",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "2027-01-07",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/2b787631b57c4664b609163834c3cef7/view"
+        },
+        {
+          "solicitationNumber": "N0010427QFB12",
+          "title": "VALVE,BALL 1.00 NPS",
+          "noticeType": "Solicitation",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "2027-02-01",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/86e04a389f1c4aa2998c425437fd0a39/view"
+        },
+        {
+          "solicitationNumber": "36C24727Q0177",
+          "title": "Surgical Instrument Trays",
+          "noticeType": "Combined Synopsis/Solicitation",
+          "agency": "VETERANS AFFAIRS, DEPARTMENT OF",
+          "responseDeadline": "2027-01-11",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/bf848a944c1f4b1f99744fb9816016b6/view"
+        },
+        {
+          "solicitationNumber": "N0010427QFB11",
+          "title": "THREAD PIECE,UNION",
+          "noticeType": "Solicitation",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "2027-02-01",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/0d425af8c9a74ff3b0c3cbd3a82314d2/view"
+        },
+        {
+          "solicitationNumber": "N0010427QFB07",
+          "title": "STRAINER, WYE 2.00",
+          "noticeType": "Solicitation",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "2027-02-01",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/e950e6c89bd847d9b73765e93b35fe92/view"
+        },
+        {
+          "solicitationNumber": "N0010427QAB09",
+          "title": "GASKET",
+          "noticeType": "Solicitation",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "2027-02-01",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/d7f50b47c2f74b8b846b07021ae833d5/view"
+        },
+        {
+          "solicitationNumber": "N0010427QFB09",
+          "title": "SEAL ASSEMBLY",
+          "noticeType": "Solicitation",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "2027-01-11",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/a0ce89585a6849298f0fbba382f0e645/view"
+        },
+        {
+          "solicitationNumber": "N0010427QFB16",
+          "title": "RESTRICTOR UNIT,FLU",
+          "noticeType": "Solicitation",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "2027-01-15",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/a186163b2b34476aa722de5d155f0b1b/view"
+        },
+        {
+          "solicitationNumber": "N0010426QYAF1",
+          "title": "ASSEMBLY, KEYBOARD",
+          "noticeType": "Solicitation",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "2027-02-01",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/d5199fdd5e124537803d14ee2e8174d7/view"
+        },
+        {
+          "solicitationNumber": "SPRMM127QGA69",
+          "title": "CIRCUIT CARD ASSEMB",
+          "noticeType": "Solicitation",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "2027-02-01",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/fe0d42332ebf4fe393d5e9dacc8727de/view"
+        },
+        {
+          "solicitationNumber": "N6426727Q4013",
+          "title": "CFR LASER SYSTEM",
+          "noticeType": "Award Notice",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/aa53c4d6f1ce40849dd39d22006265d4/view"
+        },
+        {
+          "solicitationNumber": "N0010427QNA48",
+          "title": "48--VALVE,RELIEF,PRESSU",
+          "noticeType": "Solicitation",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "2027-02-03",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/845ac39fd8ac4f1dae4c92b39c7c1ce7/view"
+        },
+        {
+          "solicitationNumber": "N0010427QNA48",
+          "title": "48--VALVE,RELIEF,PRESSU",
+          "noticeType": "Presolicitation",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "2027-02-03",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/c8277ae3549a46568a4dce0bda2b07e1/view"
+        },
+        {
+          "solicitationNumber": "N0010427QNA10",
+          "title": "48--DISK,VALVE",
+          "noticeType": "Solicitation",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "2027-02-03",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/ba0bcc98ea7c4b3faf71fb1717a285ba/view"
+        },
+        {
+          "solicitationNumber": "N0010427QNA10",
+          "title": "48--DISK,VALVE",
+          "noticeType": "Presolicitation",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "2027-02-03",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/4d01ed9413314cce9a2408fe9951221c/view"
+        },
+        {
+          "solicitationNumber": "N0010425QZB70",
+          "title": "48--PARTS KIT,BALL VALV",
+          "noticeType": "Presolicitation",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "2027-02-01",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/b471d4e3943849fa809f7f51fad91972/view"
+        },
+        {
+          "solicitationNumber": "W912HQ27CA024",
+          "title": "Thermal Energy Network (TEN) Feasibility Study",
+          "noticeType": "Award Notice",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/ec16c9e06aee4b98a79865c39f040166/view"
+        },
+        {
+          "solicitationNumber": "N0010426QYAGN",
+          "title": "47--CONNECTION,FLEXIBLE",
+          "noticeType": "Solicitation",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "2027-02-12",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/dbf6dec53fe84a89a7b6d753a947dac6/view"
+        },
+        {
+          "solicitationNumber": "N0010426QYAGN",
+          "title": "47--CONNECTION,FLEXIBLE",
+          "noticeType": "Presolicitation",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "2027-02-12",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/8b2b5b933b1b4f5faefb2d3e82cfe0e8/view"
+        },
+        {
+          "solicitationNumber": "N0010426QYAGQ",
+          "title": "48--VALVE,PLUG",
+          "noticeType": "Solicitation",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "2027-01-08",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/75f0d2f0ce2248e0aa657d3bf5e0e19f/view"
+        },
+        {
+          "solicitationNumber": "SPE4A627T428K",
+          "title": "61--CABLE ASSEMBLY,SPECIAL",
+          "noticeType": "Combined Synopsis/Solicitation",
+          "agency": "DEPT OF DEFENSE",
+          "responseDeadline": "2027-01-06",
+          "modifiedDate": "2026-12-31",
+          "samUrl": "https://sam.gov/opp/a90ee4522f98406da1c8c6662b85f857/view"
         }
       ],
-      "rowCount": 10
+      "rowCount": 50,
+      "csvTeaserCount": 10
     },
     {
       "key": "sec-form-d",
@@ -227,15 +589,6 @@
           "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2172796/000217279626000001/0002172796-26-000001-index.htm"
         },
         {
-          "companyName": "MW Acquisition Holdings, LLC",
-          "filingDate": "2026-12-31",
-          "formType": "D",
-          "location": "White Plains, NY",
-          "state": "NY",
-          "cik": "0002172780",
-          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2172780/000217278026000001/0002172780-26-000001-index.htm"
-        },
-        {
           "companyName": "NYSC Dental Investments, LLC",
           "filingDate": "2026-12-31",
           "formType": "D",
@@ -261,14 +614,339 @@
           "state": "NY",
           "cik": "0002172655",
           "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2172655/000217265526000001/0002172655-26-000001-index.htm"
+        },
+        {
+          "companyName": "Scylos Inc.",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "Las Vegas, NV",
+          "state": "NV",
+          "cik": "0002172626",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2172626/000217262626000001/0002172626-26-000001-index.htm"
+        },
+        {
+          "companyName": "Rest & Roam RV Resort LLC",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "Charleston, SC",
+          "state": "SC",
+          "cik": "0002172614",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2172614/000217261426000001/0002172614-26-000001-index.htm"
+        },
+        {
+          "companyName": "Claims Concierge Inc.",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "Atlanta, GA",
+          "state": "GA",
+          "cik": "0002172608",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2172608/000217260826000001/0002172608-26-000001-index.htm"
+        },
+        {
+          "companyName": "ESS Norman Group, LLC",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "St. Louis, MO",
+          "state": "MO",
+          "cik": "0002172603",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2172603/000217260326000001/0002172603-26-000001-index.htm"
+        },
+        {
+          "companyName": "MOBC Hoops LLC",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "Jacksonville Beach, FL",
+          "state": "FL",
+          "cik": "0002172498",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2172498/000217249826000001/0002172498-26-000001-index.htm"
+        },
+        {
+          "companyName": "POST SABAL EVERGREEN HEIGHTS CI, LLC",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "Los Angeles, CA",
+          "state": "CA",
+          "cik": "0002172466",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2172466/000217246626000001/0002172466-26-000001-index.htm"
+        },
+        {
+          "companyName": "Alefitt, Inc.",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "Wilmington, DE",
+          "state": "DE",
+          "cik": "0002172422",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2172422/000217242226000001/0002172422-26-000001-index.htm"
+        },
+        {
+          "companyName": "Avarna Strategies LLC",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "New York, NY",
+          "state": "NY",
+          "cik": "0002172184",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2172184/000217218426000001/0002172184-26-000001-index.htm"
+        },
+        {
+          "companyName": "TEB Investors LLC",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "New York, NY",
+          "state": "NY",
+          "cik": "0002172164",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2172164/000217216426000001/0002172164-26-000001-index.htm"
+        },
+        {
+          "companyName": "Stoopa AI, Inc.",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "Cumming, GA",
+          "state": "GA",
+          "cik": "0002171976",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2171976/000217197626000001/0002171976-26-000001-index.htm"
+        },
+        {
+          "companyName": "Kohlberg XI Co-Invest G, L.P.",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "Mount Kisco, NY",
+          "state": "NY",
+          "cik": "0002171969",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2171969/000217196926000001/0002171969-26-000001-index.htm"
+        },
+        {
+          "companyName": "CC-Airport Gardens, LLC",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "Vancouver, WA",
+          "state": "WA",
+          "cik": "0002171952",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2171952/000217195226000001/0002171952-26-000001-index.htm"
+        },
+        {
+          "companyName": "BURRO EXPLORATIONS LLC",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "Brooklyn, NY",
+          "state": "NY",
+          "cik": "0002171799",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2171799/000217179926000001/0002171799-26-000001-index.htm"
+        },
+        {
+          "companyName": "FA 7480 Delaware LLC",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "Portland, OR",
+          "state": "OR",
+          "cik": "0002171690",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2171690/000217169026000001/0002171690-26-000001-index.htm"
+        },
+        {
+          "companyName": "MC Iowa 200 Investors LLC",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "Sugar Land, TX",
+          "state": "TX",
+          "cik": "0002171443",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2171443/000217144326000001/0002171443-26-000001-index.htm"
+        },
+        {
+          "companyName": "MC Industrial Park Investors LLC",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "Sugar Land, TX",
+          "state": "TX",
+          "cik": "0002171442",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2171442/000217144226000001/0002171442-26-000001-index.htm"
+        },
+        {
+          "companyName": "MC Oakcrest 2 Investors LLC",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "Sugar Land, TX",
+          "state": "TX",
+          "cik": "0002171440",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2171440/000217144026000001/0002171440-26-000001-index.htm"
+        },
+        {
+          "companyName": "MC HG 99 Investors LLC",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "Sugar Land, TX",
+          "state": "TX",
+          "cik": "0002171437",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2171437/000217143726000001/0002171437-26-000001-index.htm"
+        },
+        {
+          "companyName": "MC Iowa 319 Investors LLC",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "Sugar Land, TX",
+          "state": "TX",
+          "cik": "0002171436",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2171436/000217143626000001/0002171436-26-000001-index.htm"
+        },
+        {
+          "companyName": "Darkshift Inc.",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "Erie, CO",
+          "state": "CO",
+          "cik": "0002171317",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2171317/000217131726000001/0002171317-26-000001-index.htm"
+        },
+        {
+          "companyName": "SS26 STORAGE, LLC",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "Lubbock, TX",
+          "state": "TX",
+          "cik": "0002171083",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2171083/000217108326000001/0002171083-26-000001-index.htm"
+        },
+        {
+          "companyName": "Explorer Dolly Musical LLC",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "Nashville, TN",
+          "state": "TN",
+          "cik": "0002170790",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2170790/000217079026000001/0002170790-26-000001-index.htm"
+        },
+        {
+          "companyName": "Gotham Office Realty REIT LLC",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "New York, NY",
+          "state": "NY",
+          "cik": "0002170096",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2170096/000217009626000001/0002170096-26-000001-index.htm"
+        },
+        {
+          "companyName": "Gaingels Arbor Energy LLC",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "Burlington, VT",
+          "state": "VT",
+          "cik": "0002169445",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2169445/000216944526000001/0002169445-26-000001-index.htm"
+        },
+        {
+          "companyName": "Catalina Wine Mixer SD 2024 LLC",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "San Diego, CA",
+          "state": "CA",
+          "cik": "0002168992",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2168992/000216899226000001/0002168992-26-000001-index.htm"
+        },
+        {
+          "companyName": "KnowData AI, Inc.",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "Bellevue, WA",
+          "state": "WA",
+          "cik": "0002168908",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2168908/000216890826000001/0002168908-26-000001-index.htm"
+        },
+        {
+          "companyName": "Gaingels Trossen LLC",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "Burlington, VT",
+          "state": "VT",
+          "cik": "0002168479",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2168479/000216847926000001/0002168479-26-000001-index.htm"
+        },
+        {
+          "companyName": "ML CASA MUY BONITA, LLC",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "Chicago, IL",
+          "state": "IL",
+          "cik": "0002168298",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2168298/000216829826000001/0002168298-26-000001-index.htm"
+        },
+        {
+          "companyName": "Gaingels Superfiber LLC",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "Burlington, VT",
+          "state": "VT",
+          "cik": "0002166531",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2166531/000216653126000001/0002166531-26-000001-index.htm"
+        },
+        {
+          "companyName": "L Catterton XI Offshore, L.P.",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "Greenwich, CT",
+          "state": "CT",
+          "cik": "0002154283",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2154283/000215428326000001/0002154283-26-000001-index.htm"
+        },
+        {
+          "companyName": "L Catterton XI, L.P.",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "Greenwich, CT",
+          "state": "CT",
+          "cik": "0002154274",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2154274/000215427426000001/0002154274-26-000001-index.htm"
+        },
+        {
+          "companyName": "L Catterton XI Offshore (Europe), SLP",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "Greenwich, CT",
+          "state": "CT",
+          "cik": "0002154273",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2154273/000215427326000001/0002154273-26-000001-index.htm"
+        },
+        {
+          "companyName": "Invest Rethink, Inc.",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "Seattle, WA",
+          "state": "WA",
+          "cik": "0002153209",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2153209/000215320926000001/0002153209-26-000001-index.htm"
+        },
+        {
+          "companyName": "Resonant Marina Opportunities LLC",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "Dallas, TX",
+          "state": "TX",
+          "cik": "0002152317",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2152317/000215231726000001/0002152317-26-000001-index.htm"
+        },
+        {
+          "companyName": "PDIF III (AIM) Side Car, L.P.",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "New York, NY",
+          "state": "NY",
+          "cik": "0002146877",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2146877/000214687726000002/0002146877-26-000002-index.htm"
+        },
+        {
+          "companyName": "REVOBOTS INC",
+          "filingDate": "2026-12-31",
+          "formType": "D",
+          "location": "Portland, OR",
+          "state": "OR",
+          "cik": "0002140509",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/2140509/000214050926000002/0002140509-26-000002-index.htm"
         }
       ],
-      "rowCount": 10
+      "rowCount": 45,
+      "csvTeaserCount": 10
     },
     {
       "key": "us-permits",
       "title": "US Building, Solar & Construction Permits",
-      "sourceLabel": "Official Municipal Socrata SODA Feeds (6 US Metros)",
+      "sourceLabel": "Official Municipal Socrata SODA Feeds (Seattle · Chicago · Austin)",
       "actorUrl": "https://apify.com/open-registry-labs/us-building-solar-permits",
       "freeAllowance": "~2,500 normalized permits/mo free",
       "csvFile": "samples/us-permits-sample.csv",
@@ -313,6 +991,24 @@
           "description": "Establish use as housing for one detached dwelling unit  per land use code. Existing detached dwelli"
         },
         {
+          "city": "Chicago, IL",
+          "permitNumber": "101092218",
+          "issueDate": "2026-12-31",
+          "permitType": "PERMIT - REINSTATE REVOKED PMT",
+          "estimatedCostUsd": 1,
+          "address": "4919 W SCHUBERT AVE",
+          "description": "REINSTATEMENT OF PERMIT#101075147, MUST REQUEST INSPECTIONS NO LATER THAN ***JUNE 2027***"
+        },
+        {
+          "city": "Austin, TX",
+          "permitNumber": "2026-159703 EP",
+          "issueDate": "2026-12-31",
+          "permitType": "Electrical Permit",
+          "estimatedCostUsd": "",
+          "address": "11013 TRUE VALOR DR",
+          "description": "Single Family Residence - 1-story 3-bedroom with 2 bathrooms with 2 car garage and covered patio"
+        },
+        {
           "city": "Seattle, WA",
           "permitNumber": "7146956-CN",
           "issueDate": "2026-12-30",
@@ -322,6 +1018,24 @@
           "description": "Construct north one-family dwelling (Unit A)  per plan. (Establish use as housing for two detached d"
         },
         {
+          "city": "Chicago, IL",
+          "permitNumber": "101088658",
+          "issueDate": "2026-12-31",
+          "permitType": "PERMIT - RENOVATION/ALTERATION",
+          "estimatedCostUsd": 10,
+          "address": "5653 S PRAIRIE AVE",
+          "description": "AMENDING PERMIT 101075462 - REMOVING (1) BATHROOM PER UNIT FROM SCOPE OF WORK.  TOTAL OF (3) BATHROO"
+        },
+        {
+          "city": "Austin, TX",
+          "permitNumber": "2026-166193 PP",
+          "issueDate": "2026-12-31",
+          "permitType": "Plumbing Permit",
+          "estimatedCostUsd": "",
+          "address": "5603 SAN PIETRO DR",
+          "description": "*ETJ Austin 2 Mile*irrigation install"
+        },
+        {
           "city": "Seattle, WA",
           "permitNumber": "7159366-DM",
           "issueDate": "2026-12-30",
@@ -329,6 +1043,24 @@
           "estimatedCostUsd": 835000,
           "address": "6026 B 43RD AVE NE",
           "description": "Demolish existing one family dwelling  per plan."
+        },
+        {
+          "city": "Chicago, IL",
+          "permitNumber": "101092224",
+          "issueDate": "2026-12-31",
+          "permitType": "PERMIT - REINSTATE REVOKED PMT",
+          "estimatedCostUsd": 1,
+          "address": "7749 S YATES BLVD",
+          "description": "REINSTATEMENT OF PERMIT#101066435, MUST REQUEST INSPECTIONS NO LATER THAN ***JUNE 2027***"
+        },
+        {
+          "city": "Austin, TX",
+          "permitNumber": "2026-164370 EP",
+          "issueDate": "2026-12-31",
+          "permitType": "Electrical Permit",
+          "estimatedCostUsd": "",
+          "address": "11013 TRUE VALOR DR",
+          "description": "Homebuilders loop for New SFR ref 2026-159703 BP. Austin Full purpose"
         },
         {
           "city": "Seattle, WA",
@@ -341,39 +1073,174 @@
         },
         {
           "city": "Chicago, IL",
-          "permitNumber": "101092218",
-          "issueDate": "2026-12-31",
-          "permitType": "PERMIT - REINSTATE REVOKED PMT",
-          "estimatedCostUsd": 1,
-          "address": "4919 W SCHUBERT AVE",
-          "description": "REINSTATEMENT OF PERMIT#101075147, MUST REQUEST INSPECTIONS NO LATER THAN ***JUNE 2027***"
-        },
-        {
-          "city": "Chicago, IL",
-          "permitNumber": "101088658",
-          "issueDate": "2026-12-31",
-          "permitType": "PERMIT - RENOVATION/ALTERATION",
-          "estimatedCostUsd": 10,
-          "address": "5653 S PRAIRIE AVE",
-          "description": "AMENDING PERMIT 101075462 - REMOVING (1) BATHROOM PER UNIT FROM SCOPE OF WORK.  TOTAL OF (3) BATHROO"
-        },
-        {
-          "city": "Chicago, IL",
-          "permitNumber": "101092224",
-          "issueDate": "2026-12-31",
-          "permitType": "PERMIT - REINSTATE REVOKED PMT",
-          "estimatedCostUsd": 1,
-          "address": "7749 S YATES BLVD",
-          "description": "REINSTATEMENT OF PERMIT#101066435, MUST REQUEST INSPECTIONS NO LATER THAN ***JUNE 2027***"
-        },
-        {
-          "city": "Chicago, IL",
           "permitNumber": "B200524962",
           "issueDate": "2026-12-31",
           "permitType": "PERMIT – EXPRESS PERMIT PROGRAM",
           "estimatedCostUsd": 500,
           "address": "4929 W ERIE ST",
           "description": "REPAIR OR IN-KIND REPLACEMENT OF 5 PLUMBING FIXTURES AS DESCRIBED IN PERMIT APPLICATION.  INCLUDES R"
+        },
+        {
+          "city": "Austin, TX",
+          "permitNumber": "2026-164232 EP",
+          "issueDate": "2026-12-31",
+          "permitType": "Electrical Permit",
+          "estimatedCostUsd": "",
+          "address": "1502 W 9TH ST",
+          "description": "Installation of 1 GENERAC 22 KW AIR-COOLED STANDBY GENERATOR (MODEL #G007260-0) & ATS"
+        },
+        {
+          "city": "Seattle, WA",
+          "permitNumber": "7153635-CN",
+          "issueDate": "2026-12-30",
+          "permitType": "Addition/Alteration",
+          "estimatedCostUsd": 116359,
+          "address": "9008 WALLINGFORD AVE N",
+          "description": "Construct new one-family dwelling (East)  per plan. (Allow housing for one new attached dwelling uni"
+        },
+        {
+          "city": "Chicago, IL",
+          "permitNumber": "B200525593",
+          "issueDate": "2026-12-31",
+          "permitType": "PERMIT – EXPRESS PERMIT PROGRAM",
+          "estimatedCostUsd": 1500,
+          "address": "1704 N NEWCASTLE AVE",
+          "description": "LINE VOLTAGE ELECTRICAL WORK. NEW PERMANENT 100 AMP SERVICE DISCONNECTING MEANS WITH 1 CIRCUITS. REC"
+        },
+        {
+          "city": "Austin, TX",
+          "permitNumber": "2026-163825 EP",
+          "issueDate": "2026-12-31",
+          "permitType": "Electrical Permit",
+          "estimatedCostUsd": "",
+          "address": "1301 LORRAIN ST",
+          "description": "(Humpierres Ernesto) - INSTALLATION OF CIRCUIT FOR ELEC. VEHICLE CHARGING STATION - ESIP"
+        },
+        {
+          "city": "Seattle, WA",
+          "permitNumber": "7166841-CN",
+          "issueDate": "2026-12-30",
+          "permitType": "Addition/Alteration",
+          "estimatedCostUsd": 2887,
+          "address": "5202 41ST AVE SW",
+          "description": "Construct alterations to existing one family dwelling  per plan.  (Allow housing for one new detache"
+        },
+        {
+          "city": "Chicago, IL",
+          "permitNumber": "101091021",
+          "issueDate": "2026-12-31",
+          "permitType": "PERMIT - SIGNS",
+          "estimatedCostUsd": 7000,
+          "address": "4508 N MILWAUKEE AVE",
+          "description": "WEISSBLUTH PEDIACTRICS: INTERNALLY ILLUMINATED FACE-LIT WALL SIGN (N MILWAUKEE AVE ELEVATION) - 3'-8"
+        },
+        {
+          "city": "Austin, TX",
+          "permitNumber": "2026-165074 EP",
+          "issueDate": "2026-12-31",
+          "permitType": "Electrical Permit",
+          "estimatedCostUsd": "",
+          "address": "3401 WINDSOR RD",
+          "description": "Install Level 2 EV Charger"
+        },
+        {
+          "city": "Seattle, WA",
+          "permitNumber": "7175358-CN",
+          "issueDate": "2026-12-30",
+          "permitType": "Addition/Alteration",
+          "estimatedCostUsd": 13626,
+          "address": "1246 NE 100TH ST",
+          "description": "Complete and final for 6568266-CN"
+        },
+        {
+          "city": "Chicago, IL",
+          "permitNumber": "B200473806",
+          "issueDate": "2026-12-31",
+          "permitType": "PERMIT – EXPRESS PERMIT PROGRAM",
+          "estimatedCostUsd": "",
+          "address": "3751 N BROADWAY",
+          "description": "FIRE ALARM: MODIFICATION OF EXISTING SYSTEM. ASSOCIATED BUILDING PERMIT:101080519. AFFECTS: 0 DWELLI"
+        },
+        {
+          "city": "Austin, TX",
+          "permitNumber": "2026-164070 EP",
+          "issueDate": "2026-12-31",
+          "permitType": "Electrical Permit",
+          "estimatedCostUsd": "",
+          "address": "13212 WOLF THORN DR",
+          "description": "Homebuilders loop for New SFR ref 2026-118106 BP. Austin LTD -PEC"
+        },
+        {
+          "city": "Seattle, WA",
+          "permitNumber": "7175815-CN",
+          "issueDate": "2026-12-30",
+          "permitType": "Addition/Alteration",
+          "estimatedCostUsd": 50000,
+          "address": "3051 NE 97TH ST",
+          "description": "Construct alterations to one-family dwelling  per plant  STFI."
+        },
+        {
+          "city": "Chicago, IL",
+          "permitNumber": "B200517640",
+          "issueDate": "2026-12-31",
+          "permitType": "PERMIT – EXPRESS PERMIT PROGRAM",
+          "estimatedCostUsd": 300,
+          "address": "1714 N WHIPPLE ST",
+          "description": "TUCKPOINTING AND UNIT MASONRY REPAIR / REPLACEMENT: 10 SQ. FT., LINTEL QTY. 0, MAX. LENGTH 0. LOCATI"
+        },
+        {
+          "city": "Austin, TX",
+          "permitNumber": "2026-151229 EP",
+          "issueDate": "2026-12-31",
+          "permitType": "Electrical Permit",
+          "estimatedCostUsd": "",
+          "address": "9112 CALVERT WAY",
+          "description": "New construction single-family residential 1-story 4 bedroom 3.5 bath with attached 3-car garage cov"
+        },
+        {
+          "city": "Seattle, WA",
+          "permitNumber": "7122285-CN",
+          "issueDate": "2026-12-30",
+          "permitType": "Addition/Alteration",
+          "estimatedCostUsd": 85831,
+          "address": "9010 WALLINGFORD AVE N",
+          "description": "Construct alterations and additions for a two-family dwelling  per plan. ( Allow housing for one new"
+        },
+        {
+          "city": "Chicago, IL",
+          "permitNumber": "101091887",
+          "issueDate": "2026-12-31",
+          "permitType": "PERMIT - REINSTATE REVOKED PMT",
+          "estimatedCostUsd": 1,
+          "address": "8145 S EUCLID AVE",
+          "description": "REINSTATE PERMIT#100754288,MUST REQUEST INSPECTIONS NO LATER THAN ***JUNE 2027***"
+        },
+        {
+          "city": "Austin, TX",
+          "permitNumber": "2026-146578 EP",
+          "issueDate": "2026-12-31",
+          "permitType": "Electrical Permit",
+          "estimatedCostUsd": "",
+          "address": "8901 BREEZE HILL DR",
+          "description": "New 1 Story single-family residence with 4 bedrooms 3 bathrooms attached 2-car garage covered porch "
+        },
+        {
+          "city": "Seattle, WA",
+          "permitNumber": "7158465-CN",
+          "issueDate": "2026-12-30",
+          "permitType": "Addition/Alteration",
+          "estimatedCostUsd": 181130,
+          "address": "4013 SW DAWSON ST",
+          "description": "Convert additions and alterations to convert single family residence to duplex  existing accessory s"
+        },
+        {
+          "city": "Chicago, IL",
+          "permitNumber": "B200525046",
+          "issueDate": "2026-12-31",
+          "permitType": "PERMIT – EXPRESS PERMIT PROGRAM",
+          "estimatedCostUsd": 2100,
+          "address": "5009 N MERRIMAC AVE",
+          "description": "LINE VOLTAGE ELECTRICAL WORK. NEW PERMANENT 100 AMP SERVICE DISCONNECTING MEANS WITH 4 CIRCUITS. REC"
         },
         {
           "city": "Austin, TX",
@@ -385,6 +1252,24 @@
           "description": "Changing out 200-amp meter with another 200-amp"
         },
         {
+          "city": "Seattle, WA",
+          "permitNumber": "7143450-CN",
+          "issueDate": "2026-12-30",
+          "permitType": "New",
+          "estimatedCostUsd": 221556,
+          "address": "8050 WALLINGFORD AVE N",
+          "description": "Allow housing for one new detached dwelling unit  per land use code. Construct one-family dwelling  "
+        },
+        {
+          "city": "Chicago, IL",
+          "permitNumber": "101092220",
+          "issueDate": "2026-12-31",
+          "permitType": "PERMIT - REINSTATE REVOKED PMT",
+          "estimatedCostUsd": 1,
+          "address": "1929 W MELROSE ST",
+          "description": "REINSTATEMENT OF PERMIT NO 101042303, MUST REQUEST INSPECTIONS NO LATER THAN ***JUNE 2027***"
+        },
+        {
           "city": "Austin, TX",
           "permitNumber": "2026-166194 PP",
           "issueDate": "2026-12-31",
@@ -392,9 +1277,163 @@
           "estimatedCostUsd": "",
           "address": "5605 SAN PIETRO DR",
           "description": "*ETJ-Austin 2 Mile*irrigation install"
+        },
+        {
+          "city": "Seattle, WA",
+          "permitNumber": "7154994-BK",
+          "issueDate": "2026-12-30",
+          "permitType": "Tenant Improvment",
+          "estimatedCostUsd": 2000000,
+          "address": "1601 2ND AVE",
+          "description": "Construct blanket permit tenant improvements to future tenant on the sixth floor of existing commerc"
+        },
+        {
+          "city": "Chicago, IL",
+          "permitNumber": "101092222",
+          "issueDate": "2026-12-31",
+          "permitType": "PERMIT - REINSTATE REVOKED PMT",
+          "estimatedCostUsd": 1,
+          "address": "4132 N LAWNDALE AVE",
+          "description": "FINAL REINSTATEMENT OF PERMIT NO #100960112 MUST FINALIZE INSPECTIONS NO LATER THAN ***JUNE 2027*** "
+        },
+        {
+          "city": "Austin, TX",
+          "permitNumber": "2026-112304 PP",
+          "issueDate": "2026-12-31",
+          "permitType": "Plumbing Permit",
+          "estimatedCostUsd": "",
+          "address": "2201 MOUNTAIN VIEW RD",
+          "description": "*PARTIAL DEMO* ePlan: Residential Expedited Review - Addition and Remodel to Existing 2-Story Single"
+        },
+        {
+          "city": "Seattle, WA",
+          "permitNumber": "7177703-CN",
+          "issueDate": "2026-12-30",
+          "permitType": "Addition/Alteration",
+          "estimatedCostUsd": 10000,
+          "address": "743 N 35TH ST",
+          "description": "Minor interior alterations to existing bakery.  per STFI"
+        },
+        {
+          "city": "Chicago, IL",
+          "permitNumber": "B200525478",
+          "issueDate": "2026-12-31",
+          "permitType": "PERMIT – EXPRESS PERMIT PROGRAM",
+          "estimatedCostUsd": 2000,
+          "address": "8004 S EVANS AVE",
+          "description": "SCOPE: ROOF REPAIR. AREA: 60 SQ. FT. ROOF COVERING: BUILT-UP ROOF. LOCATION: GARAGE ROOF. IL ROOFING"
+        },
+        {
+          "city": "Austin, TX",
+          "permitNumber": "2026-164150 EP",
+          "issueDate": "2026-12-31",
+          "permitType": "Electrical Permit",
+          "estimatedCostUsd": "",
+          "address": "3411 WITAMY CV",
+          "description": "ETJ. Homebuilder loop"
+        },
+        {
+          "city": "Seattle, WA",
+          "permitNumber": "7165399-BK",
+          "issueDate": "2026-12-30",
+          "permitType": "Tenant Improvment",
+          "estimatedCostUsd": 663000,
+          "address": "800 UNION ST",
+          "description": "Construct blanket permit tenant improvements to future tenant on the 11th floor of existing commerci"
+        },
+        {
+          "city": "Chicago, IL",
+          "permitNumber": "101086646",
+          "issueDate": "2026-12-31",
+          "permitType": "PERMIT - RENOVATION/ALTERATION",
+          "estimatedCostUsd": 2500000,
+          "address": "550 W RANDOLPH ST",
+          "description": "SPR 2019 CBRC 7006 SQUARE FOOT 7TH STORY VERTICAL ADDITION AND 422 SQ FT ELEVATOR EQUIPMENT PENTHOUS"
+        },
+        {
+          "city": "Austin, TX",
+          "permitNumber": "2026-165121 EP",
+          "issueDate": "2026-12-31",
+          "permitType": "Electrical Permit",
+          "estimatedCostUsd": "",
+          "address": "8807 CLAREWOOD DR",
+          "description": "Install/Replace 200 amp main breaker panel and meter can (overhead)"
+        },
+        {
+          "city": "Seattle, WA",
+          "permitNumber": "7177471-CN",
+          "issueDate": "2026-12-30",
+          "permitType": "Addition/Alteration",
+          "estimatedCostUsd": 49765,
+          "address": "221 20TH AVE E",
+          "description": "Construct interior alterations to existing one-family dwelling at kitchen  dining  bathrooms and flo"
+        },
+        {
+          "city": "Chicago, IL",
+          "permitNumber": "B200525655",
+          "issueDate": "2026-12-31",
+          "permitType": "PERMIT – EXPRESS PERMIT PROGRAM",
+          "estimatedCostUsd": 5000,
+          "address": "3327 S LITUANICA AVE",
+          "description": "LINE VOLTAGE ELECTRICAL WORK. NEW PERMANENT 200 AMP SERVICE DISCONNECTING MEANS WITH 4 CIRCUITS. REC"
+        },
+        {
+          "city": "Austin, TX",
+          "permitNumber": "2026-155040 MP",
+          "issueDate": "2026-12-31",
+          "permitType": "Mechanical Permit",
+          "estimatedCostUsd": "",
+          "address": "3900 BERKMAN DR UNIT 103",
+          "description": "Change of Use from shell to restaurant - 1st generation ice cream shop buildout."
+        },
+        {
+          "city": "Seattle, WA",
+          "permitNumber": "7177852-CN",
+          "issueDate": "2026-12-30",
+          "permitType": "Addition/Alteration",
+          "estimatedCostUsd": 55000,
+          "address": "8432 31ST AVE SW",
+          "description": "Construct addition and alterations to existing one family dwelling  Subject To Field Inspection. (ST"
+        },
+        {
+          "city": "Chicago, IL",
+          "permitNumber": "101091020",
+          "issueDate": "2026-12-31",
+          "permitType": "PERMIT - SIGNS",
+          "estimatedCostUsd": 9000,
+          "address": "4508 N MILWAUKEE AVE",
+          "description": "WEISSBLUTH PEDIACTRICS: INTERNALLY ILLUMINATED FACE-LIT / HALO LIT WALL SIGN (W SUNNYSIDE AVE ELEVAT"
+        },
+        {
+          "city": "Austin, TX",
+          "permitNumber": "2026-164355 BP",
+          "issueDate": "2026-12-31",
+          "permitType": "Building Permit",
+          "estimatedCostUsd": 1,
+          "address": "4300 NIXON LN",
+          "description": "New Construction: 11850 Sq. Ft. Open-Face Warehouse\n\nSP-2025-0172C - Concurrent Review"
+        },
+        {
+          "city": "Seattle, WA",
+          "permitNumber": "7178018-CN",
+          "issueDate": "2026-12-30",
+          "permitType": "Addition/Alteration",
+          "estimatedCostUsd": 25460,
+          "address": "4005 SW DONOVAN ST",
+          "description": "Replace 9 windows like for like of one family dwelling  subject to field inspection  STFI."
+        },
+        {
+          "city": "Chicago, IL",
+          "permitNumber": "101092212",
+          "issueDate": "2026-12-31",
+          "permitType": "PERMIT - REINSTATE REVOKED PMT",
+          "estimatedCostUsd": 1,
+          "address": "7641 S ST LAWRENCE AVE",
+          "description": "REINSTATEMENT OF PERMIT#101047715, MUST REQUEST INSPECTIONS NO LATER THAN ***AUGUST 2027***"
         }
       ],
-      "rowCount": 10
+      "rowCount": 50,
+      "csvTeaserCount": 10
     },
     {
       "key": "us-npi",
@@ -523,13 +1562,374 @@
           "state": "CA",
           "phone": "714-526-2828",
           "authorizedOfficial": "KUSH PATEL"
+        },
+        {
+          "npi": "1366353120",
+          "organizationName": "2ND LIGANS DENTAL APC",
+          "specialty": "Dentist",
+          "city": "CARSON",
+          "state": "CA",
+          "phone": "310-515-1490",
+          "authorizedOfficial": "ERIK LIGANS"
+        },
+        {
+          "npi": "1346720042",
+          "organizationName": "4 U DENTAL",
+          "specialty": "Dentist",
+          "city": "GARDEN GROVE",
+          "state": "CA",
+          "phone": "714-590-2828",
+          "authorizedOfficial": "BOCK KIM"
+        },
+        {
+          "npi": "1275833956",
+          "organizationName": "4030 DENTAL INC.",
+          "specialty": "Dentist",
+          "city": "SAN DIEGO",
+          "state": "CA",
+          "phone": "630-567-6373",
+          "authorizedOfficial": "RAWAA ALDAIRI"
+        },
+        {
+          "npi": "1407249204",
+          "organizationName": "4D MANAGEMENT INC",
+          "specialty": "Dentist, Prosthodontics",
+          "city": "ROSEMEAD",
+          "state": "CA",
+          "phone": "626-288-6050",
+          "authorizedOfficial": "VIVIAN PHAM"
+        },
+        {
+          "npi": "1457806788",
+          "organizationName": "4UDENTAL GROUP PARTNERS",
+          "specialty": "Dentist",
+          "city": "GARDEN GROVE",
+          "state": "CA",
+          "phone": "714-590-2828",
+          "authorizedOfficial": "KOO OH"
+        },
+        {
+          "npi": "1194879627",
+          "organizationName": "6TH STREET FAMILY DENTAL GROUP",
+          "specialty": "Dentist",
+          "city": "LOS ANGELES",
+          "state": "CA",
+          "phone": "213-484-2100",
+          "authorizedOfficial": "SUSAN HAZANY"
+        },
+        {
+          "npi": "1831239888",
+          "organizationName": "7 DAYS DENTAL",
+          "specialty": "Dentist, General Practice",
+          "city": "LAGUNA WOODS",
+          "state": "CA",
+          "phone": "949-859-3988",
+          "authorizedOfficial": "CHRISTINE CHUNG"
+        },
+        {
+          "npi": "1174459101",
+          "organizationName": "777 DENTAL AND IMPLANTS INC",
+          "specialty": "Dentist",
+          "city": "BEVERLY HILLS",
+          "state": "CA",
+          "phone": "310-276-2516",
+          "authorizedOfficial": "EHSAN ASADIZARGHARI"
+        },
+        {
+          "npi": "1659790897",
+          "organizationName": "7TH AND BELL DENTAL GROUP LLP",
+          "specialty": "Dentist",
+          "city": "PHOENIX",
+          "state": "AZ",
+          "phone": "602-993-6000",
+          "authorizedOfficial": "PAUL GEBHART"
+        },
+        {
+          "npi": "1043623051",
+          "organizationName": "A & J SABOUNJIAN DENTAL CORP",
+          "specialty": "Dentist",
+          "city": "GLENDALE",
+          "state": "CA",
+          "phone": "818-245-6715",
+          "authorizedOfficial": "JACK SABOUNJIAN"
+        },
+        {
+          "npi": "1891645164",
+          "organizationName": "A & W DENTAL CORPORATION",
+          "specialty": "Dentist, General Practice",
+          "city": "VALLEJO",
+          "state": "CA",
+          "phone": "707-552-8195",
+          "authorizedOfficial": "AYOUB AL ALOUSI"
+        },
+        {
+          "npi": "1093544611",
+          "organizationName": "A A SANCHEZ DENTAL CORPORATION",
+          "specialty": "Dentist, General Practice",
+          "city": "BALDWIN PARK",
+          "state": "CA",
+          "phone": "626-962-8160",
+          "authorizedOfficial": "ALAND SANCHEZ"
+        },
+        {
+          "npi": "1871681197",
+          "organizationName": "A ALLAN YOUNG DDS",
+          "specialty": "Dentist",
+          "city": "SAN CLEMENTE",
+          "state": "CA",
+          "phone": "949-496-1221",
+          "authorizedOfficial": "ANDREW YOUNG"
+        },
+        {
+          "npi": "1851257042",
+          "organizationName": "A AND N JOSHI DENTAL CORP.",
+          "specialty": "Dentist, General Practice",
+          "city": "FRESNO",
+          "state": "CA",
+          "phone": "559-255-3333",
+          "authorizedOfficial": "NARAYAN JOSHI"
+        },
+        {
+          "npi": "1427554906",
+          "organizationName": "A ARORA DENTAL PC",
+          "specialty": "Dentist, General Practice",
+          "city": "BELMONT",
+          "state": "CA",
+          "phone": "650-592-6600",
+          "authorizedOfficial": "ALOK ARORA"
+        },
+        {
+          "npi": "1588828636",
+          "organizationName": "A BEAUTIFUL SMILE MEANS A BETTER LIFE",
+          "specialty": "Dentist, General Practice",
+          "city": "BELLFLOWER",
+          "state": "CA",
+          "phone": "562-920-8324",
+          "authorizedOfficial": "GARY CROCKETT"
+        },
+        {
+          "npi": "1154588895",
+          "organizationName": "A BEAUTIFUL SMILE MEANS A BETTER LIFE 2",
+          "specialty": "Dentist, General Practice",
+          "city": "DOWNEY",
+          "state": "CA",
+          "phone": "562-861-0496",
+          "authorizedOfficial": "GARY CROCKETT"
+        },
+        {
+          "npi": "1356518310",
+          "organizationName": "A BEAUTIFUL SMILE MEANS A BETTER LIFE 3",
+          "specialty": "Dentist, General Practice",
+          "city": "LONG BEACH",
+          "state": "CA",
+          "phone": "562-430-2740",
+          "authorizedOfficial": "GARY CROCKETT"
+        },
+        {
+          "npi": "1972245348",
+          "organizationName": "A BEST CARE OF DENTISTRY INC",
+          "specialty": "Dentist, General Practice",
+          "city": "TORRANCE",
+          "state": "CA",
+          "phone": "310-373-9522",
+          "authorizedOfficial": "ROSELYN MANALO"
+        },
+        {
+          "npi": "1972135283",
+          "organizationName": "A DABROWSKA DDS, INC",
+          "specialty": "Dentist",
+          "city": "EL SEGUNDO",
+          "state": "CA",
+          "phone": "818-468-1853",
+          "authorizedOfficial": "ANNA DABROWSKA"
+        },
+        {
+          "npi": "1356724587",
+          "organizationName": "A DENTAL GROUP OF WILLIAM E. VICKERMAN DDS",
+          "specialty": "Dentist",
+          "city": "CERRITOS",
+          "state": "CA",
+          "phone": "562-202-5741",
+          "authorizedOfficial": "BENSON DIMARANAN"
+        },
+        {
+          "npi": "1518186352",
+          "organizationName": "A DOSHI DENTAL CORP",
+          "specialty": "Dentist, General Practice",
+          "city": "FARMERSVILLE",
+          "state": "CA",
+          "phone": "559-747-3572",
+          "authorizedOfficial": "ABHAY DOSHI"
+        },
+        {
+          "npi": "1912123217",
+          "organizationName": "A DOSHI DENTAL CORP",
+          "specialty": "Dentist, General Practice",
+          "city": "FRESNO",
+          "state": "CA",
+          "phone": "559-224-3110",
+          "authorizedOfficial": "ABHAY DOSHI"
+        },
+        {
+          "npi": "1750168878",
+          "organizationName": "A FAR HADIAN DENTAL GROUP INC",
+          "specialty": "Dentist",
+          "city": "GRANADA HILLS",
+          "state": "CA",
+          "phone": "747-300-9876",
+          "authorizedOfficial": "ARASH FARHADIAN"
+        },
+        {
+          "npi": "1508977760",
+          "organizationName": "A JHANG DDS INC",
+          "specialty": "Dentist",
+          "city": "STOCKTON",
+          "state": "CA",
+          "phone": "209-957-8940",
+          "authorizedOfficial": "ALEXANDER JHANG"
+        },
+        {
+          "npi": "1477190445",
+          "organizationName": "A K SHMARA DENTAL CORPORARTION",
+          "specialty": "Dentist",
+          "city": "RIVERSIDE",
+          "state": "CA",
+          "phone": "951-352-2227",
+          "authorizedOfficial": "ALI SHMARA"
+        },
+        {
+          "npi": "1225316607",
+          "organizationName": "A LAPSI DDS INC.",
+          "specialty": "Dentist, General Practice",
+          "city": "CARLSBAD",
+          "state": "CA",
+          "phone": "760-634-2244",
+          "authorizedOfficial": "AKASH LAPSI"
+        },
+        {
+          "npi": "1659403210",
+          "organizationName": "A MALHOTRA BAKERSFIELD DENTAL OFFICE, INC",
+          "specialty": "Dentist, Endodontics",
+          "city": "BAKERSFIELD",
+          "state": "CA",
+          "phone": "661-324-7668",
+          "authorizedOfficial": "ADARSH MALHOTRA"
+        },
+        {
+          "npi": "1114167186",
+          "organizationName": "A MEDINA PROFESSIONAL DENTAL CORPORATION",
+          "specialty": "Dentist",
+          "city": "CHULA VISTA",
+          "state": "CA",
+          "phone": "619-420-6030",
+          "authorizedOfficial": "ALFRED MEDINA"
+        },
+        {
+          "npi": "1770775447",
+          "organizationName": "A MIRACLE SMILE BY DR. DEZHAM DENTAL GROUP",
+          "specialty": "Dentist",
+          "city": "SACRAMENTO",
+          "state": "CA",
+          "phone": "916-441-3311",
+          "authorizedOfficial": "HASSAN DEZHAM"
+        },
+        {
+          "npi": "1750914016",
+          "organizationName": "A MIRACLE SMILE BY DR. DEZHAM DENTAL GROUP INC.",
+          "specialty": "Dentist",
+          "city": "SACRAMENTO",
+          "state": "CA",
+          "phone": "916-441-3311",
+          "authorizedOfficial": "JOYCE ESPINOZA"
+        },
+        {
+          "npi": "1043791890",
+          "organizationName": "A MOLA DDS APC",
+          "specialty": "Dentist, General Practice",
+          "city": "SAN RAFAEL",
+          "state": "CA",
+          "phone": "415-499-9300",
+          "authorizedOfficial": "ALIREZA MOLA"
+        },
+        {
+          "npi": "1205932647",
+          "organizationName": "A MORVARID DDS INC",
+          "specialty": "Dentist",
+          "city": "TARZANA",
+          "state": "CA",
+          "phone": "818-342-3462",
+          "authorizedOfficial": "ABDOLRAZZAGH MORVARID"
+        },
+        {
+          "npi": "1477866481",
+          "organizationName": "A P SINGH DENTAL CORP",
+          "specialty": "Dentist",
+          "city": "MODESTO",
+          "state": "CA",
+          "phone": "209-409-8839",
+          "authorizedOfficial": "AMRIT SINGH"
+        },
+        {
+          "npi": "1366783581",
+          "organizationName": "A PARIKH DDS, INC",
+          "specialty": "Dentist",
+          "city": "SAN BRUNO",
+          "state": "CA",
+          "phone": "650-871-2917",
+          "authorizedOfficial": "ANKUR PARIKH"
+        },
+        {
+          "npi": "1518261783",
+          "organizationName": "A PLANT DENTAL CENTER, INC",
+          "specialty": "Dentist",
+          "city": "RANCHO CUCAMONGA",
+          "state": "CA",
+          "phone": "909-483-0600",
+          "authorizedOfficial": "JUNGWOO SEO"
+        },
+        {
+          "npi": "1417385832",
+          "organizationName": "A PLUS DENTAL",
+          "specialty": "Dentist",
+          "city": "LOS ANGELES",
+          "state": "CA",
+          "phone": "213-380-1894",
+          "authorizedOfficial": "EUNA JOY"
+        },
+        {
+          "npi": "1639174279",
+          "organizationName": "A PROFESSIONAL DENTAL CORP.",
+          "specialty": "Dentist, Periodontics",
+          "city": "ANTIOCH",
+          "state": "CA",
+          "phone": "925-756-7884",
+          "authorizedOfficial": "KELLY BUTTI"
+        },
+        {
+          "npi": "1003020280",
+          "organizationName": "A PROFESSIONAL DENTAL CORPORATION",
+          "specialty": "Dentist, Orthodontics and Dentofacial Orthopedics",
+          "city": "WOODLAND",
+          "state": "CA",
+          "phone": "530-662-9191",
+          "authorizedOfficial": "RICHARD PORTALUPI"
+        },
+        {
+          "npi": "1457218018",
+          "organizationName": "A PROFESSIONAL DENTAL CORPORATION",
+          "specialty": "Dentist, Pediatric Dentistry",
+          "city": "LA MESA",
+          "state": "CA",
+          "phone": "619-461-6166",
+          "authorizedOfficial": "STEPHANIE TALBOT"
         }
       ],
-      "rowCount": 10
+      "rowCount": 50,
+      "csvTeaserCount": 10
     },
     {
       "key": "uk-visa",
-      "title": "UK Visa Sponsor Register (London Skilled Worker)",
+      "title": "UK Visa Sponsor Register (All UK A-Rated Skilled Worker)",
       "sourceLabel": "Official UK Home Office Daily CSV (2026-12-31)",
       "actorUrl": "https://apify.com/open-registry-labs/uk-visa-sponsor-leads",
       "freeAllowance": "~5,000 deduplicated sponsors/mo free",
@@ -562,8 +1962,32 @@
       ],
       "rows": [
         {
+          "organisationName": "ALT",
+          "townCity": "Glasgow",
+          "county": "",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
           "organisationName": "C. BECHSTEIN HALL LIMITED",
           "townCity": "London",
+          "county": "",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "CAKE GLORY LTD LTD",
+          "townCity": "Hayes",
+          "county": "",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "DIVA PACKAGE LTD",
+          "townCity": "TOWCESTER",
           "county": "",
           "rating": "Worker (A rating)",
           "route": "Skilled Worker",
@@ -578,8 +2002,32 @@
           "registerDate": "2026-12-31"
         },
         {
+          "organisationName": "Everest Kitchen Ltd T/A Gurkha Swindon",
+          "townCity": "Swindon",
+          "county": "Wiltshire",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "F-Secure (UK) Limited",
+          "townCity": "Gerrards Cross",
+          "county": "Buckinghamshire",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
           "organisationName": "FAB DJ LTD",
           "townCity": "LONDON",
+          "county": "",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "Fareni Lifecare Ltd",
+          "townCity": "Essex",
           "county": "",
           "rating": "Worker (A rating)",
           "route": "Skilled Worker",
@@ -610,8 +2058,72 @@
           "registerDate": "2026-12-31"
         },
         {
+          "organisationName": "Fusion Flavours Newcastle Ltd",
+          "townCity": "NEWCASTLE",
+          "county": "",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "Fylde Private GP",
+          "townCity": "Lancashire",
+          "county": "",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
           "organisationName": "Gibbs Consulting Global Limited",
           "townCity": "London",
+          "county": "",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "GLOBAL FACILITY MANAGEMENT MCR LIMITED",
+          "townCity": "Manchester",
+          "county": "",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "GLOW BEAUTY EMPORIUM LTD",
+          "townCity": "Huddersfield",
+          "county": "",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "Gott and Robinson",
+          "townCity": "Grange Over Sands",
+          "county": "Cumbria",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "GUJJAR ALLIANCE LTD",
+          "townCity": "Bathgate",
+          "county": "",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "HAH Hospitality Limited t/a Indian Affair Ancoats",
+          "townCity": "Manchester",
+          "county": "",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "Hamilton Trader Ltd",
+          "townCity": "Birmingham",
           "county": "",
           "rating": "Worker (A rating)",
           "route": "Skilled Worker",
@@ -626,8 +2138,104 @@
           "registerDate": "2026-12-31"
         },
         {
+          "organisationName": "Haven Care (Trade Name)",
+          "townCity": "Derby",
+          "county": "Derbyshire",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "HAWTHORN MANOR LIMITED t/as Hawthorn Manor Residential Home",
+          "townCity": "Gillingham",
+          "county": "Kent",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "HH KITCHENS LTD Trading as Caprinos Pizza Heywood",
+          "townCity": "Heywood",
+          "county": "",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "Hilton Pharmacy Ltd T/A Hilton Pharmacy & Opticians",
+          "townCity": "Hilton",
+          "county": "Derby",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
           "organisationName": "Hotel Templeton Garden Limited",
           "townCity": "London",
+          "county": "",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "Ian Tappin t/a Lovat House Residential Care Home",
+          "townCity": "Wokingham",
+          "county": "Berkshire",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "IDAQ LIMITED",
+          "townCity": "Sheffield",
+          "county": "",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "IGOROTASHI LTD",
+          "townCity": "Whitstable",
+          "county": "Kent",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "INDELIBLY RETAIL LTD",
+          "townCity": "Windsor",
+          "county": "",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "Iqbal & Co Superstore",
+          "townCity": "Cupar",
+          "county": "",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "ITVIB LIMITED",
+          "townCity": "Reading",
+          "county": "Berkshire",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "JAGGI GARDERNER LTD",
+          "townCity": "Hounslow",
+          "county": "",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "Jess Flowers Limited",
+          "townCity": "Middlesex",
           "county": "",
           "rating": "Worker (A rating)",
           "route": "Skilled Worker",
@@ -640,9 +2248,122 @@
           "rating": "Worker (A rating)",
           "route": "Skilled Worker",
           "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "Joyce Care Support Ltd",
+          "townCity": "Milton Keynes",
+          "county": "",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "KHYBER BAKERY",
+          "townCity": "OLDHAM",
+          "county": "MANCHESTER",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "KINGS BALTI",
+          "townCity": "Durham",
+          "county": "",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "KK9RECRUITMENT LTD",
+          "townCity": "LUTON",
+          "county": "",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "KLD IMPORTS LIMITED",
+          "townCity": "Preston",
+          "county": "",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "Krystal Ventures Limited",
+          "townCity": "Gillingham",
+          "county": "KENT",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "LAXPERMIT LIMITED T/A INDIAN TIMES",
+          "townCity": "stonehouse",
+          "county": "",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "LEAPFROG A.I. LTD",
+          "townCity": "London",
+          "county": "",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "LETCHWORTH REHABILITATION & PHYSIOTHERAPY CENTRE LTD",
+          "townCity": "STEVENAGE",
+          "county": "",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "Little Garden Gate Nursery Ltd",
+          "townCity": "London",
+          "county": "",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "London Aesthetics U.K Ltd",
+          "townCity": "London",
+          "county": "",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "M Y Fishmongers",
+          "townCity": "London",
+          "county": "",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "M&MWORKFORCELTD",
+          "townCity": "Shoreham-By-Sea",
+          "county": "",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
+        },
+        {
+          "organisationName": "Mahadevan Vikneswaran T/A Easebourne Village Store",
+          "townCity": "Midhurst",
+          "county": "West Sussex",
+          "rating": "Worker (A rating)",
+          "route": "Skilled Worker",
+          "registerDate": "2026-12-31"
         }
       ],
-      "rowCount": 10
+      "rowCount": 50,
+      "csvTeaserCount": 10
     }
   ]
 }

@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Austin, NYC &amp; Chicago Building Permits CSV Download &amp; API | Open Registry Labs</title>
-  <meta name="description" content="Download a live free CSV sample of newly issued Austin, NYC, Chicago, Seattle, SF, and LA building permits — or automate daily exports via API." />
+  <title>Austin, NYC &amp; Chicago Permits API &amp; Free CSV Sample | Open Registry Labs</title>
+  <meta name="description" content="Pull newly issued Austin, NYC &amp; Chicago building, solar, roofing, and commercial permits from municipal Socrata SODA APIs in one normalized JSON/CSV feed." />
   <link rel="canonical" href="https://brianliwei.github.io/guides/austin-nyc-chicago-building-permits-csv.html" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="Austin, NYC &amp; Chicago Building Permits CSV Download &amp; API" />
-  <meta property="og:description" content="Download a live free CSV sample of newly issued Austin, NYC, Chicago, Seattle, SF, and LA building permits — or automate daily exports via API." />
+  <meta property="og:title" content="Austin, NYC &amp; Chicago Permits API &amp; Free CSV Sample" />
+  <meta property="og:description" content="Pull newly issued Austin, NYC &amp; Chicago building, solar, roofing, and commercial permits from municipal Socrata SODA APIs in one normalized JSON/CSV feed." />
   <meta property="og:url" content="https://brianliwei.github.io/guides/austin-nyc-chicago-building-permits-csv.html" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Daily Building Permits CSV: Austin, NYC, Chicago & More","description":"Download a live free CSV sample of newly issued Austin, NYC, Chicago, Seattle, SF, and LA building permits — or automate daily exports via API.","dateModified":"2027-01-02","author":{"@type":"Organization","name":"Open Registry Labs","url":"https://brianliwei.github.io/"},"mainEntityOfPage":"https://brianliwei.github.io/guides/austin-nyc-chicago-building-permits-csv.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I filter to contractor phone numbers only?","acceptedAnswer":{"@type":"Answer","text":"Yes. Set withContractorOnly: true and target Austin or Chicago for maximum contractor contact coverage."}},{"@type":"Question","name":"How often is the free CSV refreshed?","acceptedAnswer":{"@type":"Answer","text":"Generated directly from official municipal Socrata open-data feeds on each automated refresh."}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Austin, NYC & Chicago Building Permits API & CSV Feed","description":"Pull newly issued Austin, NYC & Chicago building, solar, roofing, and commercial permits from municipal Socrata SODA APIs in one normalized JSON/CSV feed.","dateModified":"2027-01-02","author":{"@type":"Organization","name":"Open Registry Labs","url":"https://brianliwei.github.io/"},"mainEntityOfPage":"https://brianliwei.github.io/guides/austin-nyc-chicago-building-permits-csv.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need Socrata app tokens?","acceptedAnswer":{"@type":"Answer","text":"No. All six municipal open-data feeds are queried automatically over plain HTTP."}},{"@type":"Question","name":"Can I filter for high-valuation commercial jobs only?","acceptedAnswer":{"@type":"Answer","text":"Yes. Set minEstimatedCostUsd (e.g., 100000) to prioritize commercial contractors and solar/HVAC installers."}}]}]}</script>
 </head>
 <body>
   <header class="nav">
@@ -20,7 +20,7 @@
       <nav class="nav-links">
         <a href="../#catalog">APIs &amp; MCPs</a>
         <a href="../#samples">Live Samples</a>
-        <a href="../#guides">Guides</a>
+        <a href="./">All 66 Guides</a>
         <a href="../#custom-feeds">Custom Feeds</a>
       </nav>
     </div>
@@ -29,12 +29,12 @@
   <main>
     <section class="hero" style="padding-bottom:36px;">
       <div class="container">
-        <span class="eyebrow">Free Sample CSV · Construction Data</span>
-        <h1 style="font-size:clamp(2rem,4vw,3rem);">Daily Building Permits CSV: Austin, NYC, Chicago &amp; More</h1>
-        <p class="hero-sub">Preview today’s newly issued municipal construction permits with valuation, permit type, address, and work scope — download the free sample CSV immediately or automate daily feeds via REST API and n8n.</p>
+        <span class="eyebrow">Municipal Permits · Austin, NYC &amp; Chicago</span>
+        <h1 style="font-size:clamp(2rem,4vw,3rem);">Austin, NYC &amp; Chicago Building Permits API &amp; CSV Feed</h1>
+        <p class="hero-sub">Skip inconsistent city open-data portals. Extract normalized Austin, NYC &amp; Chicago permits with valuation, trade tags, issue date, street address, and contractor contact fields in under 5 seconds.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://apify.com/open-registry-labs/us-building-solar-permits" target="_blank" rel="noopener" data-track-section="guide_cta" data-track-target="austin-nyc-chicago-building-permits-csv">us-building-solar-permits ($2.00/1k Free)</a>
-          <a class="btn" href="../#samples" data-track-section="guide_nav" data-track-target="download_csv">Download Free Sample CSV</a>
+          <a class="btn btn-primary" href="https://apify.com/open-registry-labs/us-building-solar-permits/examples/austin-chicago-contractor-phone-permits" target="_blank" rel="noopener" data-track-section="guide_cta" data-track-target="austin-nyc-chicago-building-permits-csv">Open Austin, NYC &amp; Chicago Preset (~2,500/mo free)</a>
+          <a class="btn" href="../#samples" data-track-section="guide_nav" data-track-target="download_csv">Filter Live Sample &amp; CSV</a>
           <a class="btn btn-gold" href="../#custom-feeds" data-track-section="guide_cta" data-track-target="custom_feed">Request Custom Feed</a>
         </div>
       </div>
@@ -45,18 +45,18 @@
         <div class="card" style="margin-bottom:28px;">
           <h2 style="margin-top:0;">Key Capabilities</h2>
           <ul style="margin:12px 0 0;padding-left:20px;line-height:1.8;">
-            <li>Clean RFC-4180 CSV ready for Excel, Google Sheets, Airtable, and CRM imports.</li>
-            <li>Normalized estimatedCostUsd valuation for sorting $100k+ commercial projects.</li>
-            <li>Includes lat/lng coordinates for map-based territory routing.</li>
+            <li>Parallel 6-metro Socrata SODA engine completes in ~4.8s with per-city timeout isolation.</li>
+            <li>Normalized estimatedCostUsd valuation, trade classification tags, and lat/lng coordinates.</li>
+            <li>Export RFC-4180 CSV directly for Excel, Google Sheets, HubSpot, or Clay outbound campaigns.</li>
           </ul>
         </div>
 
         <div class="section-head">
           <div>
-            <h2>Live Sample Preview (Auto-Refreshed)</h2>
+            <h2>Live Sample Preview (Auto-Refreshed Daily)</h2>
             <p id="guide-sample-meta">Loading fresh sample rows from official public endpoints…</p>
           </div>
-          <a id="guide-csv-btn" class="btn" href="../samples/us-permits-sample.csv" download data-track-section="guide_sample" data-track-target="us-permits_csv">Download CSV</a>
+          <a id="guide-csv-btn" class="btn" href="../samples/us-permits-sample.csv" download data-track-section="guide_sample" data-track-target="us-permits_csv">Download 10-Row CSV</a>
         </div>
         <div class="table-wrap" style="margin-bottom:32px;">
           <table id="guide-sample-table">
@@ -67,7 +67,7 @@
 
         <div class="grid-2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-bottom:32px;">
           <div class="card">
-            <h3 style="margin-top:0;">cURL Quick Start</h3>
+            <h3 style="margin-top:0;">cURL / Clay HTTP Quick Start</h3>
             <pre style="overflow-x:auto;padding:14px;border-radius:10px;background:rgba(15,23,42,.85);font-size:13px;"><code>curl -sS -X POST \
   "https://api.apify.com/v2/acts/open-registry-labs~us-building-solar-permits/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
@@ -88,10 +88,10 @@
         </div>
 
         <h2>Frequently Asked Questions</h2>
-        <details open><summary>Can I filter to contractor phone numbers only?</summary><p>Yes. Set withContractorOnly: true and target Austin or Chicago for maximum contractor contact coverage.</p></details>
-        <details open><summary>How often is the free CSV refreshed?</summary><p>Generated directly from official municipal Socrata open-data feeds on each automated refresh.</p></details>
+        <details open><summary>Do I need Socrata app tokens?</summary><p>No. All six municipal open-data feeds are queried automatically over plain HTTP.</p></details>
+        <details open><summary>Can I filter for high-valuation commercial jobs only?</summary><p>Yes. Set minEstimatedCostUsd (e.g., 100000) to prioritize commercial contractors and solar/HVAC installers.</p></details>
 
-        <p style="margin-top:32px;opacity:.85;"><a href="../">← Back to Open Registry Labs Hub</a></p>
+        <p style="margin-top:32px;opacity:.85;"><a href="./">← All 66 Guides</a> · <a href="../">Open Registry Labs Hub</a></p>
       </div>
     </section>
   </main>
@@ -114,12 +114,18 @@
         const payload = await res.json();
         const ds = (payload.datasets || []).find((d) => d.key === 'us-permits');
         if (!ds) return;
+        const kw = 'Austin'.toLowerCase();
+        const matched = kw ? ds.rows.filter((r) => JSON.stringify(r).toLowerCase().includes(kw)) : [];
+        const previewRows = (matched.length >= 2 ? matched : ds.rows).slice(0, 8);
         const meta = document.getElementById('guide-sample-meta');
-        if (meta) meta.textContent = ds.sourceLabel + ' · Updated ' + payload.updatedDate + ' (' + ds.rowCount + ' preview rows)';
+        if (meta) {
+          meta.textContent = ds.sourceLabel + ' · Updated ' + payload.updatedDate +
+            (matched.length >= 2 ? ' (' + matched.length + ' matching rows in today’s sample)' : ' (' + ds.rowCount + ' live rows available)');
+        }
         const tbl = document.getElementById('guide-sample-table');
         const cols = ds.columns.slice(0, 6);
         tbl.querySelector('thead').innerHTML = '<tr>' + cols.map((c) => '<th>' + c.label + '</th>').join('') + '</tr>';
-        tbl.querySelector('tbody').innerHTML = ds.rows.slice(0, 8).map((r) =>
+        tbl.querySelector('tbody').innerHTML = previewRows.map((r) =>
           '<tr>' + cols.map((c) => {
             const v = r[c.key] ?? '';
             const txt = String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');

@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * Generates 10 programmatic SEO guide pages under guides/*.html, updates sitemap.xml & llms.txt.
- * Uses shared ../styles.css, ../app.js, GoatCounter tag, JSON-LD Article + FAQPage, and live sample tables.
+ * Generates 66 programmatic SEO guide pages under guides/*.html,
+ * a crawlable hub page at guides/index.html, and a 71-URL sitemap.xml.
+ * Preserves all 10 original guide slugs verbatim (zero broken URLs).
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -13,8 +14,160 @@ mkdirSync(GUIDES_DIR, { recursive: true });
 
 const TODAY = new Date().toISOString().slice(0, 10);
 
+function samGuide(slug, topic, kw, curlObj, taskSlug, descExtra = '') {
+  return {
+    category: 'SAM.gov Federal Contracts',
+    slug,
+    title: `SAM.gov ${topic} RFPs & CO Emails (No API Key)`,
+    metaDesc: `Track active SAM.gov ${topic} federal contracts, solicitations, and Contracting Officer emails without a Login.gov API key. ${descExtra}`.trim().slice(0, 158),
+    eyebrow: `SAM.gov Vertical · ${topic}`,
+    h1: `Active SAM.gov ${topic} RFPs & Solicitations`,
+    lead: `Skip the 10 req/day SAM.gov API ceiling. Pull live ${topic} federal opportunities with Contracting Officer emails, direct phones, NAICS/PSC codes, and deadlines — plus stateless excludeIds and incremental diff support for daily alerts.`,
+    datasetKey: 'sam-gov',
+    filterKeyword: kw,
+    actorUrl: taskSlug
+      ? `https://apify.com/open-registry-labs/us-sam-gov-contracts/examples/${taskSlug}`
+      : 'https://apify.com/open-registry-labs/us-sam-gov-contracts',
+    actorLabel: taskSlug ? `Open ${topic} Preset (~2,000/mo free)` : 'us-sam-gov-contracts ($2.50/1k Free)',
+    mcpUrl: 'https://mcp.apify.com/?tools=open-registry-labs/us-sam-gov-contracts',
+    actorSlug: 'us-sam-gov-contracts',
+    highlights: [
+      `Pre-targeted for ${topic} federal procurement opportunities and award notices.`,
+      'Enriches Contracting Officer emails, phones, Place of Performance, and SBA set-asides.',
+      'Supports onlyNewSinceLastRun / excludeIds so scheduled daily n8n & Clay runs bill only new notices.',
+    ],
+    curlBody: JSON.stringify(curlObj),
+    faqs: [
+      [`Do I need a Login.gov key for ${topic} SAM.gov RFPs?`, 'No. Open Registry Labs queries public SAM.gov search and detail endpoints directly with zero API key setup.'],
+      ['Can I receive only newly posted RFPs every morning?', 'Yes. Pass excludeIds (or onlyNewSinceLastRun: true with a scheduled store) inside Apify, n8n, or Clay HTTP API columns.'],
+    ],
+  };
+}
+
+function formDGuide(slug, topic, kw, curlObj, taskSlug) {
+  return {
+    category: 'SEC Form D Startup Funding',
+    slug,
+    title: `${topic} Startup Funding Leads (SEC Form D XML)`,
+    metaDesc: `Daily newly funded ${topic} operating startups parsed from SEC EDGAR Form D filings — auto-excludes hedge funds & SPVs. Includes CEOs, phones & raised USD.`,
+    eyebrow: `SEC Form D · ${topic}`,
+    h1: `Daily ${topic} Funded Startups (SEC Form D)`,
+    lead: `More than half of raw SEC Form D filings are hedge funds, LPs, and SPVs. Our pure-HTTP parser filters out Pooled Investment Funds automatically so ${topic} outbound teams only pay for operating startups.`,
+    datasetKey: 'sec-form-d',
+    filterKeyword: kw,
+    actorUrl: taskSlug
+      ? `https://apify.com/open-registry-labs/sec-form-d-startup-leads/examples/${taskSlug}`
+      : 'https://apify.com/open-registry-labs/sec-form-d-startup-leads',
+    actorLabel: taskSlug ? `Open ${topic} Preset (~1,666/mo free)` : 'sec-form-d-startup-leads ($3.00/1k Free)',
+    mcpUrl: 'https://mcp.apify.com/?tools=open-registry-labs/sec-form-d-startup-leads',
+    actorSlug: 'sec-form-d-startup-leads',
+    highlights: [
+      `Automatically filters out hedge funds, VC funds, and SPVs for ${topic} deal flow.`,
+      'Extracts totalAmountSoldUsd, investor count, executive names, and issuer phone numbers from primary_doc.xml.',
+      'Pairs directly with Clay HTTP API enrichment and B2B MX/SPF/DMARC domain verification.',
+    ],
+    curlBody: JSON.stringify(curlObj),
+    faqs: [
+      [`How fast do ${topic} raises appear after filing?`, 'SEC EDGAR publishes Form D XML filings within minutes; pulling daily surfaces raises weeks before press releases hit Crunchbase.'],
+      ['Can I skip filings I already exported yesterday?', 'Yes. Pass excludeIds (accession numbers) or enable onlyNewSinceLastRun for zero-duplicate daily pipelines.'],
+    ],
+  };
+}
+
+function permitGuide(slug, topic, kw, curlObj, taskSlug) {
+  return {
+    category: 'US Building & Solar Permits',
+    slug,
+    title: `${topic} Permits API & Free CSV Sample`,
+    metaDesc: `Pull newly issued ${topic} building, solar, roofing, and commercial permits from municipal Socrata SODA APIs in one normalized JSON/CSV feed.`,
+    eyebrow: `Municipal Permits · ${topic}`,
+    h1: `${topic} Building Permits API & CSV Feed`,
+    lead: `Skip inconsistent city open-data portals. Extract normalized ${topic} permits with valuation, trade tags, issue date, street address, and contractor contact fields in under 5 seconds.`,
+    datasetKey: 'us-permits',
+    filterKeyword: kw,
+    actorUrl: taskSlug
+      ? `https://apify.com/open-registry-labs/us-building-solar-permits/examples/${taskSlug}`
+      : 'https://apify.com/open-registry-labs/us-building-solar-permits',
+    actorLabel: taskSlug ? `Open ${topic} Preset (~2,500/mo free)` : 'us-building-solar-permits ($2.00/1k Free)',
+    mcpUrl: 'https://mcp.apify.com/?tools=open-registry-labs/us-building-solar-permits',
+    actorSlug: 'us-building-solar-permits',
+    highlights: [
+      'Parallel 6-metro Socrata SODA engine completes in ~4.8s with per-city timeout isolation.',
+      'Normalized estimatedCostUsd valuation, trade classification tags, and lat/lng coordinates.',
+      'Export RFC-4180 CSV directly for Excel, Google Sheets, HubSpot, or Clay outbound campaigns.',
+    ],
+    curlBody: JSON.stringify(curlObj),
+    faqs: [
+      ['Do I need Socrata app tokens?', 'No. All six municipal open-data feeds are queried automatically over plain HTTP.'],
+      ['Can I filter for high-valuation commercial jobs only?', 'Yes. Set minEstimatedCostUsd (e.g., 100000) to prioritize commercial contractors and solar/HVAC installers.'],
+    ],
+  };
+}
+
+function npiGuide(slug, topic, kw, curlObj, taskSlug) {
+  return {
+    category: 'US Healthcare NPI Registry',
+    slug,
+    title: `${topic} NPI Directory & Phone Numbers API`,
+    metaDesc: `Extract active ${topic} organizations (NPI-2) from the official CMS NPPES v2.1 registry with phone/fax numbers, specialties, and authorized officials.`,
+    eyebrow: `CMS NPPES v2.1 · ${topic}`,
+    h1: `${topic} NPI Directory & Authorized Officials`,
+    lead: `Build verified ${topic} outreach lists from 8M+ active CMS NPPES v2.1 records without hitting Error 07 state-only crashes. Includes practice phones, fax, addresses, and authorized official decision makers.`,
+    datasetKey: 'us-npi',
+    filterKeyword: kw,
+    actorUrl: taskSlug
+      ? `https://apify.com/open-registry-labs/us-healthcare-npi-leads/examples/${taskSlug}`
+      : 'https://apify.com/open-registry-labs/us-healthcare-npi-leads',
+    actorLabel: taskSlug ? `Open ${topic} Preset (~2,500/mo free)` : 'us-healthcare-npi-leads ($2.00/1k Free)',
+    mcpUrl: 'https://mcp.apify.com/?tools=open-registry-labs/us-healthcare-npi-leads',
+    actorSlug: 'us-healthcare-npi-leads',
+    highlights: [
+      `Active NPI-2 ${topic} records with practicePhone, fax, and authorizedOfficialName.`,
+      'Sub-second CMS v2.1 execution with built-in Error 07 taxonomy fallback.',
+      'Free $5/mo Apify credit covers ~2,500 verified clinic leads every month.',
+    ],
+    curlBody: JSON.stringify(curlObj),
+    faqs: [
+      ['Can I target specific states or ZIP prefixes?', 'Yes. Filter by states, cities, postalCodes, and NUCC taxonomy descriptions.'],
+      ['Is billing protected against malformed records?', 'Yes. Strict Zod validation runs before every Pay-Per-Event charge fires.'],
+    ],
+  };
+}
+
+function ukVisaGuide(slug, topic, kw, curlObj, taskSlug) {
+  return {
+    category: 'UK Visa Sponsor Register',
+    slug,
+    title: `${topic} UK Visa Sponsor Employers (Daily CSV API)`,
+    metaDesc: `Filter 140,000+ licensed UK visa sponsor employers for ${topic} from the auto-discovered daily Home Office GOV.UK register, deduplicated.`,
+    eyebrow: `UK Home Office · ${topic}`,
+    h1: `${topic} UK Visa Sponsor Employers List`,
+    lead: `Automatically discovers today’s rotating GOV.UK Register of Licensed Sponsors CSV, deduplicates multi-route employers, and filters A-rated ${topic} sponsors in under 2 seconds.`,
+    datasetKey: 'uk-visa',
+    filterKeyword: kw,
+    actorUrl: taskSlug
+      ? `https://apify.com/open-registry-labs/uk-visa-sponsor-leads/examples/${taskSlug}`
+      : 'https://apify.com/open-registry-labs/uk-visa-sponsor-leads',
+    actorLabel: taskSlug ? `Open ${topic} Preset (~5,000/mo free)` : 'uk-visa-sponsor-leads ($1.00/1k Free)',
+    mcpUrl: 'https://mcp.apify.com/?tools=open-registry-labs/uk-visa-sponsor-leads',
+    actorSlug: 'uk-visa-sponsor-leads',
+    highlights: [
+      'Dynamically resolves the daily assets.publishing.service.gov.uk CSV URL.',
+      'Deduplicates company + city combinations so you never pay twice for multi-route licences.',
+      'Lowest cost in our suite: $1.00/1k Free ($0.70/1k Gold+, ~5,000/mo free).',
+    ],
+    curlBody: JSON.stringify(curlObj),
+    faqs: [
+      ['Does this include Skilled Worker and Scale-up routes?', 'Yes. Pass any official Home Office route in the routes array.'],
+      ['Can I cross-check directors for UK sponsors?', 'Yes. Chain organisation names into our UK Companies House API for active director profiles.'],
+    ],
+  };
+}
+
 const GUIDES = [
+  // === 10 ORIGINAL SLUGS (PRESERVED VERBATIM) ===
   {
+    category: 'SAM.gov Federal Contracts',
     slug: 'sam-gov-api-without-api-key',
     title: 'SAM.gov API Without an API Key (No Login.gov Required)',
     metaDesc: 'Pull active SAM.gov federal contract opportunities and Contracting Officer emails without a Login.gov account or 10 req/day API key limit.',
@@ -25,42 +178,21 @@ const GUIDES = [
     actorUrl: 'https://apify.com/open-registry-labs/us-sam-gov-contracts',
     actorLabel: 'us-sam-gov-contracts ($2.50/1k Free · ~2,000/mo free)',
     mcpUrl: 'https://mcp.apify.com/?tools=open-registry-labs/us-sam-gov-contracts',
+    actorSlug: 'us-sam-gov-contracts',
     highlights: [
       'Zero Login.gov account or API key registration required.',
       'Enriches search rows with Contracting Officer names, emails, and direct phones.',
-      'Filters by NAICS, PSC, SBA / 8A / SDVOSBC / WOSB set-asides, state, and response deadline.',
+      'Supports incremental excludeIds / onlyNewSinceLastRun monitoring for daily alerts.',
     ],
     curlBody: '{"query":"cybersecurity","activeOnly":true,"naicsCodes":["541512"],"includeFullDetails":true,"maxResults":25}',
-    actorSlug: 'us-sam-gov-contracts',
     faqs: [
       ['Do I need a SAM.gov account to extract RFPs?', 'No. Open Registry Labs queries public SAM.gov search and detail endpoints directly with proper JSON content negotiation.'],
       ['How many federal contract leads are free each month?', 'Every Apify account includes $5/month free credits with no card required — enough for ~2,000 enriched SAM.gov opportunities.'],
     ],
   },
+  samGuide('sam-gov-cybersecurity-it-rfps', 'Cybersecurity & IT', 'cyber', { naicsCodes: ['541511', '541512', '541519'], activeOnly: true, includeFullDetails: true, maxResults: 25 }, 'sam-gov-cybersecurity-it-rfps'),
   {
-    slug: 'sam-gov-cybersecurity-it-rfps',
-    title: 'Active SAM.gov Cybersecurity & IT RFPs (NAICS 541511 / 541512)',
-    metaDesc: 'Monitor active federal cybersecurity, cloud, and IT software RFPs from SAM.gov with Contracting Officer emails, direct phones, and deadlines.',
-    eyebrow: 'GovCon Vertical · NAICS 541511 / 541512',
-    h1: 'Active Federal Cybersecurity & IT RFPs Feed',
-    lead: 'Track live DoD, DHS, VA, and civilian IT solicitations filtered by NAICS 541511, 541512, and 541519. Includes response deadlines, Place of Performance, set-asides, and direct Contracting Officer contact info.',
-    datasetKey: 'sam-gov',
-    actorUrl: 'https://apify.com/open-registry-labs/sam-gov-cybersecurity-it-rfps',
-    actorLabel: 'Open Pre-Configured Cyber/IT RFP Preset',
-    mcpUrl: 'https://mcp.apify.com/?tools=open-registry-labs/us-sam-gov-contracts',
-    highlights: [
-      'Pre-filtered to NAICS 541511 (Custom Programming), 541512 (Systems Design), and 541519.',
-      'Pairs cleanly with daily n8n Slack/Discord alert workflows.',
-      'Includes direct samUrl links for rapid capture qualification.',
-    ],
-    curlBody: '{"naicsCodes":["541511","541512","541519"],"activeOnly":true,"includeFullDetails":true,"maxResults":25}',
-    actorSlug: 'us-sam-gov-contracts',
-    faqs: [
-      ['Can I filter to Sources Sought notices only?', 'Yes. Pass noticeTypes: ["r", "p"] to capture requirements before final RFP release.'],
-      ['How fresh is the live sample below?', 'Refreshed automatically from SAM.gov active search index with zero cached dumps.'],
-    ],
-  },
-  {
+    category: 'SEC Form D Startup Funding',
     slug: 'sec-form-d-startup-funding-list',
     title: 'Daily SEC Form D Startup Funding List (Auto-Excludes Hedge Funds)',
     metaDesc: 'Download daily newly funded US operating startups from SEC EDGAR Form D XML filings with raised USD amounts, CEOs, and phone numbers.',
@@ -71,19 +203,20 @@ const GUIDES = [
     actorUrl: 'https://apify.com/open-registry-labs/sec-form-d-startup-leads',
     actorLabel: 'sec-form-d-startup-leads ($3.00/1k Free · ~1,666/mo free)',
     mcpUrl: 'https://mcp.apify.com/?tools=open-registry-labs/sec-form-d-startup-leads',
+    actorSlug: 'sec-form-d-startup-leads',
     highlights: [
       'Auto-excludes Pooled Investment Fund filings before billing.',
       'Parses primary_doc.xml for CEO/signer names, phone numbers, total raised, and investor count.',
       'Catches raises weeks before press releases hit Crunchbase or TechCrunch.',
     ],
     curlBody: '{"lookbackDays":14,"states":["CA","NY","TX"],"excludePooledInvestmentFunds":true,"equityOnly":true,"maxResults":25}',
-    actorSlug: 'sec-form-d-startup-leads',
     faqs: [
       ['Why filter out Pooled Investment Funds?', 'VC funds, hedge funds, and SPVs dominate raw Form D volume; excluding them saves budget and keeps outbound CRMs focused on operating startups.'],
       ['Are official SEC source URLs included?', 'Yes. Every record links to both the filing index page and raw primary_doc.xml.'],
     ],
   },
   {
+    category: 'SEC Form D Startup Funding',
     slug: 'sec-form-d-vs-crunchbase',
     title: 'SEC Form D vs Crunchbase for Outbound Startup Lead Generation',
     metaDesc: 'Compare SEC EDGAR Form D XML filings vs Crunchbase/PitchBook for speed, pricing ($3/1k vs $500+/mo), executive phone numbers, and API automation.',
@@ -94,88 +227,23 @@ const GUIDES = [
     actorUrl: 'https://apify.com/open-registry-labs/sec-form-d-startup-leads',
     actorLabel: 'Try SEC Form D Free (~1,666 leads/mo)',
     mcpUrl: 'https://mcp.apify.com/?tools=open-registry-labs/sec-form-d-startup-leads',
+    actorSlug: 'sec-form-d-startup-leads',
     highlights: [
       'Cost: ~$3.00/1k Pay-Per-Event (or free $5/mo tier) vs $6,000–$24,000/year SaaS contracts.',
       'Speed: Filed directly with the SEC within 15 days of first sale — often invisible on news sites.',
       'Verified phone & signer contact straight from official legal disclosures.',
     ],
     curlBody: '{"lookbackDays":7,"excludePooledInvestmentFunds":true,"minAmountSoldUsd":250000,"maxResults":25}',
-    actorSlug: 'sec-form-d-startup-leads',
     faqs: [
       ['Does Form D replace Crunchbase completely?', 'For fresh US equity/debt funding signals with executive phone numbers, yes — and it pairs cleanly with B2B domain/email enrichment for outbound sequences.'],
       ['Is SEC Form D compliant for B2B research?', 'Yes. Form D is a publicly filed corporate disclosure hosted on SEC EDGAR under Fair Access rules.'],
     ],
   },
+  permitGuide('us-solar-roofing-permits-api', 'US Solar & Roofing', 'solar', { cities: ['austin', 'nyc', 'chicago', 'seattle', 'san_francisco', 'los_angeles'], tradeCategories: ['solar', 'roofing'], lookbackDays: 14, maxResults: 24 }, 'us-solar-roofing-permit-leads'),
+  permitGuide('austin-nyc-chicago-building-permits-csv', 'Austin, NYC & Chicago', 'Austin', { cities: ['austin', 'nyc', 'chicago'], lookbackDays: 14, minEstimatedCostUsd: 25000, maxResults: 30 }, 'austin-chicago-contractor-phone-permits'),
+  npiGuide('us-dental-clinic-npi-directory', 'US Dental Clinic', 'Dental', { states: ['CA', 'TX', 'FL'], taxonomies: ['Dentist'], enumerationType: 'NPI-2', withPhoneOnly: true, maxResults: 50 }, 'us-dental-clinic-npi-leads'),
   {
-    slug: 'us-solar-roofing-permits-api',
-    title: 'US Solar & Roofing Permits API (6 Major US Metros)',
-    metaDesc: 'Extract newly issued solar, roofing, HVAC, and electrical construction permits across Austin, NYC, Chicago, Seattle, SF, and LA in one JSON API.',
-    eyebrow: 'Construction & Solar Leads · 6 US Metros',
-    h1: 'US Solar, Roofing & HVAC Permits API',
-    lead: 'Stop polling six incompatible municipal open-data portals. Pull normalized solar, roofing, HVAC, electrical, and commercial permits across Austin, NYC, Chicago, Seattle, San Francisco, and Los Angeles with balanced round-robin sampling.',
-    datasetKey: 'us-permits',
-    actorUrl: 'https://apify.com/open-registry-labs/us-solar-roofing-permit-leads',
-    actorLabel: 'Open Solar & Roofing Preset (~2,500/mo free)',
-    mcpUrl: 'https://mcp.apify.com/?tools=open-registry-labs/us-building-solar-permits',
-    highlights: [
-      'Parallel 6-city fetch completes in ~4.8s with per-city timeout isolation.',
-      'Automatic trade classification: solar, roofing, hvac, electrical, plumbing, commercial, remodel.',
-      'Austin returns contractor company names, contact names, and direct phone numbers.',
-    ],
-    curlBody: '{"cities":["austin","nyc","chicago","seattle","san_francisco","los_angeles"],"tradeCategories":["solar","roofing"],"lookbackDays":14,"maxResults":24}',
-    actorSlug: 'us-building-solar-permits',
-    faqs: [
-      ['Do I need Socrata app tokens?', 'No. All six municipal SODA endpoints are queried automatically with zero logins or keys.'],
-      ['Why round-robin sampling?', 'Prevents high-volume cities like NYC from drowning out Seattle, Chicago, or San Francisco in small runs.'],
-    ],
-  },
-  {
-    slug: 'austin-nyc-chicago-building-permits-csv',
-    title: 'Austin, NYC & Chicago Building Permits CSV Download & API',
-    metaDesc: 'Download a live free CSV sample of newly issued Austin, NYC, Chicago, Seattle, SF, and LA building permits — or automate daily exports via API.',
-    eyebrow: 'Free Sample CSV · Construction Data',
-    h1: 'Daily Building Permits CSV: Austin, NYC, Chicago & More',
-    lead: 'Preview today’s newly issued municipal construction permits with valuation, permit type, address, and work scope — download the free sample CSV immediately or automate daily feeds via REST API and n8n.',
-    datasetKey: 'us-permits',
-    actorUrl: 'https://apify.com/open-registry-labs/us-building-solar-permits',
-    actorLabel: 'us-building-solar-permits ($2.00/1k Free)',
-    mcpUrl: 'https://mcp.apify.com/?tools=open-registry-labs/us-building-solar-permits',
-    highlights: [
-      'Clean RFC-4180 CSV ready for Excel, Google Sheets, Airtable, and CRM imports.',
-      'Normalized estimatedCostUsd valuation for sorting $100k+ commercial projects.',
-      'Includes lat/lng coordinates for map-based territory routing.',
-    ],
-    curlBody: '{"cities":["austin","nyc","chicago"],"lookbackDays":14,"minEstimatedCostUsd":25000,"maxResults":30}',
-    actorSlug: 'us-building-solar-permits',
-    faqs: [
-      ['Can I filter to contractor phone numbers only?', 'Yes. Set withContractorOnly: true and target Austin or Chicago for maximum contractor contact coverage.'],
-      ['How often is the free CSV refreshed?', 'Generated directly from official municipal Socrata open-data feeds on each automated refresh.'],
-    ],
-  },
-  {
-    slug: 'us-dental-clinic-npi-directory',
-    title: 'US Dental Clinic NPI Directory & Practice Phones (CA, TX, FL)',
-    metaDesc: 'Export active US dental practices (NPI-2) from the official CMS NPPES Registry v2.1 with practice phone numbers, addresses, and authorized officials.',
-    eyebrow: 'Healthcare B2B · CMS NPPES v2.1',
-    h1: 'US Dental Clinic NPI Directory with Phone Numbers',
-    lead: 'Build targeted MedTech, dental SaaS, and supplier outreach lists straight from the official HHS CMS NPPES v2.1 registry — returning verified clinic phones, state licenses, addresses, and authorized official decision makers.',
-    datasetKey: 'us-npi',
-    actorUrl: 'https://apify.com/open-registry-labs/us-dental-clinic-npi-leads',
-    actorLabel: 'Open US Dental Clinic Preset (~2,500/mo free)',
-    mcpUrl: 'https://mcp.apify.com/?tools=open-registry-labs/us-healthcare-npi-leads',
-    highlights: [
-      'Active NPI-2 organizations only — no stale or deactivated clinics.',
-      'Includes practicePhone, fax, mailing/practice address, and authorizedOfficialName.',
-      'Avoids CMS Error 07 state-only crashes automatically.',
-    ],
-    curlBody: '{"states":["CA","TX","FL"],"taxonomies":["Dentist"],"enumerationType":"NPI-2","withPhoneOnly":true,"maxResults":50}',
-    actorSlug: 'us-healthcare-npi-leads',
-    faqs: [
-      ['Can I pull chiropractic, PT, or dermatology clinics?', 'Yes. Pass any NUCC taxonomy description like "Physical Therapist", "Chiropractor", or "Dermatology".'],
-      ['How much do 2,500 clinic records cost?', 'Covered completely inside Apify’s free $5/month credits ($2.00/1k Free, $1.40/1k Gold+).'],
-    ],
-  },
-  {
+    category: 'US Healthcare NPI Registry',
     slug: 'cms-nppes-npi-api-guide',
     title: 'CMS NPPES NPI Registry v2.1 API Guide (Python, Node & MCP)',
     metaDesc: 'Complete guide to querying the official CMS NPPES NPI Registry v2.1 JSON API with pagination handling, taxonomy filters, and MCP AI agent integration.',
@@ -186,42 +254,21 @@ const GUIDES = [
     actorUrl: 'https://apify.com/open-registry-labs/us-healthcare-npi-leads',
     actorLabel: 'us-healthcare-npi-leads ($2.00/1k Free)',
     mcpUrl: 'https://mcp.apify.com/?tools=open-registry-labs/us-healthcare-npi-leads',
+    actorSlug: 'us-healthcare-npi-leads',
     highlights: [
       'Automatic taxonomy fallback prevents Error 07 failures on broad state sweeps.',
       'Sub-second execution with strict Zod validation before billing.',
       'Native HTTP MCP server for Claude Desktop, Cursor, and autonomous research agents.',
     ],
     curlBody: '{"states":["NY"],"taxonomies":["Clinic/Center"],"enumerationType":"NPI-2","activeOnly":true,"maxResults":25}',
-    actorSlug: 'us-healthcare-npi-leads',
     faqs: [
       ['Can I verify specific 10-digit NPI numbers?', 'Yes. Pass exact NPIs in the npiNumbers array for credentialing lookups.'],
       ['Are FHIR endpoints counted?', 'Yes. Interoperability endpoint counts are surfaced directly in each provider record.'],
     ],
   },
+  ukVisaGuide('uk-skilled-worker-visa-sponsors-london', 'London Skilled Worker', 'London', { cities: ['London'], routes: ['Skilled Worker'], ratings: ['A rating'], deduplicateByCompany: true, maxResults: 100 }, 'london-skilled-worker-visa-sponsors'),
   {
-    slug: 'uk-skilled-worker-visa-sponsors-london',
-    title: 'UK Skilled Worker Visa Sponsors List (Daily GOV.UK CSV API)',
-    metaDesc: 'Download a fresh sample or search 140,000+ UK Skilled Worker visa sponsor employers from the latest daily Home Office CSV register, deduplicated.',
-    eyebrow: 'UK Recruiting & HR · Daily GOV.UK CSV',
-    h1: 'UK Skilled Worker Visa Sponsors List (Auto-Updated Daily)',
-    lead: 'Stop downloading stale hardcoded GOV.UK CSV links. Every run discovers today’s official Home Office Register of Licensed Sponsors, parses 140,000+ rows in under 2 seconds, and deduplicates multi-route employers.',
-    datasetKey: 'uk-visa',
-    actorUrl: 'https://apify.com/open-registry-labs/london-skilled-worker-visa-sponsors',
-    actorLabel: 'Open London Sponsors Preset (~5,000/mo free)',
-    mcpUrl: 'https://mcp.apify.com/?tools=open-registry-labs/uk-visa-sponsor-leads',
-    highlights: [
-      'Auto-discovers the rotating daily assets.publishing.service.gov.uk CSV URL.',
-      'Deduplicates multiple visa routes per organisation + city to save fees.',
-      'Cheapest verified registry API in our suite at $1.00/1k Free ($0.70/1k Gold+).',
-    ],
-    curlBody: '{"cities":["London"],"routes":["Skilled Worker"],"ratings":["A rating"],"deduplicateByCompany":true,"maxResults":100}',
-    actorSlug: 'uk-visa-sponsor-leads',
-    faqs: [
-      ['Are Scale-up and Global Business Mobility routes included?', 'Yes. Filter any official Home Office route in the routes array.'],
-      ['Can I check Manchester, Edinburgh, or Birmingham?', 'Yes. Replace cities or leave empty to scan all 140,000+ licensed UK employers.'],
-    ],
-  },
-  {
+    category: 'AI Agents, MCP & Clay',
     slug: 'gov-data-mcp-servers-claude-cursor',
     title: 'Public Government Data MCP Servers for Claude, Cursor & n8n',
     metaDesc: 'Connect 5 Official MCP Registry, Glama TDQS Grade A remote MCP servers for SAM.gov, SEC Form D, US Permits, CMS NPI, and UK Visa Sponsors.',
@@ -232,16 +279,108 @@ const GUIDES = [
     actorUrl: 'https://apify.com/open-registry-labs',
     actorLabel: 'Browse All 5 MCP-Ready Actors',
     mcpUrl: 'https://mcp.apify.com/?tools=open-registry-labs/us-sam-gov-contracts',
+    actorSlug: 'us-sam-gov-contracts',
     highlights: [
       'Indexed on Official MCP Registry (io.github.BrianLiWei/*), PulseMCP (5/5), and Glama (5/5 Healthy, Grade A).',
       'Zero local installation — remote Streamable HTTP endpoints run with your Apify $5/mo free credits.',
       'Compatible with OpenAPI / AI Catalog v0.9 and SEP-2127 server cards.',
     ],
     curlBody: '{"query":"software","activeOnly":true,"includeFullDetails":true,"maxResults":10}',
-    actorSlug: 'us-sam-gov-contracts',
     faqs: [
-      ['Where can I generate MCP JSON configs for Claude or Cursor?', 'Use the interactive 6-client MCP Config Generator on our homepage at brianliwei.github.io/#setup.'],
+      ['Where can I generate MCP JSON configs for Claude or Cursor?', 'Use the interactive 6-client MCP & Clay Config Generator on our homepage at brianliwei.github.io/#setup.'],
       ['Are spend caps enforced when AI agents invoke tools?', 'Yes. Strict Zod validation runs before billing and caller maxTotalChargeUsd caps stop runs cleanly.'],
+    ],
+  },
+
+  // === 14 NEW SAM.GOV GUIDES (16 TOTAL) ===
+  samGuide('sam-gov-dod-defense-contracts', 'DoD & Defense', 'AIR FORCE', { query: 'defense', activeOnly: true, includeFullDetails: true, maxResults: 25 }, 'sam-gov-dod-defense-contracts'),
+  samGuide('sam-gov-construction-engineering-rfps', 'Construction & Civil Engineering', 'Construction', { naicsCodes: ['236220', '237310'], activeOnly: true, includeFullDetails: true, maxResults: 25 }, 'sam-gov-construction-engineering-rfps'),
+  samGuide('sam-gov-healthcare-medical-contracts', 'Healthcare, VA & Medical', 'VETERANS', { query: 'medical', activeOnly: true, includeFullDetails: true, maxResults: 25 }, 'sam-gov-healthcare-medical-contracts'),
+  samGuide('sam-gov-ai-cloud-software-rfps', 'AI, Cloud & Software', 'software', { query: 'cloud software', activeOnly: true, includeFullDetails: true, maxResults: 25 }, 'sam-gov-ai-cloud-software-rfps'),
+  samGuide('sam-gov-sdvosb-veteran-contracts', 'SDVOSB Veteran Set-Aside', 'veteran', { setAsides: ['SDVOSBC'], activeOnly: true, includeFullDetails: true, maxResults: 25 }, 'sam-gov-sdvosb-veteran-contracts'),
+  samGuide('sam-gov-small-business-set-aside-rfps', 'Small Business Set-Aside', 'maintenance', { setAsides: ['SBA'], activeOnly: true, includeFullDetails: true, maxResults: 25 }, 'sam-gov-small-business-set-aside-contracts'),
+  samGuide('sam-gov-sources-sought-early-leads', 'Sources Sought & Presolicitations', 'Sources', { noticeTypes: ['r', 'p'], activeOnly: true, includeFullDetails: true, maxResults: 25 }, 'sam-gov-sources-sought-early-leads'),
+  samGuide('sam-gov-dmv-va-md-dc-contracts', 'DMV (VA, MD, DC)', 'NAVY', { states: ['VA', 'MD', 'DC'], activeOnly: true, includeFullDetails: true, maxResults: 25 }, 'sam-gov-virginia-maryland-dc-rfps'),
+  samGuide('sam-gov-texas-federal-contracts', 'Texas Federal', 'Texas', { states: ['TX'], activeOnly: true, includeFullDetails: true, maxResults: 25 }, ''),
+  samGuide('sam-gov-california-federal-contracts', 'California Federal', 'California', { states: ['CA'], activeOnly: true, includeFullDetails: true, maxResults: 25 }, ''),
+  samGuide('sam-gov-florida-federal-contracts', 'Florida Federal', 'Florida', { states: ['FL'], activeOnly: true, includeFullDetails: true, maxResults: 25 }, ''),
+  samGuide('sam-gov-logistics-supply-chain-rfps', 'Logistics & Freight', 'supply', { query: 'logistics', activeOnly: true, includeFullDetails: true, maxResults: 25 }, ''),
+  samGuide('sam-gov-facilities-maintenance-contracts', 'Facilities Maintenance', 'repair', { naicsCodes: ['561210', '238220'], activeOnly: true, includeFullDetails: true, maxResults: 25 }, ''),
+  samGuide('sam-gov-n8n-daily-rfp-alerts', 'n8n Daily Slack/Discord Alerts', 'solicitation', { activeOnly: true, onlyNewSinceLastRun: true, includeFullDetails: true, maxResults: 20 }, ''),
+
+  // === 14 NEW SEC FORM D GUIDES (16 TOTAL) ===
+  formDGuide('california-tech-startup-funding-form-d', 'California Tech', 'CA', { states: ['CA'], industryGroups: ['Other Technology'], excludePooledInvestmentFunds: true, maxResults: 25 }, 'california-tech-startup-funding-leads'),
+  formDGuide('new-york-fintech-startup-funding-form-d', 'New York Fintech', 'NY', { states: ['NY'], excludePooledInvestmentFunds: true, maxResults: 25 }, 'new-york-fintech-startup-form-d-leads'),
+  formDGuide('texas-austin-dallas-startup-funding-form-d', 'Texas (Austin & Dallas)', 'TX', { states: ['TX'], excludePooledInvestmentFunds: true, maxResults: 25 }, 'texas-startup-funding-form-d-leads'),
+  formDGuide('massachusetts-biotech-form-d-filings', 'Massachusetts Biotech', 'MA', { states: ['MA'], industryGroups: ['Biotechnology'], excludePooledInvestmentFunds: true, maxResults: 25 }, 'boston-massachusetts-biotech-form-d-leads'),
+  formDGuide('florida-startup-funding-form-d', 'Florida', 'FL', { states: ['FL'], excludePooledInvestmentFunds: true, maxResults: 25 }, ''),
+  formDGuide('washington-seattle-startup-funding-form-d', 'Washington & Seattle', 'WA', { states: ['WA'], excludePooledInvestmentFunds: true, maxResults: 25 }, ''),
+  formDGuide('illinois-chicago-startup-funding-form-d', 'Illinois & Chicago', 'IL', { states: ['IL'], excludePooledInvestmentFunds: true, maxResults: 25 }, ''),
+  formDGuide('colorado-denver-startup-funding-form-d', 'Colorado & Denver', 'CO', { states: ['CO'], excludePooledInvestmentFunds: true, maxResults: 25 }, ''),
+  formDGuide('georgia-atlanta-startup-funding-form-d', 'Georgia & Atlanta', 'GA', { states: ['GA'], excludePooledInvestmentFunds: true, maxResults: 25 }, ''),
+  formDGuide('north-carolina-startup-funding-form-d', 'North Carolina', 'NC', { states: ['NC'], excludePooledInvestmentFunds: true, maxResults: 25 }, ''),
+  formDGuide('us-ai-saas-startup-funding-form-d', 'US AI & SaaS', 'AI', { query: 'AI', excludePooledInvestmentFunds: true, maxResults: 25 }, 'us-ai-saas-startup-funding-leads'),
+  formDGuide('us-biotech-healthcare-form-d-raises', 'US Biotech & Healthcare', 'Bio', { industryGroups: ['Biotechnology', 'Other Health Care'], excludePooledInvestmentFunds: true, maxResults: 25 }, 'us-biotech-healthcare-form-d-filings'),
+  formDGuide('us-energy-cleantech-form-d-raises', 'US Energy & Cleantech', 'Energy', { industryGroups: ['Energy'], excludePooledInvestmentFunds: true, maxResults: 25 }, 'us-energy-cleantech-form-d-filings'),
+  formDGuide('us-seed-series-a-b-form-d-raises', 'US Seed, Series A & B ($1M+)', '', { minAmountSoldUsd: 1000000, equityOnly: true, excludePooledInvestmentFunds: true, maxResults: 25 }, 'weekly-us-seed-series-a-startup-leads'),
+
+  // === 11 NEW US BUILDING PERMITS GUIDES (13 TOTAL) ===
+  permitGuide('austin-texas-solar-permits-api', 'Austin, TX Solar', 'Austin', { cities: ['austin'], tradeCategories: ['solar'], lookbackDays: 30, maxResults: 30 }, 'austin-texas-solar-building-permits'),
+  permitGuide('nyc-commercial-dob-permits-api', 'New York City Commercial (DOB)', 'NYC', { cities: ['nyc'], tradeCategories: ['commercial'], lookbackDays: 14, maxResults: 30 }, 'nyc-commercial-construction-permits'),
+  permitGuide('chicago-electrical-hvac-permits-api', 'Chicago Electrical & HVAC', 'Chicago', { cities: ['chicago'], tradeCategories: ['electrical', 'hvac'], lookbackDays: 14, maxResults: 30 }, 'chicago-electrical-hvac-permits'),
+  permitGuide('seattle-residential-remodel-permits-api', 'Seattle Remodel & Valuation', 'Seattle', { cities: ['seattle'], tradeCategories: ['remodel'], lookbackDays: 14, maxResults: 30 }, 'seattle-residential-remodel-permits'),
+  permitGuide('san-francisco-building-permits-api', 'San Francisco', 'SF', { cities: ['san_francisco'], lookbackDays: 14, maxResults: 30 }, 'san-francisco-building-permits-api'),
+  permitGuide('los-angeles-solar-construction-permits-api', 'Los Angeles Solar & Construction', 'LA', { cities: ['los_angeles'], tradeCategories: ['solar'], lookbackDays: 14, maxResults: 30 }, 'los-angeles-solar-construction-permits'),
+  permitGuide('us-roofing-permits-6-metros-api', '6-Metro US Roofing', 'roof', { tradeCategories: ['roofing'], lookbackDays: 14, maxResults: 30 }, 'us-solar-roofing-permit-leads'),
+  permitGuide('us-commercial-hvac-permits-api', 'Commercial HVAC', 'hvac', { tradeCategories: ['hvac'], lookbackDays: 14, maxResults: 30 }, ''),
+  permitGuide('high-value-commercial-construction-permits-api', '$100k+ Commercial Construction', 'commercial', { minEstimatedCostUsd: 100000, lookbackDays: 30, maxResults: 30 }, 'high-value-commercial-construction-permits'),
+  permitGuide('contractor-phone-building-permits-api', 'Contractor Phone Numbers', 'permit', { cities: ['austin', 'chicago'], withContractorOnly: true, lookbackDays: 14, maxResults: 30 }, 'austin-chicago-contractor-phone-permits'),
+  permitGuide('ev-charger-electrical-permits-api', 'EV Charger & Electrical', 'electric', { tradeCategories: ['electrical'], lookbackDays: 14, maxResults: 30 }, ''),
+
+  // === 7 NEW US HEALTHCARE NPI GUIDES (9 TOTAL) ===
+  npiGuide('texas-medical-clinic-npi-directory', 'Texas Medical Clinic', 'TX', { states: ['TX'], taxonomies: ['Clinic/Center'], enumerationType: 'NPI-2', maxResults: 50 }, 'texas-medical-clinic-npi-leads'),
+  npiGuide('florida-dental-clinic-npi-directory', 'Florida Dental Clinic', 'Dental', { states: ['FL'], taxonomies: ['Dentist'], enumerationType: 'NPI-2', maxResults: 50 }, 'florida-dental-healthcare-npi-leads'),
+  npiGuide('california-dermatology-medspa-npi-directory', 'California Dermatology & MedSpa', 'CA', { states: ['CA'], taxonomies: ['Dermatology'], enumerationType: 'NPI-2', maxResults: 50 }, 'california-medspa-dermatology-npi-leads'),
+  npiGuide('new-york-mental-health-clinic-npi-directory', 'New York Mental Health', 'health', { states: ['NY'], taxonomies: ['Counselor', 'Psychiatry'], enumerationType: 'NPI-2', maxResults: 50 }, 'new-york-mental-health-clinic-npi'),
+  npiGuide('us-home-health-hospice-npi-directory', 'US Home Health & Hospice', 'care', { taxonomies: ['Home Health'], enumerationType: 'NPI-2', maxResults: 50 }, 'us-home-health-hospice-npi-leads'),
+  npiGuide('us-optometry-ophthalmology-npi-directory', 'US Optometry & Ophthalmology', 'CA', { taxonomies: ['Optometrist'], enumerationType: 'NPI-2', maxResults: 50 }, 'us-optometry-ophthalmology-npi-directory'),
+  npiGuide('us-pharmacy-pt-chiropractic-npi-directory', 'US Pharmacy, PT & Chiropractic', 'Dental', { taxonomies: ['Pharmacy', 'Physical Therapist'], enumerationType: 'NPI-2', maxResults: 50 }, 'us-independent-pharmacy-npi-directory'),
+
+  // === 5 NEW UK VISA SPONSORS GUIDES (6 TOTAL) ===
+  ukVisaGuide('uk-visa-sponsors-manchester', 'Manchester', 'Manchester', { cities: ['Manchester'], routes: ['Skilled Worker'], ratings: ['A rating'], deduplicateByCompany: true, maxResults: 100 }, 'manchester-skilled-worker-visa-sponsors'),
+  ukVisaGuide('uk-visa-sponsors-edinburgh-scotland', 'Edinburgh & Scotland', 'Edinburgh', { cities: ['Edinburgh', 'Glasgow'], routes: ['Skilled Worker'], ratings: ['A rating'], deduplicateByCompany: true, maxResults: 100 }, 'edinburgh-scotland-visa-sponsor-employers'),
+  ukVisaGuide('uk-visa-sponsors-healthcare-nhs', 'Healthcare, Care & NHS', 'Care', { routes: ['Skilled Worker'], ratings: ['A rating'], deduplicateByCompany: true, maxResults: 100 }, 'uk-healthcare-nhs-visa-sponsors'),
+  ukVisaGuide('uk-visa-sponsors-fintech-banking', 'Fintech & Banking', 'London', { routes: ['Skilled Worker'], ratings: ['A rating'], deduplicateByCompany: true, maxResults: 100 }, 'uk-fintech-banking-visa-sponsors'),
+  ukVisaGuide('uk-visa-sponsors-birmingham-leeds-bristol', 'Birmingham, Leeds & Bristol', 'Birmingham', { cities: ['Birmingham', 'Leeds', 'Bristol'], routes: ['Skilled Worker'], ratings: ['A rating'], deduplicateByCompany: true, maxResults: 100 }, 'birmingham-leeds-skilled-worker-sponsors'),
+
+  samGuide('sam-gov-cmmc-cybersecurity-compliance-rfps', 'CMMC & Zero Trust', 'cyber', { query: 'CMMC', activeOnly: true, includeFullDetails: true, maxResults: 25 }, 'sam-gov-cybersecurity-it-rfps'),
+  formDGuide('virginia-dc-cyber-startup-funding-form-d', 'Virginia & Washington DC', 'VA', { states: ['VA', 'DC'], excludePooledInvestmentFunds: true, maxResults: 25 }, ''),
+  permitGuide('socrata-soda-unified-building-permits-guide', 'Multi-City Socrata SODA', '', { cities: ['austin', 'nyc', 'chicago', 'seattle', 'san_francisco', 'los_angeles'], lookbackDays: 14, maxResults: 30 }, 'us-solar-roofing-permit-leads'),
+  ukVisaGuide('uk-visa-sponsors-engineering-robotics', 'Engineering & Robotics', 'Engineering', { routes: ['Skilled Worker'], ratings: ['A rating'], deduplicateByCompany: true, maxResults: 100 }, 'uk-engineering-robotics-visa-sponsors'),
+
+  // === 1 CLAY HTTP API PILLAR GUIDE ===
+  {
+    category: 'AI Agents, MCP & Clay',
+    slug: 'clay-http-api-enrichment-sec-sam-gov',
+    title: 'Clay HTTP API Enrichment: SEC Form D & SAM.gov at $0.002/Row',
+    metaDesc: 'Replace expensive 3–5 Clay credits with a single HTTP API column pulling live SEC Form D funded startups, SAM.gov RFPs, and tech stacks at $0.002–$0.003/row.',
+    eyebrow: 'Clay / RevOps Playbook · 90% Credit Savings',
+    h1: 'Pull Live SEC Form D & SAM.gov Leads into Clay for $0.002/Row',
+    lead: 'Clay users routinely burn $349–$800/month on enrichment credits. Point a single Clay HTTP API column at Open Registry Labs to pull verified startups, Contracting Officer emails, and DNS/tech stacks for pennies.',
+    datasetKey: 'sec-form-d',
+    actorUrl: 'https://apify.com/open-registry-labs/sec-form-d-startup-leads',
+    actorLabel: 'Start Free ($5/mo Apify Credits in Clay)',
+    mcpUrl: 'https://mcp.apify.com/?tools=open-registry-labs/sec-form-d-startup-leads',
+    actorSlug: 'sec-form-d-startup-leads',
+    highlights: [
+      'Save 80–90% vs native Clay waterfall credits using a single HTTP POST enrichment column.',
+      'Ready-to-import Clay JSON recipes hosted at github.com/BrianLiWei/open-registry-mcp/tree/main/clay-recipes.',
+      'Supports excludeIds so daily Clay tables only ingest newly filed startups or active RFPs.',
+    ],
+    curlBody: '{"lookbackDays":7,"excludePooledInvestmentFunds":true,"minAmountSoldUsd":500000,"maxResults":10}',
+    faqs: [
+      ['Does Clay work with Apify run-sync-get-dataset-items?', 'Yes. Configure Method = POST, paste the run-sync-get-dataset-items URL, add Authorization: Bearer YOUR_TOKEN, and map returned JSON array fields straight into Clay columns.'],
+      ['How do I cut bounce rates before sequencing?', 'Chain returned domains straight into open-registry-labs/b2b-email-domain-verifier (MX/SPF/DMARC/RDAP) at $0.75/1k.'],
     ],
   },
 ];
@@ -252,6 +391,7 @@ function escHtml(s) {
 
 function buildHtml(g) {
   const canonical = `https://brianliwei.github.io/guides/${g.slug}.html`;
+  const fk = String(g.filterKeyword || '').replace(/'/g, "\\'");
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -296,7 +436,7 @@ function buildHtml(g) {
       <nav class="nav-links">
         <a href="../#catalog">APIs &amp; MCPs</a>
         <a href="../#samples">Live Samples</a>
-        <a href="../#guides">Guides</a>
+        <a href="./">All ${GUIDES.length} Guides</a>
         <a href="../#custom-feeds">Custom Feeds</a>
       </nav>
     </div>
@@ -310,7 +450,7 @@ function buildHtml(g) {
         <p class="hero-sub">${escHtml(g.lead)}</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="${g.actorUrl}" target="_blank" rel="noopener" data-track-section="guide_cta" data-track-target="${g.slug}">${escHtml(g.actorLabel)}</a>
-          <a class="btn" href="../#samples" data-track-section="guide_nav" data-track-target="download_csv">Download Free Sample CSV</a>
+          <a class="btn" href="../#samples" data-track-section="guide_nav" data-track-target="download_csv">Filter Live Sample &amp; CSV</a>
           <a class="btn btn-gold" href="../#custom-feeds" data-track-section="guide_cta" data-track-target="custom_feed">Request Custom Feed</a>
         </div>
       </div>
@@ -327,10 +467,10 @@ function buildHtml(g) {
 
         <div class="section-head">
           <div>
-            <h2>Live Sample Preview (Auto-Refreshed)</h2>
+            <h2>Live Sample Preview (Auto-Refreshed Daily)</h2>
             <p id="guide-sample-meta">Loading fresh sample rows from official public endpoints…</p>
           </div>
-          <a id="guide-csv-btn" class="btn" href="../samples/${g.datasetKey}-sample.csv" download data-track-section="guide_sample" data-track-target="${g.datasetKey}_csv">Download CSV</a>
+          <a id="guide-csv-btn" class="btn" href="../samples/${g.datasetKey}-sample.csv" download data-track-section="guide_sample" data-track-target="${g.datasetKey}_csv">Download 10-Row CSV</a>
         </div>
         <div class="table-wrap" style="margin-bottom:32px;">
           <table id="guide-sample-table">
@@ -341,7 +481,7 @@ function buildHtml(g) {
 
         <div class="grid-2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-bottom:32px;">
           <div class="card">
-            <h3 style="margin-top:0;">cURL Quick Start</h3>
+            <h3 style="margin-top:0;">cURL / Clay HTTP Quick Start</h3>
             <pre style="overflow-x:auto;padding:14px;border-radius:10px;background:rgba(15,23,42,.85);font-size:13px;"><code>curl -sS -X POST \\
   "https://api.apify.com/v2/acts/open-registry-labs~${g.actorSlug}/run-sync-get-dataset-items" \\
   -H "Authorization: Bearer $APIFY_TOKEN" \\
@@ -364,7 +504,7 @@ function buildHtml(g) {
         <h2>Frequently Asked Questions</h2>
         ${g.faqs.map(([q, a]) => `<details open><summary>${escHtml(q)}</summary><p>${escHtml(a)}</p></details>`).join('\n        ')}
 
-        <p style="margin-top:32px;opacity:.85;"><a href="../">← Back to Open Registry Labs Hub</a></p>
+        <p style="margin-top:32px;opacity:.85;"><a href="./">← All ${GUIDES.length} Guides</a> · <a href="../">Open Registry Labs Hub</a></p>
       </div>
     </section>
   </main>
@@ -387,12 +527,18 @@ function buildHtml(g) {
         const payload = await res.json();
         const ds = (payload.datasets || []).find((d) => d.key === '${g.datasetKey}');
         if (!ds) return;
+        const kw = '${fk}'.toLowerCase();
+        const matched = kw ? ds.rows.filter((r) => JSON.stringify(r).toLowerCase().includes(kw)) : [];
+        const previewRows = (matched.length >= 2 ? matched : ds.rows).slice(0, 8);
         const meta = document.getElementById('guide-sample-meta');
-        if (meta) meta.textContent = ds.sourceLabel + ' · Updated ' + payload.updatedDate + ' (' + ds.rowCount + ' preview rows)';
+        if (meta) {
+          meta.textContent = ds.sourceLabel + ' · Updated ' + payload.updatedDate +
+            (matched.length >= 2 ? ' (' + matched.length + ' matching rows in today’s sample)' : ' (' + ds.rowCount + ' live rows available)');
+        }
         const tbl = document.getElementById('guide-sample-table');
         const cols = ds.columns.slice(0, 6);
         tbl.querySelector('thead').innerHTML = '<tr>' + cols.map((c) => '<th>' + c.label + '</th>').join('') + '</tr>';
-        tbl.querySelector('tbody').innerHTML = ds.rows.slice(0, 8).map((r) =>
+        tbl.querySelector('tbody').innerHTML = previewRows.map((r) =>
           '<tr>' + cols.map((c) => {
             const v = r[c.key] ?? '';
             const txt = String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -412,15 +558,77 @@ function buildHtml(g) {
 `;
 }
 
-for (const g of GUIDES) {
-  const outPath = join(GUIDES_DIR, `${g.slug}.html`);
-  writeFileSync(outPath, buildHtml(g), 'utf8');
-  console.log('[guide]', outPath);
+function buildIndexHtml() {
+  const byCat = new Map();
+  for (const g of GUIDES) {
+    if (!byCat.has(g.category)) byCat.set(g.category, []);
+    byCat.get(g.category).push(g);
+  }
+  const sections = [...byCat.entries()].map(([cat, list]) => `
+        <div style="margin-bottom:34px;">
+          <h2 style="margin:0 0 14px;font-size:1.35rem;">${escHtml(cat)} <span style="opacity:.6;font-size:0.95rem;">(${list.length})</span></h2>
+          <div class="guide-grid">
+            ${list.map((g) => `<a class="guide-card" href="./${g.slug}.html"><span class="guide-tag">${escHtml(g.datasetKey)}</span><h3>${escHtml(g.h1)}</h3><p>${escHtml(g.metaDesc.slice(0, 110))}</p></a>`).join('\n            ')}
+          </div>
+        </div>`).join('\n');
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>All ${GUIDES.length} Public Registry Data Guides &amp; API Recipes | Open Registry Labs</title>
+  <meta name="description" content="Browse ${GUIDES.length} live-data API guides covering SAM.gov RFPs, SEC Form D startups, US building permits, CMS NPI clinics, UK visa sponsors, MCP, and Clay HTTP enrichment." />
+  <link rel="canonical" href="https://brianliwei.github.io/guides/" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../"><span class="brand-dot"></span> Open Registry Labs</a>
+      <nav class="nav-links">
+        <a href="../#catalog">APIs &amp; MCPs</a>
+        <a href="../#samples">Live Samples</a>
+        <a href="../#setup">Clay / MCP Config</a>
+        <a href="../#custom-feeds">Custom Feeds</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" style="padding-bottom:28px;">
+      <div class="container">
+        <span class="eyebrow">${GUIDES.length} Programmatic Data Guides · Auto-Updated Daily</span>
+        <h1 style="font-size:clamp(2rem,4vw,3rem);">All Registry API &amp; Clay Enrichment Guides</h1>
+        <p class="hero-sub">Every guide includes live daily sample rows, a 10-row downloadable CSV, Clay/cURL quick starts, and MCP configs.</p>
+      </div>
+    </section>
+    <section style="padding-top:12px;">
+      <div class="container">
+        ${sections}
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-grid">
+      <div>© 2026–2027 Open Registry Labs · <a href="../sitemap.xml">sitemap.xml</a> · <a href="../llms.txt">llms.txt</a></div>
+      <div><a href="../">← Back to Hub</a></div>
+    </div>
+  </footer>
+  <script data-goatcounter="https://openregistrylabs.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
+`;
 }
 
-// Update sitemap.xml (14 URLs)
+for (const g of GUIDES) {
+  writeFileSync(join(GUIDES_DIR, `${g.slug}.html`), buildHtml(g), 'utf8');
+}
+writeFileSync(join(GUIDES_DIR, 'index.html'), buildIndexHtml(), 'utf8');
+console.log(`[guides] generated ${GUIDES.length} guides + guides/index.html`);
+
 const urls = [
   { loc: 'https://brianliwei.github.io/', priority: '1.0', freq: 'daily' },
+  { loc: 'https://brianliwei.github.io/guides/', priority: '0.95', freq: 'daily' },
   { loc: 'https://brianliwei.github.io/samples/latest.json', priority: '0.8', freq: 'daily' },
   { loc: 'https://brianliwei.github.io/llms.txt', priority: '0.8', freq: 'weekly' },
   { loc: 'https://brianliwei.github.io/.well-known/ai-catalog.json', priority: '0.8', freq: 'weekly' },

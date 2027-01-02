@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>North Carolina Startup Funding Leads (SEC Form D XML) | Open Registry Labs</title>
+  <meta name="description" content="Daily newly funded North Carolina operating startups parsed from SEC EDGAR Form D filings — auto-excludes hedge funds &amp; SPVs. Includes CEOs, phones &amp; raised USD." />
+  <link rel="canonical" href="https://brianliwei.github.io/guides/north-carolina-startup-funding-form-d.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="North Carolina Startup Funding Leads (SEC Form D XML)" />
+  <meta property="og:description" content="Daily newly funded North Carolina operating startups parsed from SEC EDGAR Form D filings — auto-excludes hedge funds &amp; SPVs. Includes CEOs, phones &amp; raised USD." />
+  <meta property="og:url" content="https://brianliwei.github.io/guides/north-carolina-startup-funding-form-d.html" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Daily North Carolina Funded Startups (SEC Form D)","description":"Daily newly funded North Carolina operating startups parsed from SEC EDGAR Form D filings — auto-excludes hedge funds & SPVs. Includes CEOs, phones & raised USD.","dateModified":"2027-01-02","author":{"@type":"Organization","name":"Open Registry Labs","url":"https://brianliwei.github.io/"},"mainEntityOfPage":"https://brianliwei.github.io/guides/north-carolina-startup-funding-form-d.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How fast do North Carolina raises appear after filing?","acceptedAnswer":{"@type":"Answer","text":"SEC EDGAR publishes Form D XML filings within minutes; pulling daily surfaces raises weeks before press releases hit Crunchbase."}},{"@type":"Question","name":"Can I skip filings I already exported yesterday?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pass excludeIds (accession numbers) or enable onlyNewSinceLastRun for zero-duplicate daily pipelines."}}]}]}</script>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../"><span class="brand-dot"></span> Open Registry Labs</a>
+      <nav class="nav-links">
+        <a href="../#catalog">APIs &amp; MCPs</a>
+        <a href="../#samples">Live Samples</a>
+        <a href="./">All 66 Guides</a>
+        <a href="../#custom-feeds">Custom Feeds</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding-bottom:36px;">
+      <div class="container">
+        <span class="eyebrow">SEC Form D · North Carolina</span>
+        <h1 style="font-size:clamp(2rem,4vw,3rem);">Daily North Carolina Funded Startups (SEC Form D)</h1>
+        <p class="hero-sub">More than half of raw SEC Form D filings are hedge funds, LPs, and SPVs. Our pure-HTTP parser filters out Pooled Investment Funds automatically so North Carolina outbound teams only pay for operating startups.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://apify.com/open-registry-labs/sec-form-d-startup-leads" target="_blank" rel="noopener" data-track-section="guide_cta" data-track-target="north-carolina-startup-funding-form-d">sec-form-d-startup-leads ($3.00/1k Free)</a>
+          <a class="btn" href="../#samples" data-track-section="guide_nav" data-track-target="download_csv">Filter Live Sample &amp; CSV</a>
+          <a class="btn btn-gold" href="../#custom-feeds" data-track-section="guide_cta" data-track-target="custom_feed">Request Custom Feed</a>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:24px;">
+      <div class="container">
+        <div class="card" style="margin-bottom:28px;">
+          <h2 style="margin-top:0;">Key Capabilities</h2>
+          <ul style="margin:12px 0 0;padding-left:20px;line-height:1.8;">
+            <li>Automatically filters out hedge funds, VC funds, and SPVs for North Carolina deal flow.</li>
+            <li>Extracts totalAmountSoldUsd, investor count, executive names, and issuer phone numbers from primary_doc.xml.</li>
+            <li>Pairs directly with Clay HTTP API enrichment and B2B MX/SPF/DMARC domain verification.</li>
+          </ul>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <h2>Live Sample Preview (Auto-Refreshed Daily)</h2>
+            <p id="guide-sample-meta">Loading fresh sample rows from official public endpoints…</p>
+          </div>
+          <a id="guide-csv-btn" class="btn" href="../samples/sec-form-d-sample.csv" download data-track-section="guide_sample" data-track-target="sec-form-d_csv">Download 10-Row CSV</a>
+        </div>
+        <div class="table-wrap" style="margin-bottom:32px;">
+          <table id="guide-sample-table">
+            <thead><tr><th>Loading…</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="grid-2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-bottom:32px;">
+          <div class="card">
+            <h3 style="margin-top:0;">cURL / Clay HTTP Quick Start</h3>
+            <pre style="overflow-x:auto;padding:14px;border-radius:10px;background:rgba(15,23,42,.85);font-size:13px;"><code>curl -sS -X POST \
+  "https://api.apify.com/v2/acts/open-registry-labs~sec-form-d-startup-leads/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"states":["NC"],"excludePooledInvestmentFunds":true,"maxResults":25}'</code></pre>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0;">MCP Server Config (Claude / Cursor)</h3>
+            <pre style="overflow-x:auto;padding:14px;border-radius:10px;background:rgba(15,23,42,.85);font-size:13px;"><code>{
+  "mcpServers": {
+    "sec-form-d-startup-leads": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=open-registry-labs/sec-form-d-startup-leads"
+    }
+  }
+}</code></pre>
+          </div>
+        </div>
+
+        <h2>Frequently Asked Questions</h2>
+        <details open><summary>How fast do North Carolina raises appear after filing?</summary><p>SEC EDGAR publishes Form D XML filings within minutes; pulling daily surfaces raises weeks before press releases hit Crunchbase.</p></details>
+        <details open><summary>Can I skip filings I already exported yesterday?</summary><p>Yes. Pass excludeIds (accession numbers) or enable onlyNewSinceLastRun for zero-duplicate daily pipelines.</p></details>
+
+        <p style="margin-top:32px;opacity:.85;"><a href="./">← All 66 Guides</a> · <a href="../">Open Registry Labs Hub</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>© 2026–2027 Open Registry Labs · Independent tool indexing public registries · Not affiliated with any government agency</div>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;">
+        <a href="https://apify.com/open-registry-labs" target="_blank" rel="noopener">Apify</a>
+        <a href="https://github.com/BrianLiWei/open-registry-mcp" target="_blank" rel="noopener">GitHub</a>
+        <a href="../llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (async () => {
+      try {
+        const res = await fetch('../samples/latest.json');
+        const payload = await res.json();
+        const ds = (payload.datasets || []).find((d) => d.key === 'sec-form-d');
+        if (!ds) return;
+        const kw = 'NC'.toLowerCase();
+        const matched = kw ? ds.rows.filter((r) => JSON.stringify(r).toLowerCase().includes(kw)) : [];
+        const previewRows = (matched.length >= 2 ? matched : ds.rows).slice(0, 8);
+        const meta = document.getElementById('guide-sample-meta');
+        if (meta) {
+          meta.textContent = ds.sourceLabel + ' · Updated ' + payload.updatedDate +
+            (matched.length >= 2 ? ' (' + matched.length + ' matching rows in today’s sample)' : ' (' + ds.rowCount + ' live rows available)');
+        }
+        const tbl = document.getElementById('guide-sample-table');
+        const cols = ds.columns.slice(0, 6);
+        tbl.querySelector('thead').innerHTML = '<tr>' + cols.map((c) => '<th>' + c.label + '</th>').join('') + '</tr>';
+        tbl.querySelector('tbody').innerHTML = previewRows.map((r) =>
+          '<tr>' + cols.map((c) => {
+            const v = r[c.key] ?? '';
+            const txt = String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+            return '<td>' + (String(v).startsWith('https://') ? '<a href="' + txt + '" target="_blank" rel="noopener">Link ↗</a>' : txt) + '</td>';
+          }).join('') + '</tr>'
+        ).join('');
+      } catch (e) {
+        const meta = document.getElementById('guide-sample-meta');
+        if (meta) meta.textContent = 'Live preview temporarily unavailable — use the CSV link above.';
+      }
+    })();
+  </script>
+  <script data-goatcounter="https://openregistrylabs.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <script src="../app.js"></script>
+</body>
+</html>
