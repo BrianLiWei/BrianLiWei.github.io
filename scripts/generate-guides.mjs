@@ -39,7 +39,7 @@ function samGuide(slug, topic, kw, curlObj, taskSlug, descExtra = '') {
     curlBody: JSON.stringify(curlObj),
     faqs: [
       [`Do I need a Login.gov key for ${topic} SAM.gov RFPs?`, 'No. Open Registry Labs queries public SAM.gov search and detail endpoints directly with zero API key setup.'],
-      ['Can I receive only newly posted RFPs every morning?', 'Yes. Pass excludeIds (or onlyNewSinceLastRun: true with a scheduled store) inside Apify, n8n, or Clay HTTP API columns.'],
+      ['Can I receive only newly posted RFPs every morning?', 'Yes. Pass excludeIds (or onlyNewSinceLastRun: true with a scheduled store) inside Apify, n8n, or a Clay Source (HTTP API as Source or Import data from Apify Actor).'],
     ],
   };
 }
@@ -358,29 +358,30 @@ const GUIDES = [
   permitGuide('socrata-soda-unified-building-permits-guide', 'Multi-City Socrata SODA', '', { cities: ['austin', 'nyc', 'chicago', 'seattle', 'san_francisco', 'los_angeles'], lookbackDays: 14, maxResults: 30 }, 'us-solar-roofing-permit-leads'),
   ukVisaGuide('uk-visa-sponsors-engineering-robotics', 'Engineering & Robotics', 'Engineering', { routes: ['Skilled Worker'], ratings: ['A rating'], deduplicateByCompany: true, maxResults: 100 }, 'uk-engineering-robotics-visa-sponsors'),
 
-  // === 1 CLAY HTTP API PILLAR GUIDE ===
+  // === 1 CLAY DATA SOURCE PILLAR GUIDE (slug preserved for GSC/Bing continuity) ===
   {
     category: 'AI Agents, MCP & Clay',
     slug: 'clay-http-api-enrichment-sec-sam-gov',
-    title: 'Clay HTTP API Enrichment: SEC Form D & SAM.gov at $0.002/Row',
-    metaDesc: 'Replace expensive 3–5 Clay credits with a single HTTP API column pulling live SEC Form D funded startups, SAM.gov RFPs, and tech stacks at $0.002–$0.003/row.',
-    eyebrow: 'Clay / RevOps Playbook · 90% Credit Savings',
-    h1: 'Pull Live SEC Form D & SAM.gov Leads into Clay for $0.002/Row',
-    lead: 'Clay users routinely burn $349–$800/month on enrichment credits. Point a single Clay HTTP API column at Open Registry Labs to pull verified startups, Contracting Officer emails, and DNS/tech stacks for pennies.',
+    title: 'Clay Data Source Guide: Import SEC Form D & SAM.gov (1 Request)',
+    metaDesc: 'Import live SEC Form D funded startups & SAM.gov RFPs into Clay using HTTP API as Source or native Import data from Apify Actor — 1 request per batch, zero 10x duplicate runs.',
+    eyebrow: 'Clay / RevOps Playbook · Source Mode (1 Request = 1 Batch)',
+    h1: 'Import Live SEC Form D & SAM.gov Leads into Clay as a Bulk Source',
+    lead: 'Bulk lead lists should always be imported as a Clay Source — never as a per-row Enrichment column. Use native Import data from Apify Actor (all Clay plans) or HTTP API as Source (Growth/Enterprise) so 1 request imports a full clean table with zero 10× duplicate billing.',
     datasetKey: 'sec-form-d',
     actorUrl: 'https://apify.com/open-registry-labs/sec-form-d-startup-leads',
     actorLabel: 'Start Free ($5/mo Apify Credits in Clay)',
     mcpUrl: 'https://mcp.apify.com/?tools=open-registry-labs/sec-form-d-startup-leads',
     actorSlug: 'sec-form-d-startup-leads',
     highlights: [
-      'Save 80–90% vs native Clay waterfall credits using a single HTTP POST enrichment column.',
-      'Ready-to-import Clay JSON recipes hosted at github.com/BrianLiWei/open-registry-mcp/tree/main/clay-recipes.',
-      'Supports excludeIds so daily Clay tables only ingest newly filed startups or active RFPs.',
+      'Option A (all Clay plans incl. Free/Launch): Actions → View all sources → Import data from Apify Actor (BYO Apify key).',
+      'Option B (Growth/Enterprise): Actions → View all sources → Import data from an HTTP API with a saved HTTP API (Headers) account and BLANK Results path (root JSON array).',
+      'Never run a static bulk query as a per-row Enrichment column or click "Save & run first 10 rows" — reserve per-row enrichment only for dynamic {{Domain}} lookups like b2b-email-domain-verifier.',
     ],
-    curlBody: '{"lookbackDays":7,"excludePooledInvestmentFunds":true,"minAmountSoldUsd":500000,"maxResults":10}',
+    curlBody: '{"lookbackDays":7,"excludePooledInvestmentFunds":true,"minAmountSoldUsd":500000,"maxResults":25}',
     faqs: [
-      ['Does Clay work with Apify run-sync-get-dataset-items?', 'Yes. Configure Method = POST, paste the run-sync-get-dataset-items URL, add Authorization: Bearer YOUR_TOKEN, and map returned JSON array fields straight into Clay columns.'],
-      ['How do I cut bounce rates before sequencing?', 'Chain returned domains straight into open-registry-labs/b2b-email-domain-verifier (MX/SPF/DMARC/RDAP) at $0.75/1k.'],
+      ['Should I use Clay Source or Enrichment for SEC Form D & SAM.gov?', 'Always use a Clay Source (Import data from Apify Actor or Actions → View all sources → Import data from an HTTP API) so 1 POST imports 25+ rows. Running a static query as a per-row Enrichment column fires 10× identical Actor runs and crams arrays into single cells.'],
+      ['What Results path do I enter for Apify run-sync-get-dataset-items?', 'Leave Results path BLANK — Apify returns a root-level JSON array [...]. Store your Bearer token in a saved Clay HTTP API (Headers) account so collaborators cannot read it in plain text.'],
+      ['When should I use a per-row Clay HTTP API enrichment column?', 'Only when passing a dynamic column token such as "inputs": ["{{Domain}}"] with maxResults: 1 (e.g., our clay-b2b-domain-verifier-per-row.json recipe at github.com/BrianLiWei/open-registry-mcp/tree/main/clay-recipes). Turn OFF Auto-update while testing 1–3 rows first.'],
     ],
   },
 ];
@@ -481,7 +482,7 @@ function buildHtml(g) {
 
         <div class="grid-2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-bottom:32px;">
           <div class="card">
-            <h3 style="margin-top:0;">cURL / Clay HTTP Quick Start</h3>
+            <h3 style="margin-top:0;">cURL / Clay Source (POST) Quick Start</h3>
             <pre style="overflow-x:auto;padding:14px;border-radius:10px;background:rgba(15,23,42,.85);font-size:13px;"><code>curl -sS -X POST \\
   "https://api.apify.com/v2/acts/open-registry-labs~${g.actorSlug}/run-sync-get-dataset-items" \\
   -H "Authorization: Bearer $APIFY_TOKEN" \\
@@ -578,7 +579,7 @@ function buildIndexHtml() {
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>All ${GUIDES.length} Public Registry Data Guides &amp; API Recipes | Open Registry Labs</title>
-  <meta name="description" content="Browse ${GUIDES.length} live-data API guides covering SAM.gov RFPs, SEC Form D startups, US building permits, CMS NPI clinics, UK visa sponsors, MCP, and Clay HTTP enrichment." />
+  <meta name="description" content="Browse ${GUIDES.length} live-data API guides covering SAM.gov RFPs, SEC Form D startups, US building permits, CMS NPI clinics, UK visa sponsors, MCP, and Clay Data Source &amp; Enrichment." />
   <link rel="canonical" href="https://brianliwei.github.io/guides/" />
   <link rel="stylesheet" href="../styles.css" />
 </head>
@@ -598,8 +599,8 @@ function buildIndexHtml() {
     <section class="hero" style="padding-bottom:28px;">
       <div class="container">
         <span class="eyebrow">${GUIDES.length} Programmatic Data Guides · Auto-Updated Daily</span>
-        <h1 style="font-size:clamp(2rem,4vw,3rem);">All Registry API &amp; Clay Enrichment Guides</h1>
-        <p class="hero-sub">Every guide includes live daily sample rows, a 10-row downloadable CSV, Clay/cURL quick starts, and MCP configs.</p>
+        <h1 style="font-size:clamp(2rem,4vw,3rem);">All Registry API &amp; Clay Data Source Guides</h1>
+        <p class="hero-sub">Every guide includes live daily sample rows, a 10-row downloadable CSV, Clay Source / cURL quick starts, and MCP configs.</p>
       </div>
     </section>
     <section style="padding-top:12px;">

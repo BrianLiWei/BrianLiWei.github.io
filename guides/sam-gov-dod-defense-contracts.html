@@ -11,7 +11,7 @@
   <meta property="og:description" content="Track active SAM.gov DoD &amp; Defense federal contracts, solicitations, and Contracting Officer emails without a Login.gov API key." />
   <meta property="og:url" content="https://brianliwei.github.io/guides/sam-gov-dod-defense-contracts.html" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Active SAM.gov DoD & Defense RFPs & Solicitations","description":"Track active SAM.gov DoD & Defense federal contracts, solicitations, and Contracting Officer emails without a Login.gov API key.","dateModified":"2027-01-02","author":{"@type":"Organization","name":"Open Registry Labs","url":"https://brianliwei.github.io/"},"mainEntityOfPage":"https://brianliwei.github.io/guides/sam-gov-dod-defense-contracts.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need a Login.gov key for DoD & Defense SAM.gov RFPs?","acceptedAnswer":{"@type":"Answer","text":"No. Open Registry Labs queries public SAM.gov search and detail endpoints directly with zero API key setup."}},{"@type":"Question","name":"Can I receive only newly posted RFPs every morning?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pass excludeIds (or onlyNewSinceLastRun: true with a scheduled store) inside Apify, n8n, or Clay HTTP API columns."}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Active SAM.gov DoD & Defense RFPs & Solicitations","description":"Track active SAM.gov DoD & Defense federal contracts, solicitations, and Contracting Officer emails without a Login.gov API key.","dateModified":"2027-01-02","author":{"@type":"Organization","name":"Open Registry Labs","url":"https://brianliwei.github.io/"},"mainEntityOfPage":"https://brianliwei.github.io/guides/sam-gov-dod-defense-contracts.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need a Login.gov key for DoD & Defense SAM.gov RFPs?","acceptedAnswer":{"@type":"Answer","text":"No. Open Registry Labs queries public SAM.gov search and detail endpoints directly with zero API key setup."}},{"@type":"Question","name":"Can I receive only newly posted RFPs every morning?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pass excludeIds (or onlyNewSinceLastRun: true with a scheduled store) inside Apify, n8n, or a Clay Source (HTTP API as Source or Import data from Apify Actor)."}}]}]}</script>
 </head>
 <body>
   <header class="nav">
@@ -67,7 +67,7 @@
 
         <div class="grid-2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-bottom:32px;">
           <div class="card">
-            <h3 style="margin-top:0;">cURL / Clay HTTP Quick Start</h3>
+            <h3 style="margin-top:0;">cURL / Clay Source (POST) Quick Start</h3>
             <pre style="overflow-x:auto;padding:14px;border-radius:10px;background:rgba(15,23,42,.85);font-size:13px;"><code>curl -sS -X POST \
   "https://api.apify.com/v2/acts/open-registry-labs~us-sam-gov-contracts/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
@@ -89,7 +89,7 @@
 
         <h2>Frequently Asked Questions</h2>
         <details open><summary>Do I need a Login.gov key for DoD &amp; Defense SAM.gov RFPs?</summary><p>No. Open Registry Labs queries public SAM.gov search and detail endpoints directly with zero API key setup.</p></details>
-        <details open><summary>Can I receive only newly posted RFPs every morning?</summary><p>Yes. Pass excludeIds (or onlyNewSinceLastRun: true with a scheduled store) inside Apify, n8n, or Clay HTTP API columns.</p></details>
+        <details open><summary>Can I receive only newly posted RFPs every morning?</summary><p>Yes. Pass excludeIds (or onlyNewSinceLastRun: true with a scheduled store) inside Apify, n8n, or a Clay Source (HTTP API as Source or Import data from Apify Actor).</p></details>
 
         <p style="margin-top:32px;opacity:.85;"><a href="./">← All 66 Guides</a> · <a href="../">Open Registry Labs Hub</a></p>
       </div>
