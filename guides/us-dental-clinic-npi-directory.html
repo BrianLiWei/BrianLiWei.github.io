@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>US Dental Clinic NPI Directory &amp; Practice Phones (CA, TX, FL) | Open Registry Labs</title>
+  <meta name="description" content="Export active US dental practices (NPI-2) from the official CMS NPPES Registry v2.1 with practice phone numbers, addresses, and authorized officials." />
+  <link rel="canonical" href="https://brianliwei.github.io/guides/us-dental-clinic-npi-directory.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="US Dental Clinic NPI Directory &amp; Practice Phones (CA, TX, FL)" />
+  <meta property="og:description" content="Export active US dental practices (NPI-2) from the official CMS NPPES Registry v2.1 with practice phone numbers, addresses, and authorized officials." />
+  <meta property="og:url" content="https://brianliwei.github.io/guides/us-dental-clinic-npi-directory.html" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"US Dental Clinic NPI Directory with Phone Numbers","description":"Export active US dental practices (NPI-2) from the official CMS NPPES Registry v2.1 with practice phone numbers, addresses, and authorized officials.","dateModified":"2027-01-02","author":{"@type":"Organization","name":"Open Registry Labs","url":"https://brianliwei.github.io/"},"mainEntityOfPage":"https://brianliwei.github.io/guides/us-dental-clinic-npi-directory.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I pull chiropractic, PT, or dermatology clinics?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pass any NUCC taxonomy description like \"Physical Therapist\", \"Chiropractor\", or \"Dermatology\"."}},{"@type":"Question","name":"How much do 2,500 clinic records cost?","acceptedAnswer":{"@type":"Answer","text":"Covered completely inside Apify’s free $5/month credits ($2.00/1k Free, $1.40/1k Gold+)."}}]}]}</script>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../"><span class="brand-dot"></span> Open Registry Labs</a>
+      <nav class="nav-links">
+        <a href="../#catalog">APIs &amp; MCPs</a>
+        <a href="../#samples">Live Samples</a>
+        <a href="../#guides">Guides</a>
+        <a href="../#custom-feeds">Custom Feeds</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding-bottom:36px;">
+      <div class="container">
+        <span class="eyebrow">Healthcare B2B · CMS NPPES v2.1</span>
+        <h1 style="font-size:clamp(2rem,4vw,3rem);">US Dental Clinic NPI Directory with Phone Numbers</h1>
+        <p class="hero-sub">Build targeted MedTech, dental SaaS, and supplier outreach lists straight from the official HHS CMS NPPES v2.1 registry — returning verified clinic phones, state licenses, addresses, and authorized official decision makers.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://apify.com/open-registry-labs/us-dental-clinic-npi-leads" target="_blank" rel="noopener" data-track-section="guide_cta" data-track-target="us-dental-clinic-npi-directory">Open US Dental Clinic Preset (~2,500/mo free)</a>
+          <a class="btn" href="../#samples" data-track-section="guide_nav" data-track-target="download_csv">Download Free Sample CSV</a>
+          <a class="btn btn-gold" href="../#custom-feeds" data-track-section="guide_cta" data-track-target="custom_feed">Request Custom Feed</a>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:24px;">
+      <div class="container">
+        <div class="card" style="margin-bottom:28px;">
+          <h2 style="margin-top:0;">Key Capabilities</h2>
+          <ul style="margin:12px 0 0;padding-left:20px;line-height:1.8;">
+            <li>Active NPI-2 organizations only — no stale or deactivated clinics.</li>
+            <li>Includes practicePhone, fax, mailing/practice address, and authorizedOfficialName.</li>
+            <li>Avoids CMS Error 07 state-only crashes automatically.</li>
+          </ul>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <h2>Live Sample Preview (Auto-Refreshed)</h2>
+            <p id="guide-sample-meta">Loading fresh sample rows from official public endpoints…</p>
+          </div>
+          <a id="guide-csv-btn" class="btn" href="../samples/us-npi-sample.csv" download data-track-section="guide_sample" data-track-target="us-npi_csv">Download CSV</a>
+        </div>
+        <div class="table-wrap" style="margin-bottom:32px;">
+          <table id="guide-sample-table">
+            <thead><tr><th>Loading…</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="grid-2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-bottom:32px;">
+          <div class="card">
+            <h3 style="margin-top:0;">cURL Quick Start</h3>
+            <pre style="overflow-x:auto;padding:14px;border-radius:10px;background:rgba(15,23,42,.85);font-size:13px;"><code>curl -sS -X POST \
+  "https://api.apify.com/v2/acts/open-registry-labs~us-healthcare-npi-leads/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"states":["CA","TX","FL"],"taxonomies":["Dentist"],"enumerationType":"NPI-2","withPhoneOnly":true,"maxResults":50}'</code></pre>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0;">MCP Server Config (Claude / Cursor)</h3>
+            <pre style="overflow-x:auto;padding:14px;border-radius:10px;background:rgba(15,23,42,.85);font-size:13px;"><code>{
+  "mcpServers": {
+    "us-healthcare-npi-leads": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=open-registry-labs/us-healthcare-npi-leads"
+    }
+  }
+}</code></pre>
+          </div>
+        </div>
+
+        <h2>Frequently Asked Questions</h2>
+        <details open><summary>Can I pull chiropractic, PT, or dermatology clinics?</summary><p>Yes. Pass any NUCC taxonomy description like &quot;Physical Therapist&quot;, &quot;Chiropractor&quot;, or &quot;Dermatology&quot;.</p></details>
+        <details open><summary>How much do 2,500 clinic records cost?</summary><p>Covered completely inside Apify’s free $5/month credits ($2.00/1k Free, $1.40/1k Gold+).</p></details>
+
+        <p style="margin-top:32px;opacity:.85;"><a href="../">← Back to Open Registry Labs Hub</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>© 2026–2027 Open Registry Labs · Independent tool indexing public registries · Not affiliated with any government agency</div>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;">
+        <a href="https://apify.com/open-registry-labs" target="_blank" rel="noopener">Apify</a>
+        <a href="https://github.com/BrianLiWei/open-registry-mcp" target="_blank" rel="noopener">GitHub</a>
+        <a href="../llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (async () => {
+      try {
+        const res = await fetch('../samples/latest.json');
+        const payload = await res.json();
+        const ds = (payload.datasets || []).find((d) => d.key === 'us-npi');
+        if (!ds) return;
+        const meta = document.getElementById('guide-sample-meta');
+        if (meta) meta.textContent = ds.sourceLabel + ' · Updated ' + payload.updatedDate + ' (' + ds.rowCount + ' preview rows)';
+        const tbl = document.getElementById('guide-sample-table');
+        const cols = ds.columns.slice(0, 6);
+        tbl.querySelector('thead').innerHTML = '<tr>' + cols.map((c) => '<th>' + c.label + '</th>').join('') + '</tr>';
+        tbl.querySelector('tbody').innerHTML = ds.rows.slice(0, 8).map((r) =>
+          '<tr>' + cols.map((c) => {
+            const v = r[c.key] ?? '';
+            const txt = String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+            return '<td>' + (String(v).startsWith('https://') ? '<a href="' + txt + '" target="_blank" rel="noopener">Link ↗</a>' : txt) + '</td>';
+          }).join('') + '</tr>'
+        ).join('');
+      } catch (e) {
+        const meta = document.getElementById('guide-sample-meta');
+        if (meta) meta.textContent = 'Live preview temporarily unavailable — use the CSV link above.';
+      }
+    })();
+  </script>
+  <script data-goatcounter="https://openregistrylabs.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <script src="../app.js"></script>
+</body>
+</html>

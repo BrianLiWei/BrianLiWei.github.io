@@ -21,8 +21,31 @@
 
 Pass an Apify API token as `Authorization: Bearer <APIFY_TOKEN>` on Streamable HTTP MCP calls or REST API calls (`https://api.apify.com/v2/acts/open-registry-labs~<actor-name>/run-sync-get-dataset-items`).
 
-## Open-Source Companions & Free Agensi Skills (5/5 Live)
+## Daily Free Sample CSVs & JSON (Zero Signup)
 
+- Combined JSON feed (10 live rows per Actor, refreshed daily): https://brianliwei.github.io/samples/latest.json
+- SAM.gov RFPs CSV: https://brianliwei.github.io/samples/sam-gov-sample.csv
+- SEC Form D Startup Leads CSV: https://brianliwei.github.io/samples/sec-form-d-sample.csv
+- US Building & Solar Permits CSV: https://brianliwei.github.io/samples/us-permits-sample.csv
+- US Healthcare NPI Clinics CSV: https://brianliwei.github.io/samples/us-npi-sample.csv
+- UK Visa Sponsors CSV: https://brianliwei.github.io/samples/uk-visa-sample.csv
+
+## Engineering & Data Guides (10 Pages)
+
+- [How to Pull Live SAM.gov RFPs Without an API Key](https://brianliwei.github.io/guides/sam-gov-api-without-api-key.html)
+- [Active Federal Cybersecurity & IT RFPs Feed](https://brianliwei.github.io/guides/sam-gov-cybersecurity-it-rfps.html)
+- [Daily Newly Funded US Startups (SEC Form D)](https://brianliwei.github.io/guides/sec-form-d-startup-funding-list.html)
+- [SEC Form D vs Crunchbase: Speed, Cost & Data Quality](https://brianliwei.github.io/guides/sec-form-d-vs-crunchbase.html)
+- [US Solar, Roofing & HVAC Permits API](https://brianliwei.github.io/guides/us-solar-roofing-permits-api.html)
+- [Daily Building Permits CSV: Austin, NYC, Chicago & More](https://brianliwei.github.io/guides/austin-nyc-chicago-building-permits-csv.html)
+- [US Dental Clinic NPI Directory with Phone Numbers](https://brianliwei.github.io/guides/us-dental-clinic-npi-directory.html)
+- [CMS NPPES NPI Registry v2.1 API Guide](https://brianliwei.github.io/guides/cms-nppes-npi-api-guide.html)
+- [UK Skilled Worker Visa Sponsors List (Auto-Updated Daily)](https://brianliwei.github.io/guides/uk-skilled-worker-visa-sponsors-london.html)
+- [Government Registry MCP Servers for Claude & Cursor](https://brianliwei.github.io/guides/gov-data-mcp-servers-claude-cursor.html)
+
+## Open-Source Companions, 45 Apify Presets & Free Agensi Skills
+
+- 45 one-click pre-configured Apify example tasks: https://brianliwei.github.io/#examples
 - SAM.gov RFP Monitor (Python/Node CLI + n8n + GitHub Actions): https://github.com/BrianLiWei/sam-gov-rfp-monitor
 - SEC Form D Funding Tracker (Python/Node CLI + n8n + GitHub Actions): https://github.com/BrianLiWei/sec-form-d-funding-tracker
 - Free Agensi.io Skill (SAM.gov): https://www.agensi.io/skills/sam-gov-federal-contracts-rfp-monitor
@@ -33,4 +56,4 @@ Pass an Apify API token as `Authorization: Bearer <APIFY_TOKEN>` on Streamable H
 
 ## Custom Feeds
 
-For custom scheduled feeds, CRM/Slack/BigQuery webhooks, or new public registry connectors: https://brianliwei.github.io/#custom-feeds
+For custom scheduled feeds, CRM/Slack/BigQuery webhooks, or new public registry connectors (private inquiry builder): https://brianliwei.github.io/#custom-feeds

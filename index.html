@@ -65,9 +65,10 @@
       <a class="brand" href="#top"><span class="brand-dot"></span> Open Registry Labs</a>
       <nav class="nav-links">
         <a href="#catalog">APIs &amp; MCPs</a>
+        <a href="#samples">Free Samples</a>
         <a href="#setup">Setup &amp; Cost</a>
-        <a href="#compare">Compare</a>
-        <a href="#examples">Examples</a>
+        <a href="#guides">Guides</a>
+        <a href="#examples">Examples (45)</a>
         <a href="#custom-feeds">Custom Feeds</a>
         <a href="/llms.txt">llms.txt</a>
       </nav>
@@ -86,7 +87,7 @@
         </p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://apify.com/open-registry-labs" target="_blank" rel="noopener" data-track-section="hero" data-track-target="browse_store">Browse Apify Store</a>
-          <a class="btn" href="#setup" data-track-section="hero" data-track-target="generate_mcp_config">Generate MCP Config</a>
+          <a class="btn" href="#samples" data-track-section="hero" data-track-target="preview_free_samples">Download Free Samples</a>
           <a class="btn btn-gold" href="#custom-feeds" data-track-section="hero" data-track-target="request_custom_feed">Request Custom Feed</a>
         </div>
         <div class="stats-strip">
@@ -95,16 +96,16 @@
             <div class="stat-lbl">Official MCP Registry (<code>io.github.BrianLiWei/*</code>)</div>
           </div>
           <div class="stat-card">
-            <div class="stat-val">TDQS Grade A</div>
-            <div class="stat-lbl">5/5 Glama Healthy &amp; verified connectors</div>
+            <div class="stat-val">45 Presets</div>
+            <div class="stat-lbl">1-click Apify vertical tasks &amp; 10 guides</div>
           </div>
           <div class="stat-card">
             <div class="stat-val">$5 / mo Free</div>
             <div class="stat-lbl">No card required via Apify free tier</div>
           </div>
           <div class="stat-card">
-            <div class="stat-val">0 Browsers</div>
-            <div class="stat-lbl">Pure HTTP / XML / CSV · Zod-validated billing</div>
+            <div class="stat-val">Daily CSVs</div>
+            <div class="stat-lbl">Fresh zero-signup samples &amp; TDQS Grade A</div>
           </div>
         </div>
       </div>
@@ -219,6 +220,34 @@
               <a href="https://www.agensi.io/skills/uk-visa-sponsor-register-leads" target="_blank" rel="noopener" data-track-section="actor_agensi" data-track-target="uk-visa-sponsor-leads">Free Skill</a>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="samples">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Daily Free Sample Data (Zero Signup)</h2>
+            <p>Inspect 10 live records pulled fresh every day from each official public registry — download the CSV directly, or run the full dataset free with $5/mo Apify credits.</p>
+          </div>
+          <a href="./samples/latest.json" target="_blank" rel="noopener"><code>/samples/latest.json</code></a>
+        </div>
+        <div class="panel">
+          <div class="sample-bar">
+            <div class="tabs" id="sample-tabs" style="margin-bottom:0;"></div>
+            <div class="sample-meta" id="sample-meta">Loading latest verified sample rows…</div>
+          </div>
+          <div class="table-wrap sample-table-wrap">
+            <table>
+              <thead id="sample-thead"></thead>
+              <tbody id="sample-tbody"></tbody>
+            </table>
+          </div>
+          <div class="sample-actions">
+            <a class="btn" id="sample-csv-btn" href="./samples/sam-gov-sample.csv" download="sam-gov-sample.csv" data-track-section="samples" data-track-target="csv_sam-gov">Download CSV</a>
+            <a class="btn btn-primary" id="sample-run-btn" href="https://apify.com/open-registry-labs/us-sam-gov-contracts" target="_blank" rel="noopener" data-track-section="samples" data-track-target="sample_run_sam-gov">Run Full Dataset Free on Apify ↗</a>
+          </div>
         </div>
       </div>
     </section>
@@ -353,44 +382,142 @@
       </div>
     </section>
 
+    <section id="guides">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>10 Engineering &amp; Registry Data Guides</h2>
+            <p>Technical walkthroughs, API comparisons, and MCP setup recipes — indexed for humans and AI search engines.</p>
+          </div>
+          <a href="./sitemap.xml" target="_blank" rel="noopener"><code>/sitemap.xml</code></a>
+        </div>
+        <div class="guide-grid">
+          <a class="guide-card" href="./guides/sam-gov-api-without-api-key.html"><span class="guide-tag">SAM.gov</span><h3>How to Pull Live SAM.gov RFPs Without an API Key</h3><p>Bypass Login.gov &amp; 10 req/day limits with CO emails &amp; phones.</p></a>
+          <a class="guide-card" href="./guides/sam-gov-cybersecurity-it-rfps.html"><span class="guide-tag">SAM.gov</span><h3>Active Federal Cybersecurity &amp; IT RFPs Feed</h3><p>Filter NAICS 541512/541519 solicitations and set-asides daily.</p></a>
+          <a class="guide-card" href="./guides/sec-form-d-startup-funding-list.html"><span class="guide-tag">SEC Form D</span><h3>Daily Newly Funded US Startups (SEC Form D)</h3><p>Auto-exclude hedge funds &amp; SPVs to reach operating startups.</p></a>
+          <a class="guide-card" href="./guides/sec-form-d-vs-crunchbase.html"><span class="guide-tag">Comparison</span><h3>SEC Form D vs Crunchbase: Speed, Cost &amp; Data Quality</h3><p>Compare filing latency, pricing, and executive contact accuracy.</p></a>
+          <a class="guide-card" href="./guides/us-solar-roofing-permits-api.html"><span class="guide-tag">US Permits</span><h3>US Solar, Roofing &amp; HVAC Permits API</h3><p>Unified schema across 6 US metros with contractor phones &amp; valuations.</p></a>
+          <a class="guide-card" href="./guides/austin-nyc-chicago-building-permits-csv.html"><span class="guide-tag">US Permits</span><h3>Daily Building Permits CSV: Austin, NYC, Chicago &amp; More</h3><p>Round-robin Socrata SODA exports ready for outbound teams.</p></a>
+          <a class="guide-card" href="./guides/us-dental-clinic-npi-directory.html"><span class="guide-tag">Healthcare NPI</span><h3>US Dental Clinic NPI Directory with Phone Numbers</h3><p>Extract active NPI-2 clinics &amp; authorized officials via CMS v2.1.</p></a>
+          <a class="guide-card" href="./guides/cms-nppes-npi-api-guide.html"><span class="guide-tag">Healthcare NPI</span><h3>CMS NPPES NPI Registry v2.1 API Guide</h3><p>Avoid Error 07 crashes and normalize specialties &amp; state licenses.</p></a>
+          <a class="guide-card" href="./guides/uk-skilled-worker-visa-sponsors-london.html"><span class="guide-tag">UK Visa</span><h3>UK Skilled Worker Visa Sponsors List (Auto-Updated Daily)</h3><p>Deduplicated A-rated employers from the daily GOV.UK register.</p></a>
+          <a class="guide-card" href="./guides/gov-data-mcp-servers-claude-cursor.html"><span class="guide-tag">MCP Hub</span><h3>Government Registry MCP Servers for Claude &amp; Cursor</h3><p>Connect all 5 Streamable HTTP endpoints in under 60 seconds.</p></a>
+        </div>
+      </div>
+    </section>
+
     <section id="examples">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>15 One-Click Pre-Configured Examples</h2>
-            <p>Open any vertical preset directly in Apify Console — inputs prefilled and ready to export CSV/JSON.</p>
+            <h2>45 One-Click Pre-Configured Examples</h2>
+            <p>Open any vertical preset directly in Apify Console — inputs prefilled and ready to export CSV/JSON (9 per Actor).</p>
           </div>
         </div>
         <div class="task-grid">
-          <a class="task-chip" href="https://apify.com/open-registry-labs/sam-gov-cybersecurity-it-rfps" target="_blank" rel="noopener" data-track-section="example_task" data-track-target="sam-gov-cybersecurity-it-rfps">Active SAM.gov Cybersecurity &amp; IT RFPs<span>us-sam-gov-contracts</span></a>
-          <a class="task-chip" href="https://apify.com/open-registry-labs/sam-gov-small-business-set-aside-contracts" target="_blank" rel="noopener" data-track-section="example_task" data-track-target="sam-gov-small-business-set-aside-contracts">SAM.gov Small Business Set-Aside Contracts<span>us-sam-gov-contracts</span></a>
-          <a class="task-chip" href="https://apify.com/open-registry-labs/sam-gov-sources-sought-early-leads" target="_blank" rel="noopener" data-track-section="example_task" data-track-target="sam-gov-sources-sought-early-leads">SAM.gov Sources Sought &amp; Presolicitations<span>us-sam-gov-contracts</span></a>
-          <a class="task-chip" href="https://apify.com/open-registry-labs/california-tech-startup-funding-leads" target="_blank" rel="noopener" data-track-section="example_task" data-track-target="california-tech-startup-funding-leads">California Tech Startups (Form D)<span>sec-form-d-startup-leads</span></a>
-          <a class="task-chip" href="https://apify.com/open-registry-labs/us-biotech-healthcare-form-d-filings" target="_blank" rel="noopener" data-track-section="example_task" data-track-target="us-biotech-healthcare-form-d-filings">US Biotech &amp; Healthcare Form D Raises<span>sec-form-d-startup-leads</span></a>
-          <a class="task-chip" href="https://apify.com/open-registry-labs/weekly-us-seed-series-a-startup-leads" target="_blank" rel="noopener" data-track-section="example_task" data-track-target="weekly-us-seed-series-a-startup-leads">Weekly US Seed &amp; Series A Leads ($1M+)<span>sec-form-d-startup-leads</span></a>
-          <a class="task-chip" href="https://apify.com/open-registry-labs/us-solar-roofing-permit-leads" target="_blank" rel="noopener" data-track-section="example_task" data-track-target="us-solar-roofing-permit-leads">Solar &amp; Roofing Permits (6 US Metros)<span>us-building-solar-permits</span></a>
-          <a class="task-chip" href="https://apify.com/open-registry-labs/austin-chicago-contractor-phone-permits" target="_blank" rel="noopener" data-track-section="example_task" data-track-target="austin-chicago-contractor-phone-permits">Contractor-Contact Permits (Austin &amp; Chicago)<span>us-building-solar-permits</span></a>
-          <a class="task-chip" href="https://apify.com/open-registry-labs/high-value-commercial-construction-permits" target="_blank" rel="noopener" data-track-section="example_task" data-track-target="high-value-commercial-construction-permits">$100k+ Commercial Construction Permits<span>us-building-solar-permits</span></a>
-          <a class="task-chip" href="https://apify.com/open-registry-labs/us-dental-clinic-npi-leads" target="_blank" rel="noopener" data-track-section="example_task" data-track-target="us-dental-clinic-npi-leads">Dental Clinic NPI Leads (CA/TX/FL)<span>us-healthcare-npi-leads</span></a>
-          <a class="task-chip" href="https://apify.com/open-registry-labs/physical-therapy-chiropractic-clinic-leads" target="_blank" rel="noopener" data-track-section="example_task" data-track-target="physical-therapy-chiropractic-clinic-leads">Physical Therapy &amp; Chiropractic Clinics<span>us-healthcare-npi-leads</span></a>
-          <a class="task-chip" href="https://apify.com/open-registry-labs/us-independent-pharmacy-npi-directory" target="_blank" rel="noopener" data-track-section="example_task" data-track-target="us-independent-pharmacy-npi-directory">Active US Pharmacy NPI Directory<span>us-healthcare-npi-leads</span></a>
-          <a class="task-chip" href="https://apify.com/open-registry-labs/london-skilled-worker-visa-sponsors" target="_blank" rel="noopener" data-track-section="example_task" data-track-target="london-skilled-worker-visa-sponsors">A-Rated London Skilled Worker Sponsors<span>uk-visa-sponsor-leads</span></a>
-          <a class="task-chip" href="https://apify.com/open-registry-labs/uk-tech-software-visa-sponsor-employers" target="_blank" rel="noopener" data-track-section="example_task" data-track-target="uk-tech-software-visa-sponsor-employers">UK Software &amp; Tech Visa Sponsors<span>uk-visa-sponsor-leads</span></a>
-          <a class="task-chip" href="https://apify.com/open-registry-labs/uk-scaleup-global-mobility-sponsors" target="_blank" rel="noopener" data-track-section="example_task" data-track-target="uk-scaleup-global-mobility-sponsors">UK Scale-up &amp; Global Mobility Sponsors<span>uk-visa-sponsor-leads</span></a>
+          <a class="task-chip" href="https://apify.com/open-registry-labs/us-sam-gov-contracts/examples/sam-gov-cybersecurity-it-rfps" target="_blank" rel="noopener" data-track-section="example_task" data-track-target="sam-gov-cybersecurity-it-rfps">Active SAM.gov Cybersecurity &amp; IT RFPs<span>us-sam-gov-contracts</span></a>
+          <a class="task-chip" href="https://apify.com/open-registry-labs/us-sam-gov-contracts/examples/sam-gov-small-business-set-aside-contracts" target="_blank" rel="noopener" data-track-section="example_task" data-track-target="sam-gov-small-business-set-aside-contracts">SAM.gov Small Business Set-Aside Contracts<span>us-sam-gov-contracts</span></a>
+          <a class="task-chip" href="https://apify.com/open-registry-labs/us-sam-gov-contracts/examples/sam-gov-sources-sought-early-leads" target="_blank" rel="noopener" data-track-section="example_task" data-track-target="sam-gov-sources-sought-early-leads">SAM.gov Sources Sought &amp; Presolicitations<span>us-sam-gov-contracts</span></a>
+          <a class="task-chip" href="https://apify.com/open-registry-labs/sec-form-d-startup-leads/examples/california-tech-startup-funding-leads" target="_blank" rel="noopener" data-track-section="example_task" data-track-target="california-tech-startup-funding-leads">California Tech Startups (Form D)<span>sec-form-d-startup-leads</span></a>
+          <a class="task-chip" href="https://apify.com/open-registry-labs/sec-form-d-startup-leads/examples/us-biotech-healthcare-form-d-filings" target="_blank" rel="noopener" data-track-section="example_task" data-track-target="us-biotech-healthcare-form-d-filings">US Biotech &amp; Healthcare Form D Raises<span>sec-form-d-startup-leads</span></a>
+          <a class="task-chip" href="https://apify.com/open-registry-labs/sec-form-d-startup-leads/examples/weekly-us-seed-series-a-startup-leads" target="_blank" rel="noopener" data-track-section="example_task" data-track-target="weekly-us-seed-series-a-startup-leads">Weekly US Seed &amp; Series A Leads ($1M+)<span>sec-form-d-startup-leads</span></a>
+          <a class="task-chip" href="https://apify.com/open-registry-labs/us-building-solar-permits/examples/us-solar-roofing-permit-leads" target="_blank" rel="noopener" data-track-section="example_task" data-track-target="us-solar-roofing-permit-leads">Solar &amp; Roofing Permits (6 US Metros)<span>us-building-solar-permits</span></a>
+          <a class="task-chip" href="https://apify.com/open-registry-labs/us-building-solar-permits/examples/austin-chicago-contractor-phone-permits" target="_blank" rel="noopener" data-track-section="example_task" data-track-target="austin-chicago-contractor-phone-permits">Contractor-Contact Permits (Austin &amp; Chicago)<span>us-building-solar-permits</span></a>
+          <a class="task-chip" href="https://apify.com/open-registry-labs/us-building-solar-permits/examples/high-value-commercial-construction-permits" target="_blank" rel="noopener" data-track-section="example_task" data-track-target="high-value-commercial-construction-permits">$100k+ Commercial Construction Permits<span>us-building-solar-permits</span></a>
+          <a class="task-chip" href="https://apify.com/open-registry-labs/us-healthcare-npi-leads/examples/us-dental-clinic-npi-leads" target="_blank" rel="noopener" data-track-section="example_task" data-track-target="us-dental-clinic-npi-leads">Dental Clinic NPI Leads (CA/TX/FL)<span>us-healthcare-npi-leads</span></a>
+          <a class="task-chip" href="https://apify.com/open-registry-labs/us-healthcare-npi-leads/examples/physical-therapy-chiropractic-clinic-leads" target="_blank" rel="noopener" data-track-section="example_task" data-track-target="physical-therapy-chiropractic-clinic-leads">Physical Therapy &amp; Chiropractic Clinics<span>us-healthcare-npi-leads</span></a>
+          <a class="task-chip" href="https://apify.com/open-registry-labs/us-healthcare-npi-leads/examples/us-independent-pharmacy-npi-directory" target="_blank" rel="noopener" data-track-section="example_task" data-track-target="us-independent-pharmacy-npi-directory">Active US Pharmacy NPI Directory<span>us-healthcare-npi-leads</span></a>
+          <a class="task-chip" href="https://apify.com/open-registry-labs/uk-visa-sponsor-leads/examples/london-skilled-worker-visa-sponsors" target="_blank" rel="noopener" data-track-section="example_task" data-track-target="london-skilled-worker-visa-sponsors">A-Rated London Skilled Worker Sponsors<span>uk-visa-sponsor-leads</span></a>
+          <a class="task-chip" href="https://apify.com/open-registry-labs/uk-visa-sponsor-leads/examples/uk-tech-software-visa-sponsor-employers" target="_blank" rel="noopener" data-track-section="example_task" data-track-target="uk-tech-software-visa-sponsor-employers">UK Software &amp; Tech Visa Sponsors<span>uk-visa-sponsor-leads</span></a>
+          <a class="task-chip" href="https://apify.com/open-registry-labs/uk-visa-sponsor-leads/examples/uk-scaleup-global-mobility-sponsors" target="_blank" rel="noopener" data-track-section="example_task" data-track-target="uk-scaleup-global-mobility-sponsors">UK Scale-up &amp; Global Mobility Sponsors<span>uk-visa-sponsor-leads</span></a>
         </div>
+        <details class="more-examples">
+          <summary>Browse 30 more city, state &amp; vertical presets (45 total)</summary>
+          <div class="task-grid">
+            <a class="task-chip" href="https://apify.com/open-registry-labs/us-sam-gov-contracts/examples/sam-gov-dod-defense-contracts" target="_blank" rel="noopener">Active DoD &amp; Defense Contracts on SAM.gov<span>us-sam-gov-contracts</span></a>
+            <a class="task-chip" href="https://apify.com/open-registry-labs/us-sam-gov-contracts/examples/sam-gov-construction-engineering-rfps" target="_blank" rel="noopener">SAM.gov Construction &amp; Civil Engineering RFPs<span>us-sam-gov-contracts</span></a>
+            <a class="task-chip" href="https://apify.com/open-registry-labs/us-sam-gov-contracts/examples/sam-gov-healthcare-medical-contracts" target="_blank" rel="noopener">SAM.gov Healthcare, VA &amp; Medical Supply RFPs<span>us-sam-gov-contracts</span></a>
+            <a class="task-chip" href="https://apify.com/open-registry-labs/us-sam-gov-contracts/examples/sam-gov-ai-cloud-software-rfps" target="_blank" rel="noopener">SAM.gov AI, Cloud &amp; Software Development RFPs<span>us-sam-gov-contracts</span></a>
+            <a class="task-chip" href="https://apify.com/open-registry-labs/us-sam-gov-contracts/examples/sam-gov-sdvosb-veteran-contracts" target="_blank" rel="noopener">SAM.gov SDVOSB Veteran-Owned Set-Aside Bids<span>us-sam-gov-contracts</span></a>
+            <a class="task-chip" href="https://apify.com/open-registry-labs/us-sam-gov-contracts/examples/sam-gov-virginia-maryland-dc-rfps" target="_blank" rel="noopener">SAM.gov DMV (VA, MD, DC) Federal Contracts<span>us-sam-gov-contracts</span></a>
+            <a class="task-chip" href="https://apify.com/open-registry-labs/sec-form-d-startup-leads/examples/new-york-fintech-startup-form-d-leads" target="_blank" rel="noopener">New York Fintech &amp; Tech Startups (Form D)<span>sec-form-d-startup-leads</span></a>
+            <a class="task-chip" href="https://apify.com/open-registry-labs/sec-form-d-startup-leads/examples/texas-startup-funding-form-d-leads" target="_blank" rel="noopener">Texas Startup Funding Leads (Austin &amp; Dallas)<span>sec-form-d-startup-leads</span></a>
+            <a class="task-chip" href="https://apify.com/open-registry-labs/sec-form-d-startup-leads/examples/us-ai-saas-startup-funding-leads" target="_blank" rel="noopener">US AI &amp; SaaS Startup Funding Leads (Form D)<span>sec-form-d-startup-leads</span></a>
+            <a class="task-chip" href="https://apify.com/open-registry-labs/sec-form-d-startup-leads/examples/us-energy-cleantech-form-d-filings" target="_blank" rel="noopener">US Energy &amp; Cleantech Form D Funding Filings<span>sec-form-d-startup-leads</span></a>
+            <a class="task-chip" href="https://apify.com/open-registry-labs/sec-form-d-startup-leads/examples/us-series-b-growth-form-d-raises" target="_blank" rel="noopener">US Growth &amp; Series B+ Raises ($5M+ Form D)<span>sec-form-d-startup-leads</span></a>
+            <a class="task-chip" href="https://apify.com/open-registry-labs/sec-form-d-startup-leads/examples/boston-massachusetts-biotech-form-d-leads" target="_blank" rel="noopener">Massachusetts Biotech &amp; Life Sciences (Form D)<span>sec-form-d-startup-leads</span></a>
+            <a class="task-chip" href="https://apify.com/open-registry-labs/us-building-solar-permits/examples/austin-texas-solar-building-permits" target="_blank" rel="noopener">Austin, TX Solar &amp; Building Permits + Phones<span>us-building-solar-permits</span></a>
+            <a class="task-chip" href="https://apify.com/open-registry-labs/us-building-solar-permits/examples/nyc-commercial-construction-permits" target="_blank" rel="noopener">New York City Commercial Building Permits (DOB)<span>us-building-solar-permits</span></a>
+            <a class="task-chip" href="https://apify.com/open-registry-labs/us-building-solar-permits/examples/chicago-electrical-hvac-permits" target="_blank" rel="noopener">Chicago Electrical, HVAC &amp; Building Permits<span>us-building-solar-permits</span></a>
+            <a class="task-chip" href="https://apify.com/open-registry-labs/us-building-solar-permits/examples/seattle-residential-remodel-permits" target="_blank" rel="noopener">Seattle Building &amp; Remodel Permits + Valuation<span>us-building-solar-permits</span></a>
+            <a class="task-chip" href="https://apify.com/open-registry-labs/us-building-solar-permits/examples/san-francisco-building-permits-api" target="_blank" rel="noopener">San Francisco Building Permits &amp; Scope API<span>us-building-solar-permits</span></a>
+            <a class="task-chip" href="https://apify.com/open-registry-labs/us-building-solar-permits/examples/los-angeles-solar-construction-permits" target="_blank" rel="noopener">Los Angeles Solar &amp; Construction Permits API<span>us-building-solar-permits</span></a>
+            <a class="task-chip" href="https://apify.com/open-registry-labs/us-healthcare-npi-leads/examples/texas-medical-clinic-npi-leads" target="_blank" rel="noopener">Texas Medical Clinics &amp; Authorized Officials<span>us-healthcare-npi-leads</span></a>
+            <a class="task-chip" href="https://apify.com/open-registry-labs/us-healthcare-npi-leads/examples/florida-dental-healthcare-npi-leads" target="_blank" rel="noopener">Florida Dental Clinic NPI Directory &amp; Phones<span>us-healthcare-npi-leads</span></a>
+            <a class="task-chip" href="https://apify.com/open-registry-labs/us-healthcare-npi-leads/examples/california-medspa-dermatology-npi-leads" target="_blank" rel="noopener">California Dermatology &amp; MedSpa NPI Clinics<span>us-healthcare-npi-leads</span></a>
+            <a class="task-chip" href="https://apify.com/open-registry-labs/us-healthcare-npi-leads/examples/new-york-mental-health-clinic-npi" target="_blank" rel="noopener">New York Mental &amp; Behavioral Health Clinics<span>us-healthcare-npi-leads</span></a>
+            <a class="task-chip" href="https://apify.com/open-registry-labs/us-healthcare-npi-leads/examples/us-home-health-hospice-npi-leads" target="_blank" rel="noopener">US Home Health &amp; Hospice Agency NPI Leads<span>us-healthcare-npi-leads</span></a>
+            <a class="task-chip" href="https://apify.com/open-registry-labs/us-healthcare-npi-leads/examples/us-optometry-ophthalmology-npi-directory" target="_blank" rel="noopener">US Optometry &amp; Ophthalmology Clinic NPI API<span>us-healthcare-npi-leads</span></a>
+            <a class="task-chip" href="https://apify.com/open-registry-labs/uk-visa-sponsor-leads/examples/manchester-skilled-worker-visa-sponsors" target="_blank" rel="noopener">Manchester Skilled Worker Visa Sponsor List<span>uk-visa-sponsor-leads</span></a>
+            <a class="task-chip" href="https://apify.com/open-registry-labs/uk-visa-sponsor-leads/examples/edinburgh-scotland-visa-sponsor-employers" target="_blank" rel="noopener">Edinburgh &amp; Glasgow Visa Sponsor Employers<span>uk-visa-sponsor-leads</span></a>
+            <a class="task-chip" href="https://apify.com/open-registry-labs/uk-visa-sponsor-leads/examples/uk-healthcare-nhs-visa-sponsors" target="_blank" rel="noopener">UK Healthcare, Care &amp; NHS Visa Sponsors<span>uk-visa-sponsor-leads</span></a>
+            <a class="task-chip" href="https://apify.com/open-registry-labs/uk-visa-sponsor-leads/examples/uk-fintech-banking-visa-sponsors" target="_blank" rel="noopener">UK Fintech, Finance &amp; Capital Visa Sponsors<span>uk-visa-sponsor-leads</span></a>
+            <a class="task-chip" href="https://apify.com/open-registry-labs/uk-visa-sponsor-leads/examples/uk-engineering-robotics-visa-sponsors" target="_blank" rel="noopener">UK Engineering &amp; Robotics Visa Sponsors<span>uk-visa-sponsor-leads</span></a>
+            <a class="task-chip" href="https://apify.com/open-registry-labs/uk-visa-sponsor-leads/examples/birmingham-leeds-skilled-worker-sponsors" target="_blank" rel="noopener">Birmingham, Leeds &amp; Bristol Visa Sponsors<span>uk-visa-sponsor-leads</span></a>
+          </div>
+        </details>
       </div>
     </section>
 
     <section id="custom-feeds">
       <div class="container">
-        <div class="banner-cta">
+        <div class="inquiry-card">
           <div>
+            <span class="pill pill-gold" style="margin-bottom:12px;">Private B2B Setup · 48h Spec</span>
             <h2>Need Custom Automated Feeds or Webhooks?</h2>
-            <p>We build scheduled daily CSV/JSON pipelines directly into Slack, HubSpot, Salesforce, Airtable, or BigQuery — plus custom B2B registry Actors and MCP connectors with SLA monitoring.</p>
+            <p>Keep your lead pipeline confidential — configure your feed brief here and send privately via email (or open a public GitHub issue for open-source registry requests).</p>
+            <ul class="inquiry-bullets">
+              <li>Daily CSV/JSON pushed into Slack, HubSpot, Salesforce, Airtable, or BigQuery</li>
+              <li>Custom public-registry Actors &amp; hosted MCP connectors with uptime SLA</li>
+              <li>No retainers required for small pilots — scoped flat fee or PPE usage</li>
+            </ul>
           </div>
-          <div class="cta-row" style="margin:0;">
-            <a class="btn btn-primary" href="https://github.com/BrianLiWei/open-registry-mcp/issues/new?title=Custom%20Feed%20%2F%20Registry%20Request" target="_blank" rel="noopener" data-track-section="custom_feeds" data-track-target="github_issue">Open Request on GitHub</a>
-            <a class="btn btn-gold" href="mailto:wei.brian.li@gmail.com?subject=Open%20Registry%20Labs%20Custom%20Feed%20Inquiry" data-track-section="custom_feeds" data-track-target="email_inquiry">Email Us</a>
+          <div class="inquiry-form">
+            <div style="margin-bottom:12px;">
+              <label for="inq-registry">Target Registry / Data Source</label>
+              <input id="inq-registry" type="text" placeholder="e.g. SAM.gov cybersecurity + Texas building permits" />
+            </div>
+            <div class="field-row">
+              <div>
+                <label for="inq-dest">Delivery Destination</label>
+                <select id="inq-dest">
+                  <option>Slack / Discord webhook</option>
+                  <option>HubSpot / Salesforce / Airtable</option>
+                  <option>Daily CSV / Google Sheets</option>
+                  <option>BigQuery / Postgres / S3</option>
+                  <option>Hosted MCP endpoint</option>
+                </select>
+              </div>
+              <div>
+                <label for="inq-volume">Cadence &amp; Monthly Volume</label>
+                <select id="inq-volume">
+                  <option>Daily · 1k–10k rows/mo</option>
+                  <option>Daily · 10k–100k rows/mo</option>
+                  <option>Weekly digest · &lt;5k rows/mo</option>
+                  <option>One-time backfill / custom</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-bottom:12px;">
+              <label for="inq-notes">Filters or Requirements (optional)</label>
+              <textarea id="inq-notes" placeholder="States, NAICS codes, enrichment fields, or target deadline…"></textarea>
+            </div>
+            <div class="cta-row" style="margin-bottom:0;">
+              <a class="btn btn-gold" id="inq-email-btn" href="mailto:wei.brian.li@gmail.com?subject=Open%20Registry%20Labs%20Custom%20Feed%20Inquiry">Send Privately via Email</a>
+              <button class="btn" type="button" id="inq-copy-btn">Copy Spec Brief</button>
+              <a class="btn" href="https://github.com/BrianLiWei/open-registry-mcp/issues/new?title=Custom%20Feed%20%2F%20Registry%20Request" target="_blank" rel="noopener" data-track-section="custom_feeds" data-track-target="github_issue">GitHub Issue</a>
+            </div>
+            <div class="inquiry-status" id="inq-status"></div>
           </div>
         </div>
       </div>

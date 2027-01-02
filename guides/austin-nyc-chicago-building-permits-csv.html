@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Austin, NYC &amp; Chicago Building Permits CSV Download &amp; API | Open Registry Labs</title>
+  <meta name="description" content="Download a live free CSV sample of newly issued Austin, NYC, Chicago, Seattle, SF, and LA building permits — or automate daily exports via API." />
+  <link rel="canonical" href="https://brianliwei.github.io/guides/austin-nyc-chicago-building-permits-csv.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Austin, NYC &amp; Chicago Building Permits CSV Download &amp; API" />
+  <meta property="og:description" content="Download a live free CSV sample of newly issued Austin, NYC, Chicago, Seattle, SF, and LA building permits — or automate daily exports via API." />
+  <meta property="og:url" content="https://brianliwei.github.io/guides/austin-nyc-chicago-building-permits-csv.html" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Daily Building Permits CSV: Austin, NYC, Chicago & More","description":"Download a live free CSV sample of newly issued Austin, NYC, Chicago, Seattle, SF, and LA building permits — or automate daily exports via API.","dateModified":"2027-01-02","author":{"@type":"Organization","name":"Open Registry Labs","url":"https://brianliwei.github.io/"},"mainEntityOfPage":"https://brianliwei.github.io/guides/austin-nyc-chicago-building-permits-csv.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I filter to contractor phone numbers only?","acceptedAnswer":{"@type":"Answer","text":"Yes. Set withContractorOnly: true and target Austin or Chicago for maximum contractor contact coverage."}},{"@type":"Question","name":"How often is the free CSV refreshed?","acceptedAnswer":{"@type":"Answer","text":"Generated directly from official municipal Socrata open-data feeds on each automated refresh."}}]}]}</script>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../"><span class="brand-dot"></span> Open Registry Labs</a>
+      <nav class="nav-links">
+        <a href="../#catalog">APIs &amp; MCPs</a>
+        <a href="../#samples">Live Samples</a>
+        <a href="../#guides">Guides</a>
+        <a href="../#custom-feeds">Custom Feeds</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding-bottom:36px;">
+      <div class="container">
+        <span class="eyebrow">Free Sample CSV · Construction Data</span>
+        <h1 style="font-size:clamp(2rem,4vw,3rem);">Daily Building Permits CSV: Austin, NYC, Chicago &amp; More</h1>
+        <p class="hero-sub">Preview today’s newly issued municipal construction permits with valuation, permit type, address, and work scope — download the free sample CSV immediately or automate daily feeds via REST API and n8n.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://apify.com/open-registry-labs/us-building-solar-permits" target="_blank" rel="noopener" data-track-section="guide_cta" data-track-target="austin-nyc-chicago-building-permits-csv">us-building-solar-permits ($2.00/1k Free)</a>
+          <a class="btn" href="../#samples" data-track-section="guide_nav" data-track-target="download_csv">Download Free Sample CSV</a>
+          <a class="btn btn-gold" href="../#custom-feeds" data-track-section="guide_cta" data-track-target="custom_feed">Request Custom Feed</a>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:24px;">
+      <div class="container">
+        <div class="card" style="margin-bottom:28px;">
+          <h2 style="margin-top:0;">Key Capabilities</h2>
+          <ul style="margin:12px 0 0;padding-left:20px;line-height:1.8;">
+            <li>Clean RFC-4180 CSV ready for Excel, Google Sheets, Airtable, and CRM imports.</li>
+            <li>Normalized estimatedCostUsd valuation for sorting $100k+ commercial projects.</li>
+            <li>Includes lat/lng coordinates for map-based territory routing.</li>
+          </ul>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <h2>Live Sample Preview (Auto-Refreshed)</h2>
+            <p id="guide-sample-meta">Loading fresh sample rows from official public endpoints…</p>
+          </div>
+          <a id="guide-csv-btn" class="btn" href="../samples/us-permits-sample.csv" download data-track-section="guide_sample" data-track-target="us-permits_csv">Download CSV</a>
+        </div>
+        <div class="table-wrap" style="margin-bottom:32px;">
+          <table id="guide-sample-table">
+            <thead><tr><th>Loading…</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="grid-2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-bottom:32px;">
+          <div class="card">
+            <h3 style="margin-top:0;">cURL Quick Start</h3>
+            <pre style="overflow-x:auto;padding:14px;border-radius:10px;background:rgba(15,23,42,.85);font-size:13px;"><code>curl -sS -X POST \
+  "https://api.apify.com/v2/acts/open-registry-labs~us-building-solar-permits/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"cities":["austin","nyc","chicago"],"lookbackDays":14,"minEstimatedCostUsd":25000,"maxResults":30}'</code></pre>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0;">MCP Server Config (Claude / Cursor)</h3>
+            <pre style="overflow-x:auto;padding:14px;border-radius:10px;background:rgba(15,23,42,.85);font-size:13px;"><code>{
+  "mcpServers": {
+    "us-building-solar-permits": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=open-registry-labs/us-building-solar-permits"
+    }
+  }
+}</code></pre>
+          </div>
+        </div>
+
+        <h2>Frequently Asked Questions</h2>
+        <details open><summary>Can I filter to contractor phone numbers only?</summary><p>Yes. Set withContractorOnly: true and target Austin or Chicago for maximum contractor contact coverage.</p></details>
+        <details open><summary>How often is the free CSV refreshed?</summary><p>Generated directly from official municipal Socrata open-data feeds on each automated refresh.</p></details>
+
+        <p style="margin-top:32px;opacity:.85;"><a href="../">← Back to Open Registry Labs Hub</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>© 2026–2027 Open Registry Labs · Independent tool indexing public registries · Not affiliated with any government agency</div>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;">
+        <a href="https://apify.com/open-registry-labs" target="_blank" rel="noopener">Apify</a>
+        <a href="https://github.com/BrianLiWei/open-registry-mcp" target="_blank" rel="noopener">GitHub</a>
+        <a href="../llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (async () => {
+      try {
+        const res = await fetch('../samples/latest.json');
+        const payload = await res.json();
+        const ds = (payload.datasets || []).find((d) => d.key === 'us-permits');
+        if (!ds) return;
+        const meta = document.getElementById('guide-sample-meta');
+        if (meta) meta.textContent = ds.sourceLabel + ' · Updated ' + payload.updatedDate + ' (' + ds.rowCount + ' preview rows)';
+        const tbl = document.getElementById('guide-sample-table');
+        const cols = ds.columns.slice(0, 6);
+        tbl.querySelector('thead').innerHTML = '<tr>' + cols.map((c) => '<th>' + c.label + '</th>').join('') + '</tr>';
+        tbl.querySelector('tbody').innerHTML = ds.rows.slice(0, 8).map((r) =>
+          '<tr>' + cols.map((c) => {
+            const v = r[c.key] ?? '';
+            const txt = String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+            return '<td>' + (String(v).startsWith('https://') ? '<a href="' + txt + '" target="_blank" rel="noopener">Link ↗</a>' : txt) + '</td>';
+          }).join('') + '</tr>'
+        ).join('');
+      } catch (e) {
+        const meta = document.getElementById('guide-sample-meta');
+        if (meta) meta.textContent = 'Live preview temporarily unavailable — use the CSV link above.';
+      }
+    })();
+  </script>
+  <script data-goatcounter="https://openregistrylabs.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <script src="../app.js"></script>
+</body>
+</html>

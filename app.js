@@ -333,4 +333,145 @@ document.addEventListener('DOMContentLoaded', () => {
 
   updateEstimator();
   updateCode();
+  initLiveSamples(inboundAttr);
+  initInquiryBuilder();
 });
+
+function escapeHtml(val) {
+  return String(val ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+async function initLiveSamples(inboundAttr) {
+  const tabsEl = document.getElementById('sample-tabs');
+  const metaEl = document.getElementById('sample-meta');
+  const headEl = document.getElementById('sample-thead');
+  const bodyEl = document.getElementById('sample-tbody');
+  const csvBtn = document.getElementById('sample-csv-btn');
+  const runBtn = document.getElementById('sample-run-btn');
+  if (!tabsEl || !metaEl || !headEl || !bodyEl) return;
+
+  try {
+    const res = await fetch('./samples/latest.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const payload = await res.json();
+    const datasets = Array.isArray(payload.datasets) ? payload.datasets : [];
+    if (!datasets.length) throw new Error('No sample datasets found');
+
+    const renderDataset = (ds) => {
+      metaEl.textContent = `${ds.sourceLabel} · Updated ${payload.updatedDate || 'today'} · ${ds.freeAllowance}`;
+      headEl.innerHTML = `<tr>${ds.columns.map((c) => `<th>${escapeHtml(c.label)}</th>`).join('')}</tr>`;
+      bodyEl.innerHTML = ds.rows
+        .map(
+          (row) =>
+            `<tr>${ds.columns
+              .map((c) => {
+                const raw = row[c.key];
+                const str = raw === null || raw === undefined ? '' : String(raw);
+                if (str.startsWith('https://')) {
+                  return `<td><a href="${escapeHtml(str)}" target="_blank" rel="noopener">View ↗</a></td>`;
+                }
+                return `<td>${escapeHtml(str)}</td>`;
+              })
+              .join('')}</tr>`,
+        )
+        .join('');
+      csvBtn.href = `./${ds.csvFile}`;
+      csvBtn.setAttribute('download', ds.csvFile.split('/').pop());
+      csvBtn.dataset.trackTarget = `csv_${ds.key}`;
+      runBtn.href = ds.actorUrl;
+      runBtn.dataset.trackTarget = `sample_run_${ds.key}`;
+      tagOutboundApifyLinks(inboundAttr);
+    };
+
+    tabsEl.innerHTML = datasets
+      .map(
+        (ds, i) =>
+          `<button class="tab${i === 0 ? ' active' : ''}" data-sample-key="${escapeHtml(ds.key)}">${escapeHtml(ds.key.replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase()))}</button>`,
+      )
+      .join('');
+
+    tabsEl.querySelectorAll('button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tabsEl.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const picked = datasets.find((d) => d.key === btn.dataset.sampleKey);
+        if (picked) {
+          trackEvent(`click/sample-tab/${picked.key}`, `Sample Tab: ${picked.key}`);
+          renderDataset(picked);
+        }
+      });
+    });
+
+    csvBtn.addEventListener('click', () => {
+      trackEvent(`click/sample-download/${csvBtn.dataset.trackTarget}`, `Download CSV: ${csvBtn.dataset.trackTarget}`);
+    });
+    runBtn.addEventListener('click', () => {
+      trackEvent(`click/sample-cta/${runBtn.dataset.trackTarget}`, `Sample CTA: ${runBtn.dataset.trackTarget}`);
+    });
+
+    renderDataset(datasets[0]);
+  } catch {
+    metaEl.textContent = 'Sample feed temporarily unavailable — use direct CSV links below or run free on Apify.';
+  }
+}
+
+function initInquiryBuilder() {
+  const registryEl = document.getElementById('inq-registry');
+  const destEl = document.getElementById('inq-dest');
+  const volEl = document.getElementById('inq-volume');
+  const notesEl = document.getElementById('inq-notes');
+  const emailBtn = document.getElementById('inq-email-btn');
+  const copyBtn = document.getElementById('inq-copy-btn');
+  const statusEl = document.getElementById('inq-status');
+  if (!registryEl || !emailBtn || !copyBtn) return;
+
+  const buildBrief = () => {
+    const registry = registryEl.value.trim() || 'Custom public registry feed';
+    const dest = destEl.value;
+    const vol = volEl.value;
+    const notes = notesEl.value.trim();
+    const subject = `Open Registry Labs — Custom Feed Inquiry: ${registry}`;
+    const body = [
+      'Hi Open Registry Labs team,',
+      '',
+      `Target registry / data source: ${registry}`,
+      `Delivery destination: ${dest}`,
+      `Cadence & volume: ${vol}`,
+      notes ? `Filters / requirements:\n${notes}` : 'Filters / requirements: (please advise)',
+      '',
+      'Sent privately from https://brianliwei.github.io/#custom-feeds',
+    ].join('\n');
+    return { subject, body };
+  };
+
+  const syncMailto = () => {
+    const { subject, body } = buildBrief();
+    emailBtn.href = `mailto:wei.brian.li@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
+  [registryEl, destEl, volEl, notesEl].forEach((el) => {
+    el.addEventListener('input', syncMailto);
+    el.addEventListener('change', syncMailto);
+  });
+  emailBtn.addEventListener('click', () => {
+    syncMailto();
+    trackEvent('click/custom_feeds/private_mailto_builder', 'Custom Feed Private Mailto');
+    if (statusEl) statusEl.textContent = 'Opening prefilled email draft in your mail app…';
+  });
+  copyBtn.addEventListener('click', async () => {
+    const { subject, body } = buildBrief();
+    trackEvent('click/custom_feeds/copy_spec_brief', 'Custom Feed Copy Spec Brief');
+    try {
+      await navigator.clipboard.writeText(`Subject: ${subject}\n\n${body}`);
+      if (statusEl) statusEl.textContent = 'Copied private brief to clipboard — email wei.brian.li@gmail.com anytime.';
+    } catch {
+      if (statusEl) statusEl.textContent = 'Please select and copy, or click Send via Email.';
+    }
+  });
+  syncMailto();
+}
+
